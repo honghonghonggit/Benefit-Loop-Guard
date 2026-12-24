@@ -1,4 +1,6 @@
 import { decode } from './decode.ts';
+import type { Decoded } from './decode.ts';
+import { improve } from './improve.ts';
 import { countLeaves, leafBound, narrow, toDuals, verify } from './certificate.ts';
 import type { Bounds, Proof } from './certificate.ts';
 import { buildModel } from './model.ts';
@@ -29,6 +31,8 @@ export interface Options {
   boundOnly?: boolean;
   mipSeconds?: number;
   proofSeconds?: number;
+  /** 찾은 계획을 고쳐 보는 횟수 */
+  tries?: number;
   maxLeaves?: number;
 }
 
@@ -39,8 +43,10 @@ export async function analyze(catalog: Catalog, scenario: Scenario, opts: Option
   let solves = 0;
   let plan: Tx[] = [];
   let result = replay(catalog, scenario, []);
+  const starts: Decoded[] = [];
   const consider = (value: ArrayLike<number>) => {
     const d = decode(catalog, scenario, model, value);
+    starts.push(d);
     if (d.result.ok && d.result.profit > result.profit) ({ plan, result } = d);
   };
 
@@ -71,6 +77,10 @@ export async function analyze(catalog: Catalog, scenario: Scenario, opts: Option
       solves++;
       const s = await solve(model, { integer: true, timeLimit: seconds, off: unusedActions(model, root.value) });
       if (s.status !== 'failed') consider(s.value);
+    }
+    if (result.profit < root.bound * 0.98) {
+      const d = improve(catalog, scenario, model, starts, root.value, opts.tries ?? 6000, root.bound);
+      if (d.result.profit > result.profit) ({ plan, result } = d);
     }
   }
   const tiers = new Set(model.tiers.map((t) => t.index));

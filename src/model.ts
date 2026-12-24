@@ -1,6 +1,6 @@
 import { expand, rewardPerTx, validate } from './catalog.ts';
 import type { Action } from './catalog.ts';
-import { DAYS_PER_MONTH } from './types.ts';
+import { monthLength } from './types.ts';
 import type { Benefit, Catalog, Scenario } from './types.ts';
 
 /**
@@ -61,7 +61,8 @@ function maxReward(b: Benefit, a: Action): number {
 export function buildModel(catalog: Catalog, scenario: Scenario): Model {
   validate(catalog);
   const T = scenario.days;
-  const months = Math.ceil(T / DAYS_PER_MONTH);
+  const L = monthLength(scenario);
+  const months = Math.ceil(T / L);
   const actions = expand(catalog, scenario);
   const m: Model = {
     actions, names: [], lower: [], upper: [], integer: [], branch: [], rows: [], final: -1, capital: scenario.capital,
@@ -95,7 +96,7 @@ export function buildModel(catalog: Catalog, scenario: Scenario): Model {
   };
 
   for (let t = 0; t < T; t++) {
-    const month = Math.floor(t / DAYS_PER_MONTH);
+    const month = Math.floor(t / L);
     const vars = new Map<string, DayVars>();
     const perStep = new Map<string, [number, number][]>();
     for (const a of actions) {
@@ -135,6 +136,7 @@ export function buildModel(catalog: Catalog, scenario: Scenario): Model {
         claims.set(b.id, { reward: G, tx: Z, units: V });
         post(b.payAsset, t + (b.delayDays ?? 0), G, 1);
         if (b.monthlyCount !== undefined) collect(`count/${b.id}/${month}`, Z, 1);
+        if (b.capGroup) collect(`group/${b.capGroup}/${month}`, G, 1);
         if (b.monthlyCap !== undefined || b.requiresSpend) collect(`reward/${b.id}/${month}`, G, 1);
       }
       for (const members of groups.values()) {
@@ -160,6 +162,7 @@ export function buildModel(catalog: Catalog, scenario: Scenario): Model {
     if (s.maxUnitsPerMonth === undefined) continue;
     for (let k = 0; k < months; k++) row(monthly.get(`units/${s.id}/${k}`) ?? [], s.maxUnitsPerMonth);
   }
+  for (const g of catalog.capGroups ?? []) for (let k = 0; k < months; k++) row(monthly.get(`group/${g.id}/${k}`) ?? [], g.monthlyCap);
   const tierVar = new Map<string, number>();
   for (const b of catalog.benefits) {
     for (let k = 0; k < months; k++) {

@@ -32,6 +32,8 @@ export function validate(c: Catalog): void {
   const steps = unique(c.steps.map((s) => s.id), '단계');
   unique(c.benefits.map((b) => b.id), '혜택');
   if (!assets.has(c.cash)) throw new CatalogError(`현금 자산 ${c.cash}이 없습니다`);
+  const groups = unique((c.capGroups ?? []).map((g) => g.id), '통합 한도');
+  for (const g of c.capGroups ?? []) int(g.monthlyCap, `${g.id}.monthlyCap`);
   for (const i of c.instruments) {
     int(i.floatDays, `${i.id}.floatDays`);
     int(i.creditLimit, `${i.id}.creditLimit`);
@@ -59,6 +61,7 @@ export function validate(c: Catalog): void {
     for (const s of b.match.steps ?? []) if (!steps.has(s)) throw new CatalogError(`${b.id}: 없는 단계 ${s}`);
     if (b.requiresSpend && !instruments.has(b.requiresSpend.instrument)) throw new CatalogError(`${b.id}: 없는 실적 수단`);
     int(b.requiresSpend?.amount, `${b.id}.requiresSpend`, 1);
+    if (b.capGroup && !groups.has(b.capGroup)) throw new CatalogError(`${b.id}: 없는 통합 한도 ${b.capGroup}`);
     const r = b.reward;
     int(r.kind === 'rate' ? r.bp : r.kind === 'fixed' ? r.amount : r.modulus, `${b.id}.reward`, r.kind === 'remainder' ? 2 : 0);
     int(b.minAmount, `${b.id}.minAmount`);

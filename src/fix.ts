@@ -55,12 +55,14 @@ export function personaValue(catalog: Catalog, ids: string[], personas: Persona[
     }
     const sum = new Map<string, number>();
     const count = new Map<string, number>();
+    const group = new Map<string, number>();
     for (const x of p.purchases) {
       const active = catalog.benefits.filter((b) => applies(b, x.instrument, x.tags) && (!b.requiresSpend || (spend.get(b.requiresSpend.instrument) ?? 0) >= b.requiresSpend.amount));
       for (let k = 0; k < x.perMonth; k++) {
+        const groupLeft = (b: Benefit) => (b.capGroup ? catalog.capGroups!.find((g) => g.id === b.capGroup)!.monthlyCap - (group.get(b.capGroup) ?? 0) : Infinity);
         const value = (b: Benefit) => {
           if ((count.get(b.id) ?? 0) >= (b.monthlyCount ?? Infinity)) return 0;
-          return Math.min(rewardPerTx(b, x.amount), (b.monthlyCap ?? Infinity) - (sum.get(b.id) ?? 0));
+          return Math.min(rewardPerTx(b, x.amount), (b.monthlyCap ?? Infinity) - (sum.get(b.id) ?? 0), groupLeft(b));
         };
         const groups = new Set<string>();
         for (const b of [...active].sort((q, w) => value(w) - value(q))) {
@@ -68,6 +70,7 @@ export function personaValue(catalog: Catalog, ids: string[], personas: Persona[
           if (v <= 0 || (b.stackGroup && groups.has(b.stackGroup))) continue;
           if (b.stackGroup) groups.add(b.stackGroup);
           sum.set(b.id, (sum.get(b.id) ?? 0) + v);
+          if (b.capGroup) group.set(b.capGroup, (group.get(b.capGroup) ?? 0) + v);
           count.set(b.id, (count.get(b.id) ?? 0) + 1);
         }
       }

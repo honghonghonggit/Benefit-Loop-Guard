@@ -1,27 +1,13 @@
 import { expand, rewardPerTx } from '../src/catalog.ts';
 import type { Action } from '../src/catalog.ts';
 import { breakpoints, bestClaims } from '../src/decode.ts';
+import { rng } from '../src/rng.ts';
+import type { Rng } from '../src/rng.ts';
 import { Simulator } from '../src/simulate.ts';
 import type { Benefit, Catalog, Scenario, Step, Tx } from '../src/types.ts';
 
-/** 같은 시드면 항상 같은 시장이 나온다. */
-export function rng(seed: number) {
-  let s = seed >>> 0;
-  const next = () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let t = s;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-  return {
-    next,
-    int: (a: number, b: number) => a + Math.floor(next() * (b - a + 1)),
-    pick: <T>(list: T[]): T => list[Math.floor(next() * list.length)],
-    chance: (p: number) => next() < p,
-  };
-}
-export type Rng = ReturnType<typeof rng>;
+export { rng };
+export type { Rng };
 
 export interface Market {
   catalog: Catalog;
@@ -260,28 +246,82 @@ export function plant(r: Rng, kind: Kind, size: { gifts: number; points: number;
   throw new Error(`${kind}: 고리를 심지 못했습니다`);
 }
 
-/** 전수 탐색이 가능한 아주 작은 시장. 고리가 있을 수도 없을 수도 있다. */
+/**
+ * 전수 탐색이 가능한 아주 작은 시장. 숨은 가격도, 심은 고리도 없이 규칙을 무작위로 뽑는다.
+ * 한 달을 2일로 줄여서 전월 실적과 월 한도가 바뀌는 순간도 전부 시험한다.
+ */
 export function tinyMarket(r: Rng): { catalog: Catalog; scenario: Scenario } {
-  const card = { id: 'card', name: '카드', issuer: '카드사', floatDays: r.pick([0, 1, 2]), creditLimit: r.pick([20000, 30000]) };
-  const rate = r.chance(0.5);
-  const catalog: Catalog = {
-    name: '작은 시장', cash: 'KRW',
-    assets: [{ id: 'KRW', name: '현금' }, { id: 'GIFT', name: '상품권' }, { id: 'PT', name: '포인트' }],
-    instruments: [card],
-    steps: [
-      { id: 'buy', name: '구매', operator: '몰', from: 'KRW', to: 'GIFT', inLot: 10000, outLot: r.pick([10000, 10200, 10500]), maxUnits: 2, maxTxPerDay: r.int(1, 2), payWith: ['card'], tags: ['giftcard'] },
-      { id: 'convert', name: '전환', operator: '페이', from: 'GIFT', to: 'PT', inLot: r.pick([10000, 5000]), outLot: 0, maxUnits: 4, maxTxPerDay: 1 },
-      { id: 'out', name: '출금', operator: '페이', from: 'PT', to: 'KRW', inLot: 9000, outLot: 9000, maxUnits: 3, maxTxPerDay: 1, feePerTx: r.pick([0, 300]), delayDays: r.pick([0, 1]) },
-    ],
-    benefits: [
-      {
-        id: 'b', name: '혜택', funder: '카드사', match: { instruments: ['card'] }, payAsset: 'KRW',
-        reward: rate ? { kind: 'rate', bp: r.int(100, 1500) } : { kind: 'fixed', amount: r.pick([500, 1000, 2000]) },
-        minAmount: r.pick([0, 20000]), delayDays: r.pick([0, 1]),
-        ...(r.chance(0.5) ? { monthlyCap: r.pick([1000, 3000]) } : {}), ...(r.chance(0.5) ? { monthlyCount: r.int(1, 2) } : {}),
-      },
-    ],
+  const cards = [
+    { id: 'c1', name: '카드 1', issuer: '카드사 1', floatDays: r.pick([0, 1, 2]), creditLimit: r.pick([20000, 30000]), spendExcludeTags: r.chance(0.3) ? ['giftcard'] : [] },
+    { id: 'c2', name: '카드 2', issuer: '카드사 2', floatDays: 0 },
+  ].slice(0, r.int(1, 2));
+  const ids = cards.map((c) => c.id);
+  const steps: Step[] = [
+    { id: 'buy', name: '구매', operator: '몰', from: 'KRW', to: 'GIFT', inLot: 10000, outLot: r.pick([10000, 10200, 10500]), maxUnits: 2, maxTxPerDay: r.int(1, 2), payWith: ids, tags: ['giftcard'] },
+    { id: 'out', name: '매입', operator: '매입상', from: 'GIFT', to: 'KRW', inLot: r.pick([10000, 5000]), outLot: 0, maxUnits: 4, maxTxPerDay: 1, feePerTx: r.pick([0, 300]), delayDays: r.pick([0, 1]) },
+  ];
+  steps[1].outLot = Math.floor(steps[1].inLot * r.pick([0.9, 0.95, 0.98]));
+  if (r.chance(0.4)) steps.push({ id: 'pt', name: '포인트 출금', operator: '페이', from: 'PT', to: 'KRW', inLot: 500, outLot: 500, maxUnits: 10, maxTxPerDay: 1, delayDays: r.pick([0, 1]) });
+  const benefits: Benefit[] = Array.from({ length: r.int(1, 3) }, (_, i): Benefit => ({
+    id: `b${i}`, name: `혜택 ${i}`, funder: '카드사', match: r.chance(0.7) ? { instruments: [r.pick(ids)] } : { tags: ['giftcard'] },
+    payAsset: steps.length > 2 && r.chance(0.5) ? 'PT' : 'KRW',
+    reward: r.pick([{ kind: 'rate', bp: r.int(100, 900) }, { kind: 'fixed', amount: r.pick([500, 1000, 1500]) }]),
+    minAmount: r.pick([0, 20000]), delayDays: r.pick([0, 1]),
+    ...(r.chance(0.4) ? { monthlyCap: r.pick([700, 1000, 3000]) } : {}), ...(r.chance(0.3) ? { monthlyCount: 1 } : {}), ...(r.chance(0.4) ? { stackGroup: 'g' } : {}),
+    ...(r.chance(0.3) ? { capGroup: 'all' } : {}), ...(r.chance(0.35) ? { requiresSpend: { instrument: r.pick(ids), amount: r.pick([10000, 20000]) } } : {}),
+  }));
+  return {
+    catalog: { name: '작은 시장', cash: 'KRW', assets: [{ id: 'KRW', name: '현금' }, { id: 'GIFT', name: '상품권' }, { id: 'PT', name: '포인트' }], instruments: cards, steps, benefits, capGroups: [{ id: 'all', name: '통합 한도', monthlyCap: r.pick([1000, 2000]) }] },
+    scenario: { capital: r.pick([0, 20000, 40000]), days: r.int(3, 5), monthDays: 2 },
   };
-  catalog.steps[1].outLot = Math.floor(catalog.steps[1].inLot * r.pick([0.9, 0.95]));
-  return { catalog, scenario: { capital: r.pick([0, 20000, 40000]), days: r.int(2, 4) } };
+}
+
+/**
+ * 보통 크기의 무작위 시장. 고리가 있는지 만든 쪽도 모른다. 안전하다는 보장도, 심은 고리도 없다.
+ * 할인과 손해를 비슷한 크기로 뽑아 판정이 어려운 경계에 몰리게 한다.
+ */
+export function wildMarket(r: Rng): { catalog: Catalog; scenario: Scenario } {
+  const gifts = ['g1', 'g2', 'g3'].slice(0, r.int(2, 3));
+  const points = ['p1', 'p2'];
+  const instruments = ['c1', 'c2', 'c3'].slice(0, r.int(2, 3)).map((id, i) => ({
+    id, name: `카드 ${i + 1}`, issuer: `카드사 ${i + 1}`, floatDays: r.pick([0, 14, 20]), creditLimit: r.pick([1000000, 2000000, 3000000]), spendExcludeTags: r.chance(0.5) ? ['giftcard'] : [],
+  }));
+  const cards = instruments.map((i) => i.id);
+  const less = (v: number, lo: number, hi: number) => Math.floor(v * (1 - lo - r.next() * (hi - lo)));
+  const steps: Step[] = [];
+  for (const [i, g] of gifts.entries()) {
+    const inLot = r.pick([100, 1000, 9700, 49000]);
+    steps.push({
+      id: `buy-${g}`, name: `상품권 ${i + 1} 구매`, operator: `몰 ${i + 1}`, from: 'KRW', to: g, inLot, outLot: Math.floor(inLot * (1 + r.next() * 0.03)),
+      maxUnits: Math.max(1, Math.floor(r.pick([50000, 100000, 300000]) / inLot)), maxTxPerDay: r.int(1, 4), payWith: cards, tags: ['giftcard', `mall${i + 1}`],
+      ...(r.chance(0.5) ? { maxUnitsPerMonth: Math.ceil(r.pick([300000, 1000000]) / inLot) } : {}),
+    });
+    steps.push({ id: `conv-${g}`, name: `상품권 ${i + 1} 전환`, operator: '페이', from: g, to: r.pick(points), inLot: 1000, outLot: less(1000, 0.02, 0.09), maxUnits: 300, maxTxPerDay: 3, delayDays: r.pick([0, 0, 1]) });
+    if (r.chance(0.5)) steps.push({ id: `sell-${g}`, name: `상품권 ${i + 1} 매입`, operator: '매입상', from: g, to: 'KRW', inLot: 10000, outLot: less(10000, 0.03, 0.09), maxUnits: 30, maxTxPerDay: 1, delayDays: r.int(0, 3) });
+  }
+  for (const [i, p] of points.entries()) {
+    steps.push({ id: `out-${p}`, name: `포인트 ${i + 1} 출금`, operator: '페이', from: p, to: 'KRW', inLot: 10, outLot: 10, minUnits: 100, maxUnits: 50000, maxTxPerDay: r.int(1, 2), feePerTx: r.pick([0, 300, 500, 1000]), delayDays: r.int(0, 3) });
+  }
+  const benefits: Benefit[] = Array.from({ length: r.int(3, 6) }, (_, i): Benefit => {
+    const card = r.pick(cards);
+    const kind = r.next();
+    const reward: Benefit['reward'] = kind < 0.6 ? { kind: 'rate', bp: r.int(20, 700) } : kind < 0.9 ? { kind: 'fixed', amount: r.pick([500, 1000, 3000]) } : { kind: 'remainder', modulus: 1000 };
+    return {
+      id: `b${i}`, name: `혜택 ${i + 1}`, funder: `카드사 ${cards.indexOf(card) + 1}`, reward, payAsset: r.chance(0.6) ? 'KRW' : r.pick(points),
+      match: { ...(r.chance(0.8) ? { instruments: [card] } : {}), ...(r.chance(0.5) ? { tags: [`mall${r.int(1, gifts.length)}`] } : {}) },
+      minAmount: reward.kind === 'fixed' ? r.pick([30000, 50000, 100000]) : reward.kind === 'remainder' ? 5000 : r.pick([0, 0, 30000]),
+      monthlyCap: r.pick([5000, 10000, 30000]), delayDays: r.pick([0, 3, 30]),
+      ...(r.chance(0.3) ? { perTxCap: r.pick([1000, 3000, 5000]) } : {}), ...(r.chance(0.2) ? { monthlyCount: r.int(1, 5) } : {}),
+      ...(r.chance(0.4) ? { stackGroup: `s-${card}` } : {}), ...(r.chance(0.4) ? { capGroup: `cap-${card}` } : {}),
+      ...(r.chance(0.5) ? { requiresSpend: { instrument: card, amount: r.pick([200000, 300000, 500000]) } } : {}),
+    };
+  });
+  return {
+    catalog: {
+      name: '무작위 시장', cash: 'KRW', instruments, steps, benefits,
+      assets: [{ id: 'KRW', name: '현금' }, ...gifts.map((id, i) => ({ id, name: `상품권 ${i + 1}` })), ...points.map((id, i) => ({ id, name: `포인트 ${i + 1}` }))],
+      capGroups: cards.map((c) => ({ id: `cap-${c}`, name: `${c} 통합 한도`, monthlyCap: r.pick([10000, 20000, 40000]) })),
+    },
+    scenario: { capital: r.pick([300000, 1000000]), days: 60 },
+  };
 }

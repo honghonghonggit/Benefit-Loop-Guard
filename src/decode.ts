@@ -2,7 +2,7 @@ import type { Action } from './catalog.ts';
 import type { Model } from './model.ts';
 import { Simulator } from './simulate.ts';
 import type { SimResult } from './simulate.ts';
-import { DAYS_PER_MONTH } from './types.ts';
+import { monthLength } from './types.ts';
 import type { Catalog, Scenario, Tx } from './types.ts';
 
 /** 한 거래에 넣을 만한 수량: 최소·최대, 혜택 조건을 막 넘는 지점, 거래당 한도에 닿는 지점, 잔돈이 가장 큰 지점 */
@@ -103,7 +103,7 @@ function run(catalog: Catalog, scenario: Scenario, model: Model, value: ArrayLik
   const at = (j: number) => Math.max(0, value[j] ?? 0);
   const exits = exitOrder(catalog, model, at);
 
-  const goals = spendGoals(model, at);
+  const goals = spendGoals(model, at, monthLength(scenario));
 
   const push = (a: Action, units: number) => {
     const tx: Tx = { day: sim.day, step: a.step.id, instrument: a.instrument?.id ?? null, units, claims: bestClaims(sim, a, units).ids };
@@ -177,14 +177,14 @@ interface Goal {
  * 상한 해는 실적 기준을 1원도 남기지 않고 딱 맞춘다. 묶음 단위로 내림하면 몇 천 원 차이로 실적을 놓쳐
  * 다음 달 혜택 전부가 사라지므로, 기준을 채우려던 달에는 모자란 만큼 한 번 더 산다.
  */
-function spendGoals(model: Model, at: (j: number) => number): Goal[] {
+function spendGoals(model: Model, at: (j: number) => number, length: number): Goal[] {
   return model.tiers.filter((t) => at(t.index) > 0.5).map((t) => {
     const own = model.actions.filter((a) => a.countsAsSpend && a.instrument!.id === t.instrument);
     const total = new Map(own.map((a) => [a, 0]));
-    const start = (t.month - 1) * DAYS_PER_MONTH;
+    const start = (t.month - 1) * length;
     let sum = 0;
-    let from = start + DAYS_PER_MONTH - 1;
-    for (let d = start; d < start + DAYS_PER_MONTH; d++) {
+    let from = start + length - 1;
+    for (let d = start; d < start + length; d++) {
       for (const a of own) {
         const amount = at(model.day[d].get(a.key)!.units) * a.step.inLot;
         total.set(a, total.get(a)! + amount);

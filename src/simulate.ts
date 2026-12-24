@@ -1,6 +1,6 @@
 import { actionKey, expand, rewardPerTx, validate } from './catalog.ts';
 import type { Action } from './catalog.ts';
-import { DAYS_PER_MONTH } from './types.ts';
+import { monthLength } from './types.ts';
 import type { Catalog, Scenario, Tx } from './types.ts';
 
 export interface Entry {
@@ -82,7 +82,7 @@ export class Simulator {
   }
 
   get month(): number {
-    return Math.floor(this.day / DAYS_PER_MONTH);
+    return Math.floor(this.day / monthLength(this.scenario));
   }
 
   private add(key: string, amount: number): void {
@@ -141,7 +141,12 @@ export class Simulator {
     if (b.requiresSpend && this.spent(b.requiresSpend.instrument, m - 1) < b.requiresSpend.amount) return 0;
     if (b.monthlyCount !== undefined && this.used(`count/${b.id}/${m}`) >= b.monthlyCount) return 0;
     const left = b.monthlyCap === undefined ? Infinity : b.monthlyCap - this.used(`reward/${b.id}/${m}`);
-    return Math.min(rewardPerTx(b, amount), left);
+    return Math.min(rewardPerTx(b, amount), left, b.capGroup ? this.groupLeft(b.capGroup) : Infinity);
+  }
+
+  /** 통합 한도에서 이번 달에 남은 금액 */
+  groupLeft(id: string): number {
+    return this.catalog.capGroups!.find((g) => g.id === id)!.monthlyCap - this.used(`group/${id}/${this.month}`);
   }
 
   execute(tx: Tx): string | null {
@@ -157,6 +162,7 @@ export class Simulator {
     const amount = tx.units * step.inLot;
     const groups = new Set<string>();
     const rewards: [string, number][] = [];
+    const shared = new Map<string, number>();
     for (const id of new Set(tx.claims)) {
       const b = a.benefits.find((x) => x.id === id);
       if (!b) return `${id}: 이 거래에 붙지 않는 혜택입니다`;
@@ -164,7 +170,12 @@ export class Simulator {
         if (groups.has(b.stackGroup)) return `${id}: 중복 적용할 수 없습니다`;
         groups.add(b.stackGroup);
       }
-      const r = this.claimable(a, id, amount);
+      let r = this.claimable(a, id, amount);
+      if (b.capGroup) {
+        // 한 거래에서 같은 통합 한도를 쓰는 혜택이 둘 이상이면 먼저 적힌 혜택부터 한도를 쓴다.
+        r = Math.min(r, this.groupLeft(b.capGroup) - (shared.get(b.capGroup) ?? 0));
+        shared.set(b.capGroup, (shared.get(b.capGroup) ?? 0) + r);
+      }
       if (r > 0) rewards.push([id, r]);
     }
     const m = this.month;
@@ -180,6 +191,7 @@ export class Simulator {
       this.post(b.delayDays ?? 0, b.payAsset, r, b.funder, b.id);
       this.add(`count/${id}/${m}`, 1);
       this.add(`reward/${id}/${m}`, r);
+      if (b.capGroup) this.add(`group/${b.capGroup}/${m}`, r);
     }
     this.txCount++;
     return null;

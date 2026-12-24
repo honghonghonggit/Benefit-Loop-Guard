@@ -63,6 +63,8 @@ export interface Benefit {
   requiresSpend?: { instrument: string; amount: number };
   /** 같은 그룹의 혜택은 거래 하나에 하나만 적용된다. */
   stackGroup?: string;
+  /** 여러 혜택이 함께 쓰는 월 한도(통합 할인 한도). capGroups의 id */
+  capGroup?: string;
   delayDays?: number;
 }
 
@@ -74,11 +76,14 @@ export interface Catalog {
   instruments: Instrument[];
   steps: Step[];
   benefits: Benefit[];
+  capGroups?: { id: string; name: string; monthlyCap: number }[];
 }
 
 export interface Scenario {
   capital: number;
   days: number;
+  /** 한 달의 길이. 기본 30일. 전수 탐색처럼 짧은 기간에 달이 바뀌는 상황을 시험할 때만 줄인다. */
+  monthDays?: number;
   /** 분석 시작 전 달의 실적. 이미 실적을 채운 고객을 가정할 때 쓴다. */
   priorSpend?: Record<string, number>;
   /**
@@ -98,4 +103,4 @@ export interface Tx {
   claims: string[];
 }
 
-export const DAYS_PER_MONTH = 30;
+export const monthLength = (s: Scenario): number => s.monthDays ?? 30;

@@ -1,4 +1,4 @@
-import { bestClaims } from '../src/decode.ts';
+import type { Action } from '../src/catalog.ts';
 import { Simulator } from '../src/simulate.ts';
 import type { Catalog, Scenario } from '../src/types.ts';
 
@@ -28,10 +28,7 @@ export function exhaustive(catalog: Catalog, scenario: Scenario, limit = 400000)
       for (const a of s.actions.values()) {
         const room = s.maxUnitsNow(a);
         for (let u = a.minUnits; u <= room; u++) {
-          const claims = bestClaims(s, a, u).ids;
-          // 횟수 제한이 있는 혜택은 아껴 두는 편이 나을 수 있어 받지 않는 경우도 본다.
-          const options = claims.length && a.benefits.some((b) => b.monthlyCount !== undefined) ? [claims, []] : [claims];
-          for (const c of options) {
+          for (const c of claimSets(s, a, u)) {
             const f = s.fork();
             if (f.execute({ day, step: a.step.id, instrument: a.instrument?.id ?? null, units: u, claims: c })) continue;
             const k = f.stateKey();
@@ -46,4 +43,15 @@ export function exhaustive(catalog: Catalog, scenario: Scenario, limit = 400000)
     layer = today;
   }
   return best;
+}
+
+/** 이 거래에서 고를 수 있는 혜택 조합 전부. 한도를 아끼려고 일부러 안 받는 경우도 들어간다. */
+function claimSets(s: Simulator, a: Action, units: number): string[][] {
+  let sets: string[][] = [[]];
+  for (const b of a.benefits) {
+    if (s.claimable(a, b.id, units * a.step.inLot) <= 0) continue;
+    const clash = (set: string[]) => !!b.stackGroup && set.some((id) => a.benefits.find((x) => x.id === id)!.stackGroup === b.stackGroup);
+    sets = [...sets, ...sets.filter((set) => !clash(set)).map((set) => [...set, b.id])];
+  }
+  return sets;
 }

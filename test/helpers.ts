@@ -2,7 +2,7 @@ import { bestClaims, breakpoints } from '../src/decode.ts';
 import type { Model } from '../src/model.ts';
 import { Simulator } from '../src/simulate.ts';
 import type { SimResult } from '../src/simulate.ts';
-import { DAYS_PER_MONTH } from '../src/types.ts';
+import { monthLength } from '../src/types.ts';
 import type { Catalog, Scenario, Tx } from '../src/types.ts';
 import type { Rng } from '../bench/generate.ts';
 
@@ -38,7 +38,7 @@ export function embed(model: Model, catalog: Catalog, scenario: Scenario, plan: 
     x[v.units] += tx.units;
     x[v.tx] += 1;
     if (a.countsAsSpend) {
-      const key = `${a.instrument!.id}/${Math.floor(tx.day / DAYS_PER_MONTH)}`;
+      const key = `${a.instrument!.id}/${Math.floor(tx.day / monthLength(scenario))}`;
       spend.set(key, (spend.get(key) ?? 0) + tx.units * a.step.inLot);
     }
     for (const e of result.entries) {

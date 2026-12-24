@@ -3,7 +3,8 @@ import type { Action } from '../src/catalog.ts';
 import { bestClaims, breakpoints } from '../src/decode.ts';
 import { Simulator } from '../src/simulate.ts';
 import type { Benefit, Catalog, Scenario } from '../src/types.ts';
-import { bestOnPath, cyclesFrom } from './generate.ts';
+import type { Tx } from '../src/types.ts';
+import { bestOnPath, cyclesFrom, rng } from './generate.ts';
 
 export interface Finding {
   /** 고리가 있다고 경보를 냈는지 */
@@ -100,4 +101,69 @@ export function stateSearch(catalog: Catalog, scenario: Scenario, limit = 10000)
     queue = next;
   }
   return { flagged: profit > 0, profit };
+}
+
+interface Part {
+  path: Action[];
+  units: number;
+  perDay: number;
+  from: number;
+  to: number;
+}
+
+/**
+ * 가장 강한 비교 대상. 경로 여러 개를 날짜 구간과 거래 크기까지 정해 섞고, 하나씩 바꿔 보며 나아지면 남긴다.
+ * 실적 채우기용 구매도 섞을 수 있다. 같은 시뮬레이터와 같은 시간을 쓴다.
+ */
+export function hillClimb(catalog: Catalog, scenario: Scenario, seconds: number, seed: number): Finding {
+  const r = rng(seed);
+  const paths = cyclesFrom(catalog, expand(catalog, scenario), 5);
+  if (!paths.length) return { flagged: false, profit: 0 };
+  const fresh = (): Part => {
+    const path = r.pick(paths);
+    const from = r.chance(0.5) ? 0 : r.int(0, scenario.days - 1);
+    return { path, units: r.pick(breakpoints(path[0])), perDay: r.int(1, path[0].maxTxPerDay), from, to: r.chance(0.5) ? scenario.days - 5 : r.int(from, scenario.days - 1) };
+  };
+  const score = (parts: Part[]): number => {
+    const sim = new Simulator(catalog, scenario);
+    const act = (a: Action, units: number): boolean => {
+      const tx: Tx = { day: sim.day, step: a.step.id, instrument: a.instrument?.id ?? null, units, claims: bestClaims(sim, a, units).ids };
+      return !sim.execute(tx);
+    };
+    const after = [...new Set(parts.flatMap((p) => p.path.slice(1)))];
+    for (let day = 0; day < scenario.days; day++) {
+      if (sim.advanceTo(day)) return -Infinity;
+      for (const p of parts) if (day >= p.from && day <= p.to) for (let k = 0; k < p.perDay; k++) if (sim.maxUnitsNow(p.path[0]) >= p.units) act(p.path[0], p.units);
+      for (const a of after) for (let k = 0; k < 4; k++) {
+        const u = sim.maxUnitsNow(a);
+        if (!u || (a.step.feePerTx && u * a.step.outLot < a.step.feePerTx * 50 && day < scenario.days - 4) || !act(a, u)) break;
+      }
+    }
+    const end = sim.finish();
+    return end.ok ? end.profit : -Infinity;
+  };
+  let best = 0;
+  const stop = performance.now() + seconds * 1000;
+  while (performance.now() < stop) {
+    let now = [fresh()];
+    let value = score(now);
+    for (let stale = 0; stale < 150 && performance.now() < stop; stale++) {
+      const next = now.map((p) => ({ ...p }));
+      const w = r.int(0, next.length - 1);
+      const move = r.next();
+      if (move < 0.25 && next.length < 5) next.push(fresh());
+      else if (move < 0.35 && next.length > 1) next.splice(w, 1);
+      else if (move < 0.5) next[w].units = r.chance(0.6) ? r.pick(breakpoints(next[w].path[0])) : r.int(next[w].path[0].minUnits, next[w].path[0].step.maxUnits);
+      else if (move < 0.65) next[w].perDay = r.int(1, next[w].path[0].maxTxPerDay);
+      else if (move < 0.85) next[w].from = r.int(0, scenario.days - 1);
+      else next[w].to = r.int(next[w].from, scenario.days - 1);
+      const v = score(next);
+      if (v > value || (v === value && r.chance(0.5))) {
+        if (v > value) stale = 0;
+        [now, value] = [next, v];
+      }
+    }
+    best = Math.max(best, value);
+  }
+  return { flagged: best > 0, profit: best };
 }
