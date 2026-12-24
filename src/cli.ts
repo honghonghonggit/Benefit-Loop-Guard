@@ -2,21 +2,23 @@ import fs from 'node:fs';
 import { parseArgs } from 'node:util';
 import { analyze, growsForever } from './analyze.ts';
 import type { CaseFile } from './case.ts';
+import { exportProof } from './export.ts';
 import { suggest, without } from './fix.ts';
 
 /** 종료 코드: 0 안전, 1 고리 있음, 2 증명하지 못함, 3 입력 오류. 배포 전 자동 점검에 그대로 쓸 수 있다. */
 const { values, positionals } = parseArgs({
   allowPositionals: true,
-  options: { fix: { type: 'boolean' }, json: { type: 'boolean' }, allowance: { type: 'string' } },
+  options: { fix: { type: 'boolean' }, json: { type: 'boolean' }, allowance: { type: 'string' }, proof: { type: 'string' } },
 });
 const won = (n: number) => `${n.toLocaleString('ko-KR')}`;
 
 try {
-  if (!positionals[0]) throw new Error('사용법: npm run check -- <규칙 파일.json> [--fix] [--allowance 금액] [--json]');
+  if (!positionals[0]) throw new Error('사용법: npm run check -- <규칙 파일.json> [--fix] [--allowance 금액] [--json] [--proof 저장할 파일]');
   const c: CaseFile = JSON.parse(fs.readFileSync(positionals[0], 'utf8'));
   const allowance = values.allowance === undefined ? (c.allowance ?? 0) : Number(values.allowance);
   if (!Number.isSafeInteger(allowance) || allowance < 0) throw new Error('--allowance는 0 이상의 정수여야 합니다');
   const a = await analyze(c.catalog, c.scenario, { allowance });
+  if (values.proof) fs.writeFileSync(values.proof, JSON.stringify(exportProof(c.catalog, c.scenario, a)));
   if (values.json) {
     console.log(JSON.stringify({ verdict: a.verdict, lower: a.lower, upper: a.upper, plan: a.plan, parties: a.result.parties }, null, 2));
   } else {

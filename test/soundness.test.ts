@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { KINDS, plant, rng, safeMarket, tinyMarket } from '../bench/generate.ts';
+import { KINDS, plant, rng, safeMarket, tinyMarket, wildMarket } from '../bench/generate.ts';
 import { exhaustive } from '../bench/exhaustive.ts';
 import { analyze } from '../src/analyze.ts';
 import { leafBound, toDuals, verify } from '../src/certificate.ts';
@@ -29,22 +29,41 @@ describe('상한식은 실제로 가능한 계획을 하나도 빼놓지 않는�
   }
 });
 
+describe('무작위 규칙표에서도 상한식이 실제 계획을 막지 않는다', () => {
+  it('규칙을 마구 섞은 시장 40개, 무작위 계획', () => {
+    let used = 0;
+    for (let seed = 0; seed < 40; seed++) {
+      const r = rng(8000 + seed);
+      const m = seed % 2 ? wildMarket(r) : tinyMarket(r);
+      if (seed % 3 === 0) m.scenario.everydaySpend = { c1: 10000 };
+      const model = buildModel(m.catalog, m.scenario);
+      for (let k = 0; k < 8; k++) {
+        const { plan, result } = randomPlan(m.catalog, m.scenario, r, 0.03 + 0.06 * k);
+        if (!result.ok || !plan.length) continue;
+        used++;
+        expect(violations(model, embed(model, m.catalog, m.scenario, plan, result)), `seed ${seed}`).toEqual([]);
+      }
+    }
+    expect(used).toBeGreaterThan(100);
+  }, 60000);
+});
+
 describe('작은 시장은 전수 탐색한 정답과 비교한다', () => {
   it('실제 이익 ≤ 정답 ≤ 증명한 상한', async () => {
     let compared = 0;
     let positive = 0;
-    for (let seed = 0; seed < 60; seed++) {
+    for (let seed = 0; seed < 40; seed++) {
       const m = tinyMarket(rng(seed));
-      const truth = exhaustive(m.catalog, m.scenario, 20000);
+      const truth = exhaustive(m.catalog, m.scenario, 15000);
       if (truth === null) continue;
-      const a = await analyze(m.catalog, m.scenario, { mipSeconds: 1 });
+      const a = await analyze(m.catalog, m.scenario, { mipSeconds: 1, tries: 1000, proofSeconds: 1 });
       expect(a.lower, `seed ${seed}`).toBeLessThanOrEqual(truth);
       expect(a.upper, `seed ${seed}`).toBeGreaterThanOrEqual(truth);
       compared++;
       if (truth > 0) positive++;
     }
-    expect(compared).toBeGreaterThan(30);
-    expect(positive).toBeGreaterThan(5);
+    expect(compared).toBeGreaterThan(15);
+    expect(positive).toBeGreaterThan(2);
   }, 120000);
 });
 

@@ -9,6 +9,8 @@ import type { Benefit, Catalog, Scenario } from './types.ts';
  * 내림 처리와 하루 안의 순서는 사용자에게 유리한 쪽으로 풀어 둔다. test/soundness.test.ts가 이 원칙을 검사한다.
  */
 export interface Row {
+  /** docs/PROOF_FORMAT.md에 적은 이름. 증명 파일은 번호가 아니라 이 이름으로 식을 가리킨다. */
+  name: string;
   idx: number[];
   coef: number[];
   /** eq면 Ax = b, 아니면 Ax <= b */
@@ -76,9 +78,9 @@ export function buildModel(catalog: Catalog, scenario: Scenario): Model {
     m.branch.push(branch);
     return m.names.length - 1;
   };
-  const row = (terms: [number, number][], b: number, eq = false): number => {
+  const row = (name: string, terms: [number, number][], b: number, eq = false): number => {
     const used = terms.filter(([, c]) => c !== 0);
-    m.rows.push({ idx: used.map(([i]) => i), coef: used.map(([, c]) => c), eq, b });
+    m.rows.push({ name, idx: used.map(([i]) => i), coef: used.map(([, c]) => c), eq, b });
     return m.rows.length - 1;
   };
 
@@ -105,8 +107,9 @@ export function buildModel(catalog: Catalog, scenario: Scenario): Model {
       const coarse = step.inLot >= 100;
       const U = variable(`units/${a.key}/${t}`, maxTx * step.maxUnits, true, coarse);
       const N = variable(`tx/${a.key}/${t}`, maxTx, true);
-      row([[N, a.minUnits], [U, -1]], 0);
-      row([[U, 1], [N, -step.maxUnits]], 0);
+      const at = `${a.key}/${t}`;
+      row(`min/${at}`, [[N, a.minUnits], [U, -1]], 0);
+      row(`max/${at}`, [[U, 1], [N, -step.maxUnits]], 0);
       perStep.set(step.id, [...(perStep.get(step.id) ?? []), [N, 1]]);
       if (step.maxUnitsPerMonth !== undefined) collect(`units/${step.id}/${month}`, U, 1);
       if (a.countsAsSpend) collect(`spend/${instrument!.id}/${month}`, U, step.inLot);
@@ -126,11 +129,11 @@ export function buildModel(catalog: Catalog, scenario: Scenario): Model {
         const Z = variable(`claimTx/${b.id}/${a.key}/${t}`, maxTx, true);
         const V = variable(`claimUnits/${b.id}/${a.key}/${t}`, maxTx * step.maxUnits, true, coarse);
         // 혜택을 받은 거래만 따로 센다. 섞어서 세면 작은 거래가 큰 거래의 최소 금액 조건을 빌려 쓰게 된다.
-        row([[Z, minUnits], [V, -1]], 0);
-        row([[V, 1], [Z, -step.maxUnits]], 0);
-        row([[G, 1], [Z, -top]], 0);
-        if (b.reward.kind === 'rate') row([[G, 10000], [V, -b.reward.bp * step.inLot]], 0);
-        if (b.reward.kind === 'remainder' && minAmount % b.reward.modulus === 0) row([[Z, minAmount], [G, 1], [V, -step.inLot]], 0);
+        row(`claimMin/${b.id}/${at}`, [[Z, minUnits], [V, -1]], 0);
+        row(`claimMax/${b.id}/${at}`, [[V, 1], [Z, -step.maxUnits]], 0);
+        row(`claimTop/${b.id}/${at}`, [[G, 1], [Z, -top]], 0);
+        if (b.reward.kind === 'rate') row(`claimRate/${b.id}/${at}`, [[G, 10000], [V, -b.reward.bp * step.inLot]], 0);
+        if (b.reward.kind === 'remainder' && minAmount % b.reward.modulus === 0) row(`claimRest/${b.id}/${at}`, [[Z, minAmount], [G, 1], [V, -step.inLot]], 0);
         const key = b.stackGroup ?? `solo:${b.id}`;
         groups.set(key, [...(groups.get(key) ?? []), { units: V, tx: Z }]);
         claims.set(b.id, { reward: G, tx: Z, units: V });
@@ -139,19 +142,19 @@ export function buildModel(catalog: Catalog, scenario: Scenario): Model {
         if (b.capGroup) collect(`group/${b.capGroup}/${month}`, G, 1);
         if (b.monthlyCap !== undefined || b.requiresSpend) collect(`reward/${b.id}/${month}`, G, 1);
       }
-      for (const members of groups.values()) {
+      for (const [group, members] of groups) {
         const rest = (c: number): [number, number][] => members.map((x) => [x.tx, c]);
         const units = (c: number): [number, number][] => members.map((x) => [x.units, c]);
-        row([...rest(1), [N, -1]], 0);
+        row(`groupTx/${group}/${at}`, [...rest(1), [N, -1]], 0);
         // 혜택을 받지 않은 나머지 거래도 최소·최대 수량을 지켜야 한다.
-        row([[N, a.minUnits], ...rest(-a.minUnits), [U, -1], ...units(1)], 0);
-        row([[U, 1], ...units(-1), [N, -step.maxUnits], ...rest(step.maxUnits)], 0);
+        row(`plainMin/${group}/${at}`, [[N, a.minUnits], ...rest(-a.minUnits), [U, -1], ...units(1)], 0);
+        row(`plainMax/${group}/${at}`, [[U, 1], ...units(-1), [N, -step.maxUnits], ...rest(step.maxUnits)], 0);
       }
       vars.set(a.key, { units: U, tx: N, claims });
     }
     for (const a of actions) {
       const terms = perStep.get(a.step.id);
-      if (terms && terms.length > 1) row(terms, a.maxTxPerDay);
+      if (terms && terms.length > 1) row(`dayTx/${a.step.id}/${t}`, terms, a.maxTxPerDay);
       perStep.delete(a.step.id);
     }
     m.day.push(vars);
@@ -160,18 +163,18 @@ export function buildModel(catalog: Catalog, scenario: Scenario): Model {
   // 월 한도와 횟수
   for (const s of catalog.steps) {
     if (s.maxUnitsPerMonth === undefined) continue;
-    for (let k = 0; k < months; k++) row(monthly.get(`units/${s.id}/${k}`) ?? [], s.maxUnitsPerMonth);
+    for (let k = 0; k < months; k++) row(`monthUnits/${s.id}/${k}`, monthly.get(`units/${s.id}/${k}`) ?? [], s.maxUnitsPerMonth);
   }
-  for (const g of catalog.capGroups ?? []) for (let k = 0; k < months; k++) row(monthly.get(`group/${g.id}/${k}`) ?? [], g.monthlyCap);
+  for (const g of catalog.capGroups ?? []) for (let k = 0; k < months; k++) row(`capGroup/${g.id}/${k}`, monthly.get(`group/${g.id}/${k}`) ?? [], g.monthlyCap);
   const tierVar = new Map<string, number>();
   for (const b of catalog.benefits) {
     for (let k = 0; k < months; k++) {
       const count = monthly.get(`count/${b.id}/${k}`);
-      if (count) row(count, b.monthlyCount!);
+      if (count) row(`count/${b.id}/${k}`, count, b.monthlyCount!);
       const reward = monthly.get(`reward/${b.id}/${k}`);
       if (!reward) continue;
       if (!b.requiresSpend) {
-        row(reward, b.monthlyCap!);
+        row(`cap/${b.id}/${k}`, reward, b.monthlyCap!);
         continue;
       }
       const { instrument, amount } = b.requiresSpend;
@@ -180,7 +183,7 @@ export function buildModel(catalog: Catalog, scenario: Scenario): Model {
       const everyday = scenario.everydaySpend?.[instrument] ?? 0;
       const known = everyday + (k === 0 ? (scenario.priorSpend?.[instrument] ?? 0) : 0);
       if (k === 0 || known >= amount) {
-        row(reward, known >= amount ? cap : 0);
+        row(`cap/${b.id}/${k}`, reward, known >= amount ? cap : 0);
         continue;
       }
       const key = `${instrument}/${amount}/${k}`;
@@ -188,10 +191,10 @@ export function buildModel(catalog: Catalog, scenario: Scenario): Model {
       if (u === undefined) {
         u = variable(`tier/${key}`, 1, true);
         tierVar.set(key, u);
-        const spend = row([[u, amount], ...(monthly.get(`spend/${instrument}/${k - 1}`) ?? []).map(([v, c]): [number, number] => [v, -c])], everyday);
+        const spend = row(`spend/${key}`, [[u, amount], ...(monthly.get(`spend/${instrument}/${k - 1}`) ?? []).map(([v, c]): [number, number] => [v, -c])], everyday);
         m.tiers.push({ index: u, row: spend, instrument, amount, month: k });
       }
-      row([...reward, [u, -cap]], 0);
+      row(`cap/${b.id}/${k}`, [...reward, [u, -cap]], 0);
     }
   }
 
@@ -205,7 +208,7 @@ export function buildModel(catalog: Catalog, scenario: Scenario): Model {
       for (let d = Math.max(0, t - span + 1); d <= t; d++) for (const a of own) terms.push([m.day[d].get(a.key)!.units, a.step.inLot]);
       // 창이 아직 자라는 중이면 다음 날 식이 이 식을 포함하므로 만들지 않는다.
       if (t < T - 1 && t < span - 1) continue;
-      row(terms, i.creditLimit);
+      row(`credit/${i.id}/${t}`, terms, i.creditLimit);
     }
   }
 
@@ -218,14 +221,14 @@ export function buildModel(catalog: Catalog, scenario: Scenario): Model {
       const H = variable(`hold/${asset.id}/${t}`, Infinity, false);
       const terms: [number, number][] = [[H, 1], ...flow.get(asset.id)![t].map(([v, c]): [number, number] => [v, -c])];
       if (prev >= 0) terms.push([prev, -1]);
-      list.push(row(merge(terms), t === 0 && asset.id === catalog.cash ? scenario.capital : 0, true));
+      list.push(row(`balance/${asset.id}/${t}`, merge(terms), t === 0 && asset.id === catalog.cash ? scenario.capital : 0, true));
       prev = H;
     }
     m.balanceRows.set(asset.id, list);
     if (asset.id === catalog.cash) cashEnd = prev;
   }
   m.final = variable('final', Infinity, false);
-  m.finalRow = row(merge([[m.final, 1], [cashEnd, -1], ...flow.get(catalog.cash)![T].map(([v, c]): [number, number] => [v, -c])]), 0, true);
+  m.finalRow = row('final', merge([[m.final, 1], [cashEnd, -1], ...flow.get(catalog.cash)![T].map(([v, c]): [number, number] => [v, -c])]), 0, true);
   return m;
 }
 
