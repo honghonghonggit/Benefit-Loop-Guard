@@ -1,0 +1,2831 @@
+{
+ "rows": [
+  {
+   "seed": 30500,
+   "kind": "rate",
+   "allowance": 0,
+   "before": 0,
+   "loss": 23948,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "혜택율을 2%로 인하",
+    "kept": 0.19268923456980727
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.19268923456980727,
+     "upper": 0
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.08684911413903576,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": null,
+   "ms": 8511
+  },
+  {
+   "seed": 30501,
+   "kind": "rate",
+   "allowance": 0,
+   "before": 0,
+   "loss": 78536,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "혜택율을 1.4%로 인하",
+    "kept": 0.16488520799414835
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.16488520799414835,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": null,
+   "ms": 8009
+  },
+  {
+   "seed": 30502,
+   "kind": "rate",
+   "allowance": 0,
+   "before": 0,
+   "loss": 10305,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "혜택율을 2.5%로 인하",
+    "kept": 0.8195730706075529
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.8195730706075529,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": null,
+   "ms": 5676
+  },
+  {
+   "seed": 30503,
+   "kind": "rate",
+   "allowance": 0,
+   "before": 0,
+   "loss": 105994,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "혜택율을 1.4%로 인하",
+    "kept": 0.19773627617430653
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.19773627617430653,
+     "upper": 0
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.042444821731748725,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": null,
+   "ms": 9486
+  },
+  {
+   "seed": 30504,
+   "kind": "rate",
+   "allowance": 0,
+   "before": 0,
+   "loss": 137288,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "혜택율을 1.8%로 인하",
+    "kept": 0.20499247022315517
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.20499247022315517,
+     "upper": 0
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.0342262583854333,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": null,
+   "ms": 2357
+  },
+  {
+   "seed": 30505,
+   "kind": "rate",
+   "allowance": 0,
+   "before": 0,
+   "loss": 143716,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "혜택율을 1.5%로 인하",
+    "kept": 0.17081184684890244
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.17081184684890244,
+     "upper": 0
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.0342262583854333,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": null,
+   "ms": 6502
+  },
+  {
+   "seed": 31500,
+   "kind": "fixed",
+   "allowance": 0,
+   "before": 0,
+   "loss": 21026,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "할인액을 300원으로 인하",
+    "kept": 0.1
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.1,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": null,
+   "ms": 4384
+  },
+  {
+   "seed": 31501,
+   "kind": "fixed",
+   "allowance": 0,
+   "before": 0,
+   "loss": 13820,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "할인액을 100원으로 인하",
+    "kept": 0.05
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.05,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": null,
+   "ms": 4024
+  },
+  {
+   "seed": 31502,
+   "kind": "fixed",
+   "allowance": 0,
+   "before": 0,
+   "loss": 43327,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "할인액을 200원으로 인하",
+    "kept": 0.04
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.04,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": null,
+   "ms": 5514
+  },
+  {
+   "seed": 31503,
+   "kind": "fixed",
+   "allowance": 0,
+   "before": 0,
+   "loss": 33269,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "할인액을 900원으로 인하",
+    "kept": 0.3
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.3,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": null,
+   "ms": 3817
+  },
+  {
+   "seed": 31504,
+   "kind": "fixed",
+   "allowance": 0,
+   "before": 0,
+   "loss": 79400,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "할인액을 500원으로 인하",
+    "kept": 0.1
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.1,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": null,
+   "ms": 1775
+  },
+  {
+   "seed": 31505,
+   "kind": "fixed",
+   "allowance": 0,
+   "before": 0,
+   "loss": 16784,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "할인액을 100원으로 인하",
+    "kept": 0.03333333333333333
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.03333333333333333,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": null,
+   "ms": 5363
+  },
+  {
+   "seed": 32500,
+   "kind": "remainder",
+   "allowance": 0,
+   "before": 0,
+   "loss": 143720,
+   "upperAfter": 0,
+   "best": {
+    "kind": "perTxCap",
+    "label": "거래당 한도를 200원으로 제한",
+    "kept": 0.6666666666666666
+   },
+   "options": [
+    {
+     "kind": "perTxCap",
+     "kept": 0.6666666666666666,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": null,
+   "ms": 859
+  },
+  {
+   "seed": 32501,
+   "kind": "remainder",
+   "allowance": 0,
+   "before": 0,
+   "loss": 28369,
+   "upperAfter": 0,
+   "best": {
+    "kind": "perTxCap",
+    "label": "거래당 한도를 200원으로 제한",
+    "kept": 0.6666666666666666
+   },
+   "options": [
+    {
+     "kind": "perTxCap",
+     "kept": 0.6666666666666666,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": null,
+   "ms": 4185
+  },
+  {
+   "seed": 32502,
+   "kind": "remainder",
+   "allowance": 0,
+   "before": 0,
+   "loss": 31100,
+   "upperAfter": 0,
+   "best": {
+    "kind": "perTxCap",
+    "label": "거래당 한도를 100원으로 제한",
+    "kept": 0.3333333333333333
+   },
+   "options": [
+    {
+     "kind": "perTxCap",
+     "kept": 0.3333333333333333,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": null,
+   "ms": 3575
+  },
+  {
+   "seed": 32503,
+   "kind": "remainder",
+   "allowance": 0,
+   "before": 0,
+   "loss": 32281,
+   "upperAfter": 0,
+   "best": {
+    "kind": "perTxCap",
+    "label": "거래당 한도를 100원으로 제한",
+    "kept": 0.3333333333333333
+   },
+   "options": [
+    {
+     "kind": "perTxCap",
+     "kept": 0.3333333333333333,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": null,
+   "ms": 3770
+  },
+  {
+   "seed": 32504,
+   "kind": "remainder",
+   "allowance": 0,
+   "before": 0,
+   "loss": 140592,
+   "upperAfter": 0,
+   "best": {
+    "kind": "perTxCap",
+    "label": "거래당 한도를 200원으로 제한",
+    "kept": 0.6666666666666666
+   },
+   "options": [
+    {
+     "kind": "perTxCap",
+     "kept": 0.6666666666666666,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": null,
+   "ms": 3906
+  },
+  {
+   "seed": 32505,
+   "kind": "remainder",
+   "allowance": 0,
+   "before": 0,
+   "loss": 29492,
+   "upperAfter": 0,
+   "best": {
+    "kind": "perTxCap",
+    "label": "거래당 한도를 100원으로 제한",
+    "kept": 0.3333333333333333
+   },
+   "options": [
+    {
+     "kind": "perTxCap",
+     "kept": 0.3333333333333333,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": null,
+   "ms": 3994
+  },
+  {
+   "seed": 33500,
+   "kind": "tier",
+   "allowance": 0,
+   "before": 0,
+   "loss": 169105,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "혜택율을 1.6%로 인하",
+    "kept": 0.1386481802426343
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.1386481802426343,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": {
+    "kind": "spendExclude",
+    "label": "전월 실적에서 \"giftcard\" 제외",
+    "leak": 169105
+   },
+   "ms": 10269
+  },
+  {
+   "seed": 33501,
+   "kind": "tier",
+   "allowance": 0,
+   "before": 0,
+   "loss": 154405,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "혜택율을 3%로 인하",
+    "kept": 0.21897810218978103
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.21897810218978103,
+     "upper": 0
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.043795620437956206,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": {
+    "kind": "spendExclude",
+    "label": "전월 실적에서 \"giftcard\" 제외",
+    "leak": 154405
+   },
+   "ms": 16471
+  },
+  {
+   "seed": 33502,
+   "kind": "tier",
+   "allowance": 0,
+   "before": 0,
+   "loss": 129942,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "혜택율을 3.3%로 인하",
+    "kept": 0.3283582089552239
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.3283582089552239,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": {
+    "kind": "spendExclude",
+    "label": "전월 실적에서 \"giftcard\" 제외",
+    "leak": 129942
+   },
+   "ms": 15584
+  },
+  {
+   "seed": 33503,
+   "kind": "tier",
+   "allowance": 0,
+   "before": 0,
+   "loss": 64076,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "혜택율을 2.3%로 인하",
+    "kept": 0.4129263913824057
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.4129263913824057,
+     "upper": 0
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.03590664272890485,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": {
+    "kind": "spendExclude",
+    "label": "전월 실적에서 \"giftcard\" 제외",
+    "leak": 64076
+   },
+   "ms": 13930
+  },
+  {
+   "seed": 33504,
+   "kind": "tier",
+   "allowance": 0,
+   "before": 0,
+   "loss": 145567,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "혜택율을 3.3%로 인하",
+    "kept": 0.26045777426992894
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.26045777426992894,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": {
+    "kind": "spendExclude",
+    "label": "전월 실적에서 \"giftcard\" 제외",
+    "leak": 145567
+   },
+   "ms": 15750
+  },
+  {
+   "seed": 33505,
+   "kind": "tier",
+   "allowance": 0,
+   "before": 0,
+   "loss": 77000,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "혜택율을 1.5%로 인하",
+    "kept": 0.20134228187919462
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.20134228187919462,
+     "upper": 0
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.026845637583892617,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": {
+    "kind": "spendExclude",
+    "label": "전월 실적에서 \"giftcard\" 제외",
+    "leak": 77000
+   },
+   "ms": 14946
+  },
+  {
+   "seed": 34500,
+   "kind": "cross",
+   "allowance": 0,
+   "before": 0,
+   "loss": 134264,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "혜택율을 4.1%로 인하",
+    "kept": 0.3175832687838885
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.3175832687838885,
+     "upper": 0
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.030983733539891558,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": {
+    "kind": "spendExclude",
+    "label": "전월 실적에서 \"giftcard\" 제외",
+    "leak": 134264
+   },
+   "ms": 17223
+  },
+  {
+   "seed": 34501,
+   "kind": "cross",
+   "allowance": 0,
+   "before": 0,
+   "loss": 160262,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "혜택율을 0.6%로 인하",
+    "kept": 0.06688963210702341
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.06688963210702341,
+     "upper": 0
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.022296544035674472,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": {
+    "kind": "spendExclude",
+    "label": "전월 실적에서 \"giftcard\" 제외",
+    "leak": 160262
+   },
+   "ms": 16360
+  },
+  {
+   "seed": 34502,
+   "kind": "cross",
+   "allowance": 0,
+   "before": 0,
+   "loss": 162716,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "혜택율을 2.4%로 인하",
+    "kept": 0.16985138004246284
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.16985138004246284,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": {
+    "kind": "spendExclude",
+    "label": "전월 실적에서 \"giftcard\" 제외",
+    "leak": 162716
+   },
+   "ms": 10737
+  },
+  {
+   "seed": 34503,
+   "kind": "cross",
+   "allowance": 0,
+   "before": 0,
+   "loss": 160748,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "혜택율을 2.4%로 인하",
+    "kept": 0.18867924528301888
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.18867924528301888,
+     "upper": 0
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.015723270440251572,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": {
+    "kind": "spendExclude",
+    "label": "전월 실적에서 \"giftcard\" 제외",
+    "leak": 160748
+   },
+   "ms": 9889
+  },
+  {
+   "seed": 34504,
+   "kind": "cross",
+   "allowance": 0,
+   "before": 0,
+   "loss": 143516,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "혜택율을 4%로 인하",
+    "kept": 0.27529249827942187
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.27529249827942187,
+     "upper": 0
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.03364686090081823,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": {
+    "kind": "spendExclude",
+    "label": "전월 실적에서 \"giftcard\" 제외",
+    "leak": 143216
+   },
+   "ms": 19219
+  },
+  {
+   "seed": 34505,
+   "kind": "cross",
+   "allowance": 0,
+   "before": 0,
+   "loss": 144734,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "혜택율을 3.5%로 인하",
+    "kept": 0.26881720430107525
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.26881720430107525,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": {
+    "kind": "spendExclude",
+    "label": "전월 실적에서 \"giftcard\" 제외",
+    "leak": 144734
+   },
+   "ms": 9434
+  },
+  {
+   "seed": 35500,
+   "kind": "pair",
+   "allowance": 0,
+   "before": 0,
+   "loss": 124697,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "새 혜택율을 모두 지금의 33%로 인하",
+    "kept": 0.3297126090589359
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.3297126090589359,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": null,
+   "ms": 15234
+  },
+  {
+   "seed": 35501,
+   "kind": "pair",
+   "allowance": 0,
+   "before": 0,
+   "loss": 36828,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "새 혜택율을 모두 지금의 29%로 인하",
+    "kept": 0.2887293764731092
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.2887293764731092,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": null,
+   "ms": 20152
+  },
+  {
+   "seed": 35502,
+   "kind": "pair",
+   "allowance": 0,
+   "before": 0,
+   "loss": 127349,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "새 혜택율을 모두 지금의 21%로 인하",
+    "kept": 0.20767825592189984
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.20767825592189984,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": null,
+   "ms": 19002
+  },
+  {
+   "seed": 35503,
+   "kind": "pair",
+   "allowance": 0,
+   "before": 0,
+   "loss": 53046,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "혜택율을 0.4%로 인하",
+    "kept": 0.5985753676470589
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.5985753676470589,
+     "upper": 0
+    },
+    {
+     "kind": "reward",
+     "kept": 0.5985753676470589,
+     "upper": 0
+    },
+    {
+     "kind": "reward",
+     "kept": 0.5848805147058823,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0.5068474264705882,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0.5068474264705882,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0.4931525735294117,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0.4931525735294117,
+     "upper": 0
+    },
+    {
+     "kind": "noStack",
+     "kept": 0.38000919117647064,
+     "upper": 0
+    },
+    {
+     "kind": "noStack",
+     "kept": 0.38000919117647064,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": null,
+   "ms": 14534
+  },
+  {
+   "seed": 35504,
+   "kind": "pair",
+   "allowance": 0,
+   "before": 0,
+   "loss": 31970,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "혜택율을 1%로 인하",
+    "kept": 0.47019961892551204
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.47019961892551204,
+     "upper": 0
+    },
+    {
+     "kind": "reward",
+     "kept": 0.4693270651922296,
+     "upper": 0
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.4080168100147802,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0.381305981444878,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0.381305981444878,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": null,
+   "ms": 10556
+  },
+  {
+   "seed": 35505,
+   "kind": "pair",
+   "allowance": 0,
+   "before": 0,
+   "loss": 46837,
+   "upperAfter": 0,
+   "best": {
+    "kind": "reward",
+    "label": "새 혜택율을 모두 지금의 29%로 인하",
+    "kept": 0.28918206696172166
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.28918206696172166,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": null,
+   "ms": 20020
+  },
+  {
+   "seed": 30500,
+   "kind": "rate",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 23948,
+   "upperAfter": 4814,
+   "best": {
+    "kind": "monthlyCap",
+    "label": "월 한도를 3,000원으로 제한",
+    "kept": 0.5617014706449992
+   },
+   "options": [
+    {
+     "kind": "monthlyCap",
+     "kept": 0.5617014706449992,
+     "upper": 4814
+    },
+    {
+     "kind": "reward",
+     "kept": 0.23121164164125518,
+     "upper": 4998
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.08684911413903576,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 2886,
+   "naive": null,
+   "ms": 13433
+  },
+  {
+   "seed": 30501,
+   "kind": "rate",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 79301,
+   "upperAfter": 4954,
+   "best": {
+    "kind": "monthlyCap",
+    "label": "월 한도를 3,000원으로 제한",
+    "kept": 0.6113824591208324
+   },
+   "options": [
+    {
+     "kind": "monthlyCap",
+     "kept": 0.6113824591208324,
+     "upper": 4954
+    },
+    {
+     "kind": "reward",
+     "kept": 0.20023123569524076,
+     "upper": 4414
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 2854,
+   "naive": null,
+   "ms": 14847
+  },
+  {
+   "seed": 30502,
+   "kind": "rate",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 10305,
+   "upperAfter": 4153,
+   "best": {
+    "kind": "monthlyCount",
+    "label": "월 2회까지만 적용",
+    "kept": 1
+   },
+   "options": [
+    {
+     "kind": "monthlyCount",
+     "kept": 1,
+     "upper": 4153
+    },
+    {
+     "kind": "monthlyCap",
+     "kept": 1,
+     "upper": 4766
+    },
+    {
+     "kind": "reward",
+     "kept": 0.8852545155993428,
+     "upper": 3384
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.19704433497536947,
+     "upper": 4085
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 4031,
+   "naive": null,
+   "ms": 9481
+  },
+  {
+   "seed": 30503,
+   "kind": "rate",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 105994,
+   "upperAfter": 4731,
+   "best": {
+    "kind": "monthlyCap",
+    "label": "월 한도를 3,000원으로 제한",
+    "kept": 0.6536502546689303
+   },
+   "options": [
+    {
+     "kind": "monthlyCap",
+     "kept": 0.6536502546689303,
+     "upper": 4731
+    },
+    {
+     "kind": "reward",
+     "kept": 0.24012450481041323,
+     "upper": 4074
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.042444821731748725,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 2760,
+   "naive": null,
+   "ms": 16816
+  },
+  {
+   "seed": 30504,
+   "kind": "rate",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 137288,
+   "upperAfter": 4713,
+   "best": {
+    "kind": "monthlyCap",
+    "label": "월 한도를 3,000원으로 제한",
+    "kept": 0.6043444530643909
+   },
+   "options": [
+    {
+     "kind": "monthlyCap",
+     "kept": 0.6043444530643909,
+     "upper": 4713
+    },
+    {
+     "kind": "reward",
+     "kept": 0.23917309359740793,
+     "upper": 4362
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.0684525167708666,
+     "upper": 2362
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 3348,
+   "naive": null,
+   "ms": 7088
+  },
+  {
+   "seed": 30505,
+   "kind": "rate",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 143716,
+   "upperAfter": 4928,
+   "best": {
+    "kind": "monthlyCap",
+    "label": "월 한도를 3,000원으로 제한",
+    "kept": 0.604344453064391
+   },
+   "options": [
+    {
+     "kind": "monthlyCap",
+     "kept": 0.604344453064391,
+     "upper": 4928
+    },
+    {
+     "kind": "reward",
+     "kept": 0.2049924702231552,
+     "upper": 4644
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.0342262583854333,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 3744,
+   "naive": null,
+   "ms": 14704
+  },
+  {
+   "seed": 31500,
+   "kind": "fixed",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 21026,
+   "upperAfter": 3564,
+   "best": {
+    "kind": "monthlyCap",
+    "label": "월 한도를 2,000원으로 제한",
+    "kept": 0.3333333333333333
+   },
+   "options": [
+    {
+     "kind": "monthlyCap",
+     "kept": 0.3333333333333333,
+     "upper": 3564
+    },
+    {
+     "kind": "reward",
+     "kept": 0.3,
+     "upper": 4584
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 2730,
+   "naive": null,
+   "ms": 8745
+  },
+  {
+   "seed": 31501,
+   "kind": "fixed",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 13820,
+   "upperAfter": 3644,
+   "best": {
+    "kind": "monthlyCap",
+    "label": "월 한도를 2,000원으로 제한",
+    "kept": 0.7272727272727273
+   },
+   "options": [
+    {
+     "kind": "monthlyCap",
+     "kept": 0.7272727272727273,
+     "upper": 3644
+    },
+    {
+     "kind": "monthlyCount",
+     "kept": 0.7272727272727273,
+     "upper": 3644
+    },
+    {
+     "kind": "reward",
+     "kept": 0.4,
+     "upper": 4979
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 2910,
+   "naive": null,
+   "ms": 8393
+  },
+  {
+   "seed": 31502,
+   "kind": "fixed",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 43327,
+   "upperAfter": 3673,
+   "best": {
+    "kind": "monthlyCap",
+    "label": "월 한도를 2,000원으로 제한",
+    "kept": 0.2
+   },
+   "options": [
+    {
+     "kind": "monthlyCap",
+     "kept": 0.2,
+     "upper": 3673
+    },
+    {
+     "kind": "reward",
+     "kept": 0.18,
+     "upper": 4918
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 1977,
+   "naive": null,
+   "ms": 9584
+  },
+  {
+   "seed": 31503,
+   "kind": "fixed",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 33269,
+   "upperAfter": 4103,
+   "best": {
+    "kind": "monthlyCap",
+    "label": "월 한도를 3,000원으로 제한",
+    "kept": 0.5
+   },
+   "options": [
+    {
+     "kind": "monthlyCap",
+     "kept": 0.5,
+     "upper": 4103
+    },
+    {
+     "kind": "monthlyCount",
+     "kept": 0.5,
+     "upper": 4103
+    },
+    {
+     "kind": "reward",
+     "kept": 0.36666666666666664,
+     "upper": 3035
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 0,
+   "naive": null,
+   "ms": 8088
+  },
+  {
+   "seed": 31504,
+   "kind": "fixed",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 79400,
+   "upperAfter": 3555,
+   "best": {
+    "kind": "monthlyCap",
+    "label": "월 한도를 2,000원으로 제한",
+    "kept": 0.2909090909090909
+   },
+   "options": [
+    {
+     "kind": "monthlyCap",
+     "kept": 0.2909090909090909,
+     "upper": 3555
+    },
+    {
+     "kind": "reward",
+     "kept": 0.16,
+     "upper": 4399
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 1400,
+   "naive": null,
+   "ms": 6933
+  },
+  {
+   "seed": 31505,
+   "kind": "fixed",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 16784,
+   "upperAfter": 3788,
+   "best": {
+    "kind": "monthlyCap",
+    "label": "월 한도를 2,000원으로 제한",
+    "kept": 0.3333333333333333
+   },
+   "options": [
+    {
+     "kind": "monthlyCap",
+     "kept": 0.3333333333333333,
+     "upper": 3788
+    },
+    {
+     "kind": "reward",
+     "kept": 0.3,
+     "upper": 4447
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 3534,
+   "naive": null,
+   "ms": 10212
+  },
+  {
+   "seed": 32500,
+   "kind": "remainder",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 143720,
+   "upperAfter": 3898,
+   "best": {
+    "kind": "monthlyCount",
+    "label": "월 3회까지만 적용",
+    "kept": 1
+   },
+   "options": [
+    {
+     "kind": "monthlyCount",
+     "kept": 1,
+     "upper": 3898
+    },
+    {
+     "kind": "monthlyCap",
+     "kept": 1,
+     "upper": 4331
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.6666666666666666,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 2212,
+   "naive": null,
+   "ms": 6151
+  },
+  {
+   "seed": 32501,
+   "kind": "remainder",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 28369,
+   "upperAfter": 3917,
+   "best": {
+    "kind": "monthlyCount",
+    "label": "월 3회까지만 적용",
+    "kept": 1
+   },
+   "options": [
+    {
+     "kind": "monthlyCount",
+     "kept": 1,
+     "upper": 3917
+    },
+    {
+     "kind": "monthlyCap",
+     "kept": 1,
+     "upper": 4353
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.6666666666666666,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 3456,
+   "naive": null,
+   "ms": 8100
+  },
+  {
+   "seed": 32502,
+   "kind": "remainder",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 31100,
+   "upperAfter": 4253,
+   "best": {
+    "kind": "monthlyCount",
+    "label": "월 3회까지만 적용",
+    "kept": 1
+   },
+   "options": [
+    {
+     "kind": "monthlyCount",
+     "kept": 1,
+     "upper": 4253
+    },
+    {
+     "kind": "monthlyCap",
+     "kept": 1,
+     "upper": 4726
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.3333333333333333,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 3408,
+   "naive": null,
+   "ms": 8050
+  },
+  {
+   "seed": 32503,
+   "kind": "remainder",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 30492,
+   "upperAfter": 4427,
+   "best": {
+    "kind": "monthlyCount",
+    "label": "월 3회까지만 적용",
+    "kept": 1
+   },
+   "options": [
+    {
+     "kind": "monthlyCount",
+     "kept": 1,
+     "upper": 4427
+    },
+    {
+     "kind": "monthlyCap",
+     "kept": 1,
+     "upper": 4919
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.3333333333333333,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 4356,
+   "naive": null,
+   "ms": 6702
+  },
+  {
+   "seed": 32504,
+   "kind": "remainder",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 140592,
+   "upperAfter": 3928,
+   "best": {
+    "kind": "monthlyCount",
+    "label": "월 3회까지만 적용",
+    "kept": 1
+   },
+   "options": [
+    {
+     "kind": "monthlyCount",
+     "kept": 1,
+     "upper": 3928
+    },
+    {
+     "kind": "monthlyCap",
+     "kept": 1,
+     "upper": 4365
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.6666666666666666,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 3396,
+   "naive": null,
+   "ms": 9358
+  },
+  {
+   "seed": 32505,
+   "kind": "remainder",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 29492,
+   "upperAfter": 4089,
+   "best": {
+    "kind": "monthlyCount",
+    "label": "월 3회까지만 적용",
+    "kept": 1
+   },
+   "options": [
+    {
+     "kind": "monthlyCount",
+     "kept": 1,
+     "upper": 4089
+    },
+    {
+     "kind": "monthlyCap",
+     "kept": 1,
+     "upper": 4544
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.6666666666666666,
+     "upper": 1513
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 3494,
+   "naive": null,
+   "ms": 8506
+  },
+  {
+   "seed": 33500,
+   "kind": "tier",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 169105,
+   "upperAfter": 3415,
+   "best": {
+    "kind": "monthlyCap",
+    "label": "월 한도를 2,000원으로 제한",
+    "kept": 0.308107067205854
+   },
+   "options": [
+    {
+     "kind": "monthlyCap",
+     "kept": 0.308107067205854,
+     "upper": 3415
+    },
+    {
+     "kind": "reward",
+     "kept": 0.16464471403812825,
+     "upper": 4275
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 2956,
+   "naive": {
+    "kind": "spendExclude",
+    "label": "전월 실적에서 \"giftcard\" 제외",
+    "leak": 169105
+   },
+   "ms": 16771
+  },
+  {
+   "seed": 33501,
+   "kind": "tier",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 154405,
+   "upperAfter": 3593,
+   "best": {
+    "kind": "reward",
+    "label": "혜택율을 3.2%로 인하",
+    "kept": 0.23357664233576642
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.23357664233576642,
+     "upper": 3593
+    },
+    {
+     "kind": "monthlyCap",
+     "kept": 0.21897810218978103,
+     "upper": 4677
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.043795620437956206,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 2290,
+   "naive": {
+    "kind": "spendExclude",
+    "label": "전월 실적에서 \"giftcard\" 제외",
+    "leak": 154405
+   },
+   "ms": 23694
+  },
+  {
+   "seed": 33502,
+   "kind": "tier",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 129942,
+   "upperAfter": 3980,
+   "best": {
+    "kind": "monthlyCap",
+    "label": "월 한도를 3,000원으로 제한",
+    "kept": 0.5306799336650083
+   },
+   "options": [
+    {
+     "kind": "monthlyCap",
+     "kept": 0.5306799336650083,
+     "upper": 3980
+    },
+    {
+     "kind": "reward",
+     "kept": 0.3582089552238806,
+     "upper": 4340
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 3676,
+   "naive": {
+    "kind": "spendExclude",
+    "label": "전월 실적에서 \"giftcard\" 제외",
+    "leak": 129942
+   },
+   "ms": 21211
+  },
+  {
+   "seed": 33503,
+   "kind": "tier",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 64076,
+   "upperAfter": 4627,
+   "best": {
+    "kind": "monthlyCap",
+    "label": "월 한도를 4,000원으로 제한",
+    "kept": 0.718132854578097
+   },
+   "options": [
+    {
+     "kind": "monthlyCap",
+     "kept": 0.718132854578097,
+     "upper": 4627
+    },
+    {
+     "kind": "reward",
+     "kept": 0.4488330341113106,
+     "upper": 3042
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.03590664272890485,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 3626,
+   "naive": {
+    "kind": "spendExclude",
+    "label": "전월 실적에서 \"giftcard\" 제외",
+    "leak": 64076
+   },
+   "ms": 21010
+  },
+  {
+   "seed": 33504,
+   "kind": "tier",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 145567,
+   "upperAfter": 4410,
+   "best": {
+    "kind": "monthlyCap",
+    "label": "월 한도를 3,000원으로 제한",
+    "kept": 0.4209418574059458
+   },
+   "options": [
+    {
+     "kind": "monthlyCap",
+     "kept": 0.4209418574059458,
+     "upper": 4410
+    },
+    {
+     "kind": "reward",
+     "kept": 0.2841357537490134,
+     "upper": 4868
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 963,
+   "naive": {
+    "kind": "spendExclude",
+    "label": "전월 실적에서 \"giftcard\" 제외",
+    "leak": 145567
+   },
+   "ms": 21908
+  },
+  {
+   "seed": 33505,
+   "kind": "tier",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 77000,
+   "upperAfter": 4759,
+   "best": {
+    "kind": "monthlyCap",
+    "label": "월 한도를 3,000원으로 제한",
+    "kept": 0.40268456375838924
+   },
+   "options": [
+    {
+     "kind": "monthlyCap",
+     "kept": 0.40268456375838924,
+     "upper": 4759
+    },
+    {
+     "kind": "reward",
+     "kept": 0.22818791946308725,
+     "upper": 3193
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.026845637583892617,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 3312,
+   "naive": {
+    "kind": "spendExclude",
+    "label": "전월 실적에서 \"giftcard\" 제외",
+    "leak": 77000
+   },
+   "ms": 20382
+  },
+  {
+   "seed": 34500,
+   "kind": "cross",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 133836,
+   "upperAfter": 4855,
+   "best": {
+    "kind": "reward",
+    "label": "혜택율을 4.3%로 인하",
+    "kept": 0.3330751355538342
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.3330751355538342,
+     "upper": 4855
+    },
+    {
+     "kind": "monthlyCap",
+     "kept": 0.23237800154918667,
+     "upper": 4050
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.030983733539891558,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 4620,
+   "naive": {
+    "kind": "spendExclude",
+    "label": "전월 실적에서 \"giftcard\" 제외",
+    "leak": 133836
+   },
+   "ms": 24532
+  },
+  {
+   "seed": 34501,
+   "kind": "cross",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 160262,
+   "upperAfter": 3730,
+   "best": {
+    "kind": "monthlyCap",
+    "label": "월 한도를 2,000원으로 제한",
+    "kept": 0.2229654403567447
+   },
+   "options": [
+    {
+     "kind": "monthlyCap",
+     "kept": 0.2229654403567447,
+     "upper": 3730
+    },
+    {
+     "kind": "reward",
+     "kept": 0.10033444816053512,
+     "upper": 4429
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.044593088071348944,
+     "upper": 1879
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 3314,
+   "naive": {
+    "kind": "spendExclude",
+    "label": "전월 실적에서 \"giftcard\" 제외",
+    "leak": 160262
+   },
+   "ms": 23321
+  },
+  {
+   "seed": 34502,
+   "kind": "cross",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 162716,
+   "upperAfter": 4958,
+   "best": {
+    "kind": "monthlyCap",
+    "label": "월 한도를 3,000원으로 제한",
+    "kept": 0.21231422505307856
+   },
+   "options": [
+    {
+     "kind": "monthlyCap",
+     "kept": 0.21231422505307856,
+     "upper": 4958
+    },
+    {
+     "kind": "reward",
+     "kept": 0.18400566171266808,
+     "upper": 4404
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 3940,
+   "naive": {
+    "kind": "spendExclude",
+    "label": "전월 실적에서 \"giftcard\" 제외",
+    "leak": 162716
+   },
+   "ms": 18404
+  },
+  {
+   "seed": 34503,
+   "kind": "cross",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 160748,
+   "upperAfter": 4839,
+   "best": {
+    "kind": "monthlyCap",
+    "label": "월 한도를 3,000원으로 제한",
+    "kept": 0.2358490566037736
+   },
+   "options": [
+    {
+     "kind": "monthlyCap",
+     "kept": 0.2358490566037736,
+     "upper": 4839
+    },
+    {
+     "kind": "reward",
+     "kept": 0.21226415094339623,
+     "upper": 4783
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.015723270440251572,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 3821,
+   "naive": {
+    "kind": "spendExclude",
+    "label": "전월 실적에서 \"giftcard\" 제외",
+    "leak": 160748
+   },
+   "ms": 15867
+  },
+  {
+   "seed": 34504,
+   "kind": "cross",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 143516,
+   "upperAfter": 4337,
+   "best": {
+    "kind": "monthlyCap",
+    "label": "월 한도를 3,000원으로 제한",
+    "kept": 0.3670566643725625
+   },
+   "options": [
+    {
+     "kind": "monthlyCap",
+     "kept": 0.3670566643725625,
+     "upper": 4337
+    },
+    {
+     "kind": "reward",
+     "kept": 0.289057123193393,
+     "upper": 3493
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.03364686090081823,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 3624,
+   "naive": {
+    "kind": "spendExclude",
+    "label": "전월 실적에서 \"giftcard\" 제외",
+    "leak": 143516
+   },
+   "ms": 25127
+  },
+  {
+   "seed": 34505,
+   "kind": "cross",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 144734,
+   "upperAfter": 4350,
+   "best": {
+    "kind": "monthlyCap",
+    "label": "월 한도를 3,000원으로 제한",
+    "kept": 0.409626216077829
+   },
+   "options": [
+    {
+     "kind": "monthlyCap",
+     "kept": 0.409626216077829,
+     "upper": 4350
+    },
+    {
+     "kind": "reward",
+     "kept": 0.29185867895545314,
+     "upper": 4414
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0,
+     "upper": 0
+    }
+   ],
+   "recheck": 4166,
+   "naive": {
+    "kind": "spendExclude",
+    "label": "전월 실적에서 \"giftcard\" 제외",
+    "leak": 144734
+   },
+   "ms": 15570
+  },
+  {
+   "seed": 35500,
+   "kind": "pair",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 124697,
+   "upperAfter": 4187,
+   "best": {
+    "kind": "reward",
+    "label": "새 혜택율을 모두 지금의 35%로 인하",
+    "kept": 0.3491440452363838
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.3491440452363838,
+     "upper": 4187
+    }
+   ],
+   "recheck": 0,
+   "naive": null,
+   "ms": 26219
+  },
+  {
+   "seed": 35501,
+   "kind": "pair",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 36828,
+   "upperAfter": 4817,
+   "best": {
+    "kind": "monthlyCap",
+    "label": "월 한도를 1,000원으로 제한",
+    "kept": 0.5806192414827512
+   },
+   "options": [
+    {
+     "kind": "monthlyCap",
+     "kept": 0.5806192414827512,
+     "upper": 4817
+    },
+    {
+     "kind": "reward",
+     "kept": 0.32611956288836486,
+     "upper": 4527
+    },
+    {
+     "kind": "reward",
+     "kept": 0.3181379901435611,
+     "upper": 4996
+    },
+    {
+     "kind": "exclude",
+     "kept": 0.3127812299121491,
+     "upper": 2817
+    },
+    {
+     "kind": "exclude",
+     "kept": 0.3127812299121491,
+     "upper": 2817
+    }
+   ],
+   "recheck": 3733,
+   "naive": null,
+   "ms": 31972
+  },
+  {
+   "seed": 35502,
+   "kind": "pair",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 127349,
+   "upperAfter": 4707,
+   "best": {
+    "kind": "reward",
+    "label": "새 혜택율을 모두 지금의 26%로 인하",
+    "kept": 0.25852723624711804
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.25852723624711804,
+     "upper": 4707
+    }
+   ],
+   "recheck": 4134,
+   "naive": null,
+   "ms": 29740
+  },
+  {
+   "seed": 35503,
+   "kind": "pair",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 53046,
+   "upperAfter": 4690,
+   "best": {
+    "kind": "monthlyCap",
+    "label": "월 한도를 3,000원으로 제한",
+    "kept": 1
+   },
+   "options": [
+    {
+     "kind": "monthlyCap",
+     "kept": 1,
+     "upper": 4690
+    },
+    {
+     "kind": "monthlyCap",
+     "kept": 1,
+     "upper": 4821
+    },
+    {
+     "kind": "reward",
+     "kept": 0.6559742647058822,
+     "upper": 4951
+    },
+    {
+     "kind": "reward",
+     "kept": 0.6537224264705882,
+     "upper": 4734
+    },
+    {
+     "kind": "reward",
+     "kept": 0.6443474264705882,
+     "upper": 3864
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.57578125,
+     "upper": 4115
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.5620863970588235,
+     "upper": 3755
+    },
+    {
+     "kind": "exclude",
+     "kept": 0.5068474264705882,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0.5068474264705882,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0.4931525735294117,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0.4931525735294117,
+     "upper": 0
+    },
+    {
+     "kind": "noStack",
+     "kept": 0.38000919117647064,
+     "upper": 0
+    },
+    {
+     "kind": "noStack",
+     "kept": 0.38000919117647064,
+     "upper": 0
+    }
+   ],
+   "recheck": 3855,
+   "naive": null,
+   "ms": 25427
+  },
+  {
+   "seed": 35504,
+   "kind": "pair",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 31970,
+   "upperAfter": 3369,
+   "best": {
+    "kind": "monthlyCap",
+    "label": "월 한도를 2,000원으로 제한",
+    "kept": 0.7271934042060654
+   },
+   "options": [
+    {
+     "kind": "monthlyCap",
+     "kept": 0.7271934042060654,
+     "upper": 3369
+    },
+    {
+     "kind": "reward",
+     "kept": 0.5234788183129444,
+     "upper": 4693
+    },
+    {
+     "kind": "reward",
+     "kept": 0.5084317182185649,
+     "upper": 3766
+    },
+    {
+     "kind": "perTxCap",
+     "kept": 0.4080168100147802,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0.381305981444878,
+     "upper": 0
+    },
+    {
+     "kind": "exclude",
+     "kept": 0.381305981444878,
+     "upper": 0
+    }
+   ],
+   "recheck": 2246,
+   "naive": null,
+   "ms": 15600
+  },
+  {
+   "seed": 35505,
+   "kind": "pair",
+   "allowance": 5000,
+   "before": 0,
+   "loss": 47151,
+   "upperAfter": 4613,
+   "best": {
+    "kind": "reward",
+    "label": "새 혜택율을 모두 지금의 34%로 인하",
+    "kept": 0.33896415419439857
+   },
+   "options": [
+    {
+     "kind": "reward",
+     "kept": 0.33896415419439857,
+     "upper": 4613
+    }
+   ],
+   "recheck": 4361,
+   "naive": null,
+   "ms": 27899
+  }
+ ]
+}
