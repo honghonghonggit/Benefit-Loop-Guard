@@ -32,7 +32,7 @@ interface Plan {
 /**
  * 상한 해에서 옮긴 계획을 조금씩 바꿔 가며 실제 장부에서 더 버는 쪽으로 고친다.
  * 상한 해는 수수료와 묶음을 평균으로 다뤄서, 그대로 옮기면 이익이 작은 고리는 끝수에 묻혀 사라진다.
- * 난수 시드와 시도 횟수를 고정해서 컴퓨터 속도와 상관없이 같은 결과가 나온다.
+ * 난수 시드와 시도 횟수를 고정해서 출발점이 같으면 어느 컴퓨터에서도 같은 결과가 나온다.
  */
 export function improve(catalog: Catalog, scenario: Scenario, model: Model, starts: Decoded[], hint: ArrayLike<number>, tries: number, upper: number): Decoded {
   const r = rng(20261224);

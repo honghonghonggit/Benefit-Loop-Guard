@@ -13,11 +13,11 @@ self.onmessage = async ({ data: ask }: MessageEvent<Ask>) => {
   const { id, type, data: c } = ask;
   const send = (kind: string, body: unknown) => postMessage({ id, kind, body });
   try {
-    const a = await analyze(c.catalog, c.scenario, { allowance: c.allowance, mipSeconds: 2, proofSeconds: 3 });
+    const a = await analyze(c.catalog, c.scenario, { allowance: c.allowance, mipSeconds: 2, proofSeconds: 3, tries: 4000 });
     if (type === 'analyze') {
       send('analysis', a);
       if (a.verdict === 'loop') {
-        const before = await analyze(without(c.catalog, c.added), c.scenario, { allowance: c.allowance, mipSeconds: 1, proofSeconds: 2 });
+        const before = await analyze(without(c.catalog, c.added), c.scenario, { allowance: c.allowance, mipSeconds: 1, proofSeconds: 2, tries: 2000 });
         send('context', { forever: await growsForever(c.catalog, c.scenario), before: before.verdict, beforeLower: before.lower });
       }
     } else {

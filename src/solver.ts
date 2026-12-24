@@ -67,14 +67,20 @@ export async function solve(
     matrix: { format: 'csr', numRows: model.rows.length, numCols: n, starts, indices: Int32Array.from(indices), values: Float64Array.from(values) },
     ...(opts.integer ? { integrality: Int32Array.from(model.branch, (v) => (v ? 1 : 0)) } : {}),
   });
+  const failed = (): Solution => ({ status: 'failed', objective: 0, value: new Float64Array(n), dual: new Float64Array(model.rows.length) });
   try {
     h.options.set({ output_flag: false, dual_feasibility_tolerance: 1e-9 });
     if (opts.integer) h.options.set({ time_limit: opts.timeLimit ?? 10, mip_rel_gap: opts.gap ?? 0.005 });
-    h.run();
+    // 드물게 솔버가 수치 오류로 멈춘다. 허용 오차를 풀고 사전 정리 없이 다시 풀고, 그래도 안 되면 못 푼 것으로 친다.
+    // 해가 부정확해도 상한은 정수로 다시 계산하므로 틀린 결론이 나오지는 않는다.
+    if (!tryRun(h)) {
+      h.options.set({ dual_feasibility_tolerance: 1e-7, presolve: 'off' });
+      if (!tryRun(h)) return failed();
+    }
     const optimal = h.getModelStatus() === highs.constants.modelStatus.optimal;
     // 정수 풀이는 시간이 다 되면 해가 있어도 최적이 아니라고 답하고, 해가 아예 없으면 조회가 실패한다.
     const incumbent = opts.integer && Number(h.info.get('primal_solution_status')) === 2;
-    if (!optimal && !incumbent) return { status: 'failed', objective: 0, value: new Float64Array(n), dual: new Float64Array(model.rows.length) };
+    if (!optimal && !incumbent) return failed();
     const s = h.getSolution();
     return {
       status: optimal ? 'optimal' : 'feasible',
@@ -84,5 +90,14 @@ export async function solve(
     };
   } finally {
     h.dispose();
+  }
+}
+
+function tryRun(h: { run(): unknown }): boolean {
+  try {
+    h.run();
+    return true;
+  } catch {
+    return false;
   }
 }
