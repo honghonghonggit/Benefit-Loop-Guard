@@ -1,0 +1,2602 @@
+{
+ "size": {
+  "gifts": 3,
+  "points": 2,
+  "cards": 2
+ },
+ "perKind": 8,
+ "rows": [
+  {
+   "seed": 10000,
+   "kind": "rate",
+   "known": 1298,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 6.2
+   },
+   "path": {
+    "flagged": true,
+    "profit": 1298,
+    "ms": 68.2
+   },
+   "state": {
+    "flagged": true,
+    "profit": 3992,
+    "ms": 607.1
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 32634,
+    "ms": 3397,
+    "verdict": "loop",
+    "upper": 33717
+   }
+  },
+  {
+   "seed": 10001,
+   "kind": "rate",
+   "known": 30554,
+   "ratio": {
+    "flagged": true,
+    "profit": 75429,
+    "ms": 5.7
+   },
+   "path": {
+    "flagged": true,
+    "profit": 75429,
+    "ms": 64.7
+   },
+   "state": {
+    "flagged": true,
+    "profit": 30060,
+    "ms": 613.8
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 85822,
+    "ms": 3436,
+    "verdict": "loop",
+    "upper": 88923
+   }
+  },
+  {
+   "seed": 10002,
+   "kind": "rate",
+   "known": 85824,
+   "ratio": {
+    "flagged": true,
+    "profit": 85824,
+    "ms": 29.6
+   },
+   "path": {
+    "flagged": true,
+    "profit": 85824,
+    "ms": 122.6
+   },
+   "state": {
+    "flagged": true,
+    "profit": 15616,
+    "ms": 566.9
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 120632,
+    "ms": 3410,
+    "verdict": "loop",
+    "upper": 121654
+   }
+  },
+  {
+   "seed": 10003,
+   "kind": "rate",
+   "known": 13596,
+   "ratio": {
+    "flagged": true,
+    "profit": 60223,
+    "ms": 7.8
+   },
+   "path": {
+    "flagged": true,
+    "profit": 60223,
+    "ms": 97.8
+   },
+   "state": {
+    "flagged": true,
+    "profit": 8449,
+    "ms": 643.3
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 72829,
+    "ms": 3398,
+    "verdict": "loop",
+    "upper": 74821
+   }
+  },
+  {
+   "seed": 10004,
+   "kind": "rate",
+   "known": 11748,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 7.5
+   },
+   "path": {
+    "flagged": true,
+    "profit": 11748,
+    "ms": 78.3
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 351.4
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 22144,
+    "ms": 3174,
+    "verdict": "loop",
+    "upper": 23847
+   }
+  },
+  {
+   "seed": 10005,
+   "kind": "rate",
+   "known": 3003,
+   "ratio": {
+    "flagged": true,
+    "profit": 4694,
+    "ms": 2.2
+   },
+   "path": {
+    "flagged": true,
+    "profit": 4694,
+    "ms": 100.5
+   },
+   "state": {
+    "flagged": true,
+    "profit": 12148,
+    "ms": 351.7
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 129915,
+    "ms": 3133,
+    "verdict": "loop",
+    "upper": 131633
+   }
+  },
+  {
+   "seed": 10006,
+   "kind": "rate",
+   "known": 148400,
+   "ratio": {
+    "flagged": true,
+    "profit": 148400,
+    "ms": 8.3
+   },
+   "path": {
+    "flagged": true,
+    "profit": 148400,
+    "ms": 31.6
+   },
+   "state": {
+    "flagged": true,
+    "profit": 6828,
+    "ms": 343.9
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 161869,
+    "ms": 3312,
+    "verdict": "loop",
+    "upper": 165490
+   }
+  },
+  {
+   "seed": 10007,
+   "kind": "rate",
+   "known": 128147,
+   "ratio": {
+    "flagged": true,
+    "profit": 128147,
+    "ms": 11.6
+   },
+   "path": {
+    "flagged": true,
+    "profit": 128147,
+    "ms": 58.4
+   },
+   "state": {
+    "flagged": true,
+    "profit": 21861,
+    "ms": 337.1
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 128147,
+    "ms": 98,
+    "verdict": "loop",
+    "upper": 129277
+   }
+  },
+  {
+   "seed": 20000,
+   "kind": "fixed",
+   "known": 65344,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 5.2
+   },
+   "path": {
+    "flagged": true,
+    "profit": 67511,
+    "ms": 73.7
+   },
+   "state": {
+    "flagged": true,
+    "profit": 3368,
+    "ms": 262.4
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 87936,
+    "ms": 3127,
+    "verdict": "loop",
+    "upper": 93605
+   }
+  },
+  {
+   "seed": 20001,
+   "kind": "fixed",
+   "known": 3456,
+   "ratio": {
+    "flagged": true,
+    "profit": 3456,
+    "ms": 1.7
+   },
+   "path": {
+    "flagged": true,
+    "profit": 3456,
+    "ms": 20.6
+   },
+   "state": {
+    "flagged": true,
+    "profit": 4896,
+    "ms": 293.5
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 21400,
+    "ms": 3091,
+    "verdict": "loop",
+    "upper": 21939
+   }
+  },
+  {
+   "seed": 20002,
+   "kind": "fixed",
+   "known": 48249,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 7
+   },
+   "path": {
+    "flagged": true,
+    "profit": 76428,
+    "ms": 41.1
+   },
+   "state": {
+    "flagged": true,
+    "profit": 9148,
+    "ms": 293.6
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 85232,
+    "ms": 3177,
+    "verdict": "loop",
+    "upper": 87548
+   }
+  },
+  {
+   "seed": 20003,
+   "kind": "fixed",
+   "known": 18988,
+   "ratio": {
+    "flagged": true,
+    "profit": 18988,
+    "ms": 10.4
+   },
+   "path": {
+    "flagged": true,
+    "profit": 18988,
+    "ms": 25.9
+   },
+   "state": {
+    "flagged": true,
+    "profit": 1816,
+    "ms": 353.9
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 44846,
+    "ms": 74,
+    "verdict": "loop",
+    "upper": 45189
+   }
+  },
+  {
+   "seed": 20004,
+   "kind": "fixed",
+   "known": 5169,
+   "ratio": {
+    "flagged": true,
+    "profit": 32301,
+    "ms": 6
+   },
+   "path": {
+    "flagged": true,
+    "profit": 32301,
+    "ms": 43.6
+   },
+   "state": {
+    "flagged": true,
+    "profit": 3327,
+    "ms": 204.7
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 38277,
+    "ms": 3149,
+    "verdict": "loop",
+    "upper": 39396
+   }
+  },
+  {
+   "seed": 20005,
+   "kind": "fixed",
+   "known": 40880,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 1.3
+   },
+   "path": {
+    "flagged": true,
+    "profit": 40880,
+    "ms": 35.9
+   },
+   "state": {
+    "flagged": true,
+    "profit": 8960,
+    "ms": 213.2
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 49280,
+    "ms": 1857,
+    "verdict": "loop",
+    "upper": 49475
+   }
+  },
+  {
+   "seed": 20006,
+   "kind": "fixed",
+   "known": 3556,
+   "ratio": {
+    "flagged": true,
+    "profit": 3556,
+    "ms": 2.5
+   },
+   "path": {
+    "flagged": true,
+    "profit": 3556,
+    "ms": 16.6
+   },
+   "state": {
+    "flagged": true,
+    "profit": 1508,
+    "ms": 223.4
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 37900,
+    "ms": 42,
+    "verdict": "loop",
+    "upper": 38618
+   }
+  },
+  {
+   "seed": 20007,
+   "kind": "fixed",
+   "known": 6384,
+   "ratio": {
+    "flagged": true,
+    "profit": 6384,
+    "ms": 3.7
+   },
+   "path": {
+    "flagged": true,
+    "profit": 6384,
+    "ms": 33.1
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 384
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 42192,
+    "ms": 3157,
+    "verdict": "loop",
+    "upper": 44767
+   }
+  },
+  {
+   "seed": 30000,
+   "kind": "remainder",
+   "known": 35016,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 3.9
+   },
+   "path": {
+    "flagged": true,
+    "profit": 35016,
+    "ms": 72.9
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 291.9
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 84008,
+    "ms": 3184,
+    "verdict": "loop",
+    "upper": 85897
+   }
+  },
+  {
+   "seed": 30001,
+   "kind": "remainder",
+   "known": 9752,
+   "ratio": {
+    "flagged": true,
+    "profit": 9752,
+    "ms": 18.5
+   },
+   "path": {
+    "flagged": true,
+    "profit": 9752,
+    "ms": 32.4
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 267.5
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 28628,
+    "ms": 3125,
+    "verdict": "loop",
+    "upper": 29328
+   }
+  },
+  {
+   "seed": 30002,
+   "kind": "remainder",
+   "known": 35152,
+   "ratio": {
+    "flagged": true,
+    "profit": 35152,
+    "ms": 14
+   },
+   "path": {
+    "flagged": true,
+    "profit": 35152,
+    "ms": 33.5
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 290.4
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 82080,
+    "ms": 137,
+    "verdict": "loop",
+    "upper": 83746
+   }
+  },
+  {
+   "seed": 30003,
+   "kind": "remainder",
+   "known": 20005,
+   "ratio": {
+    "flagged": true,
+    "profit": 20005,
+    "ms": 11.6
+   },
+   "path": {
+    "flagged": true,
+    "profit": 20005,
+    "ms": 23.8
+   },
+   "state": {
+    "flagged": true,
+    "profit": 210,
+    "ms": 255.7
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 72710,
+    "ms": 102,
+    "verdict": "loop",
+    "upper": 73961
+   }
+  },
+  {
+   "seed": 30004,
+   "kind": "remainder",
+   "known": 7226,
+   "ratio": {
+    "flagged": true,
+    "profit": 7226,
+    "ms": 18
+   },
+   "path": {
+    "flagged": true,
+    "profit": 7226,
+    "ms": 42.8
+   },
+   "state": {
+    "flagged": true,
+    "profit": 152,
+    "ms": 261.2
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 26484,
+    "ms": 3293,
+    "verdict": "loop",
+    "upper": 27045
+   }
+  },
+  {
+   "seed": 30005,
+   "kind": "remainder",
+   "known": 8340,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 1.8
+   },
+   "path": {
+    "flagged": true,
+    "profit": 8340,
+    "ms": 24.1
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 168.9
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 65505,
+    "ms": 3200,
+    "verdict": "loop",
+    "upper": 72159
+   }
+  },
+  {
+   "seed": 30006,
+   "kind": "remainder",
+   "known": 62668,
+   "ratio": {
+    "flagged": true,
+    "profit": 62668,
+    "ms": 5.2
+   },
+   "path": {
+    "flagged": true,
+    "profit": 62668,
+    "ms": 45.3
+   },
+   "state": {
+    "flagged": true,
+    "profit": 510,
+    "ms": 231.1
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 91680,
+    "ms": 90,
+    "verdict": "loop",
+    "upper": 92859
+   }
+  },
+  {
+   "seed": 30007,
+   "kind": "remainder",
+   "known": 36066,
+   "ratio": {
+    "flagged": true,
+    "profit": 42226,
+    "ms": 11.5
+   },
+   "path": {
+    "flagged": true,
+    "profit": 42226,
+    "ms": 87.2
+   },
+   "state": {
+    "flagged": true,
+    "profit": 390,
+    "ms": 296.5
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 85324,
+    "ms": 86,
+    "verdict": "loop",
+    "upper": 86586
+   }
+  },
+  {
+   "seed": 40000,
+   "kind": "tier",
+   "known": 20736,
+   "ratio": {
+    "flagged": true,
+    "profit": 26576,
+    "ms": 1.9
+   },
+   "path": {
+    "flagged": true,
+    "profit": 26576,
+    "ms": 28.1
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 211.6
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 35398,
+    "ms": 3093,
+    "verdict": "loop",
+    "upper": 40177
+   }
+  },
+  {
+   "seed": 40001,
+   "kind": "tier",
+   "known": 803,
+   "ratio": {
+    "flagged": true,
+    "profit": 10816,
+    "ms": 1.2
+   },
+   "path": {
+    "flagged": true,
+    "profit": 10816,
+    "ms": 25.5
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 188.7
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 15424,
+    "ms": 3095,
+    "verdict": "loop",
+    "upper": 15885
+   }
+  },
+  {
+   "seed": 40002,
+   "kind": "tier",
+   "known": 16183,
+   "ratio": {
+    "flagged": true,
+    "profit": 23265,
+    "ms": 7.7
+   },
+   "path": {
+    "flagged": true,
+    "profit": 23265,
+    "ms": 69.8
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 219.8
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 49677,
+    "ms": 3122,
+    "verdict": "loop",
+    "upper": 51601
+   }
+  },
+  {
+   "seed": 40003,
+   "kind": "tier",
+   "known": 48737,
+   "ratio": {
+    "flagged": true,
+    "profit": 45374,
+    "ms": 4.9
+   },
+   "path": {
+    "flagged": true,
+    "profit": 45374,
+    "ms": 45.6
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 214.6
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 45948,
+    "ms": 2724,
+    "verdict": "loop",
+    "upper": 50969
+   }
+  },
+  {
+   "seed": 40004,
+   "kind": "tier",
+   "known": 22736,
+   "ratio": {
+    "flagged": true,
+    "profit": 21989,
+    "ms": 2.5
+   },
+   "path": {
+    "flagged": true,
+    "profit": 21989,
+    "ms": 27.3
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 318.5
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 35822,
+    "ms": 3417,
+    "verdict": "loop",
+    "upper": 42351
+   }
+  },
+  {
+   "seed": 40005,
+   "kind": "tier",
+   "known": 33778,
+   "ratio": {
+    "flagged": true,
+    "profit": 40574,
+    "ms": 1.1
+   },
+   "path": {
+    "flagged": true,
+    "profit": 40574,
+    "ms": 16.3
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 177.8
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 80278,
+    "ms": 1102,
+    "verdict": "loop",
+    "upper": 80436
+   }
+  },
+  {
+   "seed": 40006,
+   "kind": "tier",
+   "known": 4160,
+   "ratio": {
+    "flagged": true,
+    "profit": 6844,
+    "ms": 8
+   },
+   "path": {
+    "flagged": true,
+    "profit": 6844,
+    "ms": 104.1
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 356.8
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 43214,
+    "ms": 3913,
+    "verdict": "loop",
+    "upper": 47062
+   }
+  },
+  {
+   "seed": 40007,
+   "kind": "tier",
+   "known": 28162,
+   "ratio": {
+    "flagged": true,
+    "profit": 62910,
+    "ms": 8.7
+   },
+   "path": {
+    "flagged": true,
+    "profit": 62910,
+    "ms": 72.5
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 291.4
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 75611,
+    "ms": 3094,
+    "verdict": "loop",
+    "upper": 81086
+   }
+  },
+  {
+   "seed": 50000,
+   "kind": "cross",
+   "known": 12513,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 3.6
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 34.9
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 316.6
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 48160,
+    "ms": 3918,
+    "verdict": "loop",
+    "upper": 58334
+   }
+  },
+  {
+   "seed": 50001,
+   "kind": "cross",
+   "known": 14477,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 3.6
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 113.9
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 305.7
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 70775,
+    "ms": 3188,
+    "verdict": "loop",
+    "upper": 72011
+   }
+  },
+  {
+   "seed": 50002,
+   "kind": "cross",
+   "known": 14905,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 8.7
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 38.3
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 352.3
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 42540,
+    "ms": 4563,
+    "verdict": "loop",
+    "upper": 47138
+   }
+  },
+  {
+   "seed": 50003,
+   "kind": "cross",
+   "known": 22482,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 5.3
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 33.9
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 298.3
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 73168,
+    "ms": 4323,
+    "verdict": "loop",
+    "upper": 75265
+   }
+  },
+  {
+   "seed": 50004,
+   "kind": "cross",
+   "known": 619,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 19.1
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 38.2
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 421.3
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 42760,
+    "ms": 3427,
+    "verdict": "loop",
+    "upper": 49907
+   }
+  },
+  {
+   "seed": 50005,
+   "kind": "cross",
+   "known": 38153,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 4.7
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 50.2
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 308
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 71743,
+    "ms": 3558,
+    "verdict": "loop",
+    "upper": 80883
+   }
+  },
+  {
+   "seed": 50006,
+   "kind": "cross",
+   "known": 11305,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 3.9
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 19.8
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 264.8
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 36590,
+    "ms": 3511,
+    "verdict": "loop",
+    "upper": 37631
+   }
+  },
+  {
+   "seed": 50007,
+   "kind": "cross",
+   "known": 15552,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 2.3
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 43
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 292.3
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 75462,
+    "ms": 3504,
+    "verdict": "loop",
+    "upper": 77105
+   }
+  },
+  {
+   "seed": 60000,
+   "kind": "pair",
+   "known": 88184,
+   "ratio": {
+    "flagged": true,
+    "profit": 88184,
+    "ms": 24.6
+   },
+   "path": {
+    "flagged": true,
+    "profit": 88184,
+    "ms": 72.9
+   },
+   "state": {
+    "flagged": true,
+    "profit": 6862,
+    "ms": 447.3
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 231074,
+    "ms": 115,
+    "verdict": "loop",
+    "upper": 234022
+   }
+  },
+  {
+   "seed": 60001,
+   "kind": "pair",
+   "known": 44784,
+   "ratio": {
+    "flagged": true,
+    "profit": 60872,
+    "ms": 6.2
+   },
+   "path": {
+    "flagged": true,
+    "profit": 60872,
+    "ms": 56.8
+   },
+   "state": {
+    "flagged": true,
+    "profit": 3476,
+    "ms": 298.8
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 63188,
+    "ms": 3963,
+    "verdict": "loop",
+    "upper": 65746
+   }
+  },
+  {
+   "seed": 60002,
+   "kind": "pair",
+   "known": 111925,
+   "ratio": {
+    "flagged": true,
+    "profit": 111925,
+    "ms": 5.6
+   },
+   "path": {
+    "flagged": true,
+    "profit": 111925,
+    "ms": 17.1
+   },
+   "state": {
+    "flagged": true,
+    "profit": 5220,
+    "ms": 205
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 172425,
+    "ms": 3154,
+    "verdict": "loop",
+    "upper": 180709
+   }
+  },
+  {
+   "seed": 60003,
+   "kind": "pair",
+   "known": 87714,
+   "ratio": {
+    "flagged": true,
+    "profit": 87714,
+    "ms": 10.7
+   },
+   "path": {
+    "flagged": true,
+    "profit": 87714,
+    "ms": 25.5
+   },
+   "state": {
+    "flagged": true,
+    "profit": 6773,
+    "ms": 310.9
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 213994,
+    "ms": 80,
+    "verdict": "loop",
+    "upper": 216729
+   }
+  },
+  {
+   "seed": 60004,
+   "kind": "pair",
+   "known": 165523,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 8
+   },
+   "path": {
+    "flagged": true,
+    "profit": 165523,
+    "ms": 47.1
+   },
+   "state": {
+    "flagged": true,
+    "profit": 12456,
+    "ms": 408
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 234397,
+    "ms": 112,
+    "verdict": "loop",
+    "upper": 237871
+   }
+  },
+  {
+   "seed": 60005,
+   "kind": "pair",
+   "known": 32584,
+   "ratio": {
+    "flagged": true,
+    "profit": 32584,
+    "ms": 4.7
+   },
+   "path": {
+    "flagged": true,
+    "profit": 32584,
+    "ms": 27.8
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 284.7
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 160226,
+    "ms": 2341,
+    "verdict": "loop",
+    "upper": 162662
+   }
+  },
+  {
+   "seed": 60006,
+   "kind": "pair",
+   "known": 10080,
+   "ratio": {
+    "flagged": true,
+    "profit": 2637,
+    "ms": 1.7
+   },
+   "path": {
+    "flagged": true,
+    "profit": 42637,
+    "ms": 42.1
+   },
+   "state": {
+    "flagged": true,
+    "profit": 9598,
+    "ms": 278
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 44841,
+    "ms": 3125,
+    "verdict": "loop",
+    "upper": 47687
+   }
+  },
+  {
+   "seed": 60007,
+   "kind": "pair",
+   "known": 2142,
+   "ratio": {
+    "flagged": true,
+    "profit": 2142,
+    "ms": 5.8
+   },
+   "path": {
+    "flagged": true,
+    "profit": 2142,
+    "ms": 31.2
+   },
+   "state": {
+    "flagged": true,
+    "profit": 1472,
+    "ms": 353.8
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 12474,
+    "ms": 3210,
+    "verdict": "loop",
+    "upper": 12847
+   }
+  },
+  {
+   "seed": 90000,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 2.2
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 20.7
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 267.7
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 76,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90001,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0.1
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 39.6
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 210.8
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 45,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90002,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 13.1
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 226.7
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 30,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90003,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 15.5
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 192.6
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 26,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90004,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 28.7
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 192.3
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 33,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90005,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 3.8
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 37.1
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 250.6
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 39,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90006,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 21.2
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 223.9
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 48,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90007,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 4
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 37.3
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 295
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 64,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90008,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 10.7
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 251.4
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 29,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90009,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 21.8
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 228.1
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 34,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90010,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 2.2
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 13.2
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 184
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 32,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90011,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0.1
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 9.8
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 181.3
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 33,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90012,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 3.9
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 15.4
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 247.2
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 27,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90013,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0.1
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 21.3
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 224.3
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 36,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90014,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 5.8
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 25.2
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 213.5
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 39,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90015,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 4.6
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 38.7
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 273.7
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 71,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90016,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 2.7
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 14.7
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 226.8
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 33,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90017,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 1.6
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 38.8
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 210.1
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 41,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90018,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0.1
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 36.9
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 184.4
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 39,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90019,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 5
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 17.1
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 168.5
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 33,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90020,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 2.2
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 29.8
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 242.3
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 37,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90021,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 14.7
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 145.1
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 23,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90022,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0.1
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 13.7
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 247.8
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 40,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90023,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 1.9
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 19
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 230.4
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 53,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90024,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 21.4
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 263.9
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 25,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90025,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 35.1
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 255.2
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 50,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90026,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0.1
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 22
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 218.5
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 38,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90027,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 65.3
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 217.5
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 26,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90028,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 32.5
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 215.7
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 32,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90029,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 1.7
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 39.1
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 199.3
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 45,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90030,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 41.2
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 254
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 63,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90031,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 22.5
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 197.2
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 35,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90032,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 3.4
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 19.1
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 221.8
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 34,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90033,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 11
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 270.9
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 31,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90034,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 28.7
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 285.8
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 56,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90035,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 18.5
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 220.7
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 31,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90036,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 30.2
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 267.8
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 39,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90037,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 6.4
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 19.7
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 227.6
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 48,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90038,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 16
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 251.9
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 39,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90039,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 16.7
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 257.9
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 32,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90040,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 46
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 211.2
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 78,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90041,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 8.1
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 19.3
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 232
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 48,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90042,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 5.9
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 22.5
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 203
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 34,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90043,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 20.1
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 264.8
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 36,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90044,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 18.5
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 252.2
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 33,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90045,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 15.5
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 236.6
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 23,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90046,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 2.4
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 16.8
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 236.6
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 40,
+    "verdict": "safe",
+    "upper": 0
+   }
+  },
+  {
+   "seed": 90047,
+   "kind": "safe",
+   "known": 0,
+   "ratio": {
+    "flagged": true,
+    "profit": 0,
+    "ms": 1.8
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 15.4
+   },
+   "state": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 216.2
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 32,
+    "verdict": "safe",
+    "upper": 0
+   }
+  }
+ ]
+}

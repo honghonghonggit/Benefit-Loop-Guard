@@ -8,14 +8,24 @@ import type { Model } from './model.ts';
 export const SCALE_BITS = 50;
 const SCALE = 2 ** SCALE_BITS;
 
-export interface Leaf {
-  /** 전월 실적 달성 여부를 고정한 경우. 변수 번호와 값 */
-  fixed: [number, 0 | 1][];
-  /** 0이 아닌 쌍대값만. [행 번호, 값 × 2^50] */
-  duals: [number, bigint][];
+/** 0이 아닌 쌍대값만. [행 번호, 값 × 2^50] */
+export type Duals = [number, bigint][];
+
+/**
+ * 증명은 나무 모양이다. 갈림길에서는 정수 변수 하나를 "at 이하"와 "at+1 이상"으로 나눈다.
+ * 정수라면 둘 중 하나에 반드시 속하므로 빠지는 경우가 없고, 잎마다 상한을 증명하면 전체가 증명된다.
+ */
+export type Proof = { duals: Duals } | { split: number; at: number; low: Proof; high: Proof };
+
+/** 갈림길을 지나며 좁아진 변수 범위. [하한, 상한] */
+export type Bounds = Map<number, [number, number]>;
+
+export function narrow(model: Model, bounds: Bounds, j: number, side: 'low' | 'high', at: number): Bounds {
+  const [lo, hi] = bounds.get(j) ?? [model.lower[j], model.upper[j]];
+  return new Map(bounds).set(j, side === 'low' ? [lo, Math.min(hi, at)] : [Math.max(lo, at + 1), hi]);
 }
 
-export function toLeaf(model: Model, dual: ArrayLike<number>, fixed: [number, 0 | 1][]): Leaf {
+export function toDuals(model: Model, dual: ArrayLike<number>): Duals {
   const y = Array.from(dual, (v, i) => {
     const q = BigInt(Math.round(v * SCALE));
     return !model.rows[i].eq && q < 0n ? 0n : q;
@@ -30,9 +40,9 @@ export function toLeaf(model: Model, dual: ArrayLike<number>, fixed: [number, 0 
       next = y[rows[t]];
     }
   }
-  const duals: [number, bigint][] = [];
+  const duals: Duals = [];
   y.forEach((v, i) => v !== 0n && duals.push([i, v]));
-  return { fixed, duals };
+  return duals;
 }
 
 function cashAsset(model: Model): string {
@@ -41,54 +51,41 @@ function cashAsset(model: Model): string {
   throw new Error('현금 잔액 행을 찾지 못했습니다');
 }
 
-/** 잎 하나의 이익 상한(원, 내림). 상한을 증명하지 못하면 null */
-export function leafBound(model: Model, leaf: Leaf): number | null {
+/** 잎 하나의 이익 상한(원, 내림). 증명하지 못하면 Infinity */
+export function leafBound(model: Model, duals: Duals, bounds: Bounds = new Map()): number {
   const reduced: bigint[] = new Array(model.names.length).fill(0n);
   reduced[model.final] = 1n << BigInt(SCALE_BITS);
   let total = 0n;
-  for (const [i, y] of leaf.duals) {
+  for (const [i, y] of duals) {
     const r = model.rows[i];
-    if (!r || (!r.eq && y < 0n)) return null;
+    if (!r || (!r.eq && y < 0n)) return Infinity;
     total += y * BigInt(r.b);
     for (let k = 0; k < r.idx.length; k++) reduced[r.idx[k]] -= y * BigInt(r.coef[k]);
   }
-  const fixed = new Map(leaf.fixed);
+  for (const [lo, hi] of bounds.values()) if (lo > hi) return -Infinity;
   for (let j = 0; j < reduced.length; j++) {
     const rc = reduced[j];
     if (rc === 0n) continue;
-    const at = fixed.get(j);
-    if (at !== undefined) total += rc * BigInt(at);
-    else if (rc > 0n) {
-      if (!Number.isFinite(model.upper[j])) return null;
-      total += rc * BigInt(model.upper[j]);
-    }
+    const [lo, hi] = bounds.get(j) ?? [model.lower[j], model.upper[j]];
+    const worst = rc > 0n ? hi : lo;
+    if (!Number.isFinite(worst)) return Infinity;
+    total += rc * BigInt(worst);
   }
   // 실제 이익은 정수이므로 내림해도 상한이다.
   return Number(total >> BigInt(SCALE_BITS)) - model.capital;
 }
 
-/** 잎들이 전월 실적의 모든 경우를 빠짐없이 덮는지 확인한 뒤 가장 큰 상한을 돌려준다. */
-export function verify(model: Model, leaves: Leaf[]): number | null {
-  const tiers = new Set(model.tiers.map((t) => t.index));
-  if (!covers(leaves.map((l) => l.fixed), tiers)) return null;
-  let worst = -Infinity;
-  for (const leaf of leaves) {
-    const bound = leafBound(model, leaf);
-    if (bound === null) return null;
-    worst = Math.max(worst, bound);
-  }
-  return worst;
+/** 증명 나무 전체를 처음부터 다시 계산한 이익 상한 */
+export function verify(model: Model, proof: Proof, bounds: Bounds = new Map()): number {
+  if ('duals' in proof) return leafBound(model, proof.duals, bounds);
+  const { split, at } = proof;
+  if (!model.integer[split] || !Number.isSafeInteger(at)) return Infinity;
+  return Math.max(
+    verify(model, proof.low, narrow(model, bounds, split, 'low', at)),
+    verify(model, proof.high, narrow(model, bounds, split, 'high', at)),
+  );
 }
 
-function covers(cases: [number, 0 | 1][][], tiers: Set<number>): boolean {
-  if (cases.length === 0) return false;
-  if (cases.some((c) => c.length === 0)) return true;
-  const pivot = cases[0][0][0];
-  if (!tiers.has(pivot)) return false;
-  return ([0, 1] as const).every((side) => {
-    const rest = cases
-      .filter((c) => !c.some(([j, v]) => j === pivot && v !== side))
-      .map((c) => c.filter(([j]) => j !== pivot));
-    return covers(rest, tiers);
-  });
+export function countLeaves(proof: Proof): number {
+  return 'duals' in proof ? 1 : countLeaves(proof.low) + countLeaves(proof.high);
 }

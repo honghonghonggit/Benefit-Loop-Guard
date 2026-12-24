@@ -152,6 +152,24 @@ export async function suggest(
       await search('monthlyCount', b.monthlyCount ?? 20, 1, (v) => edit(catalog, id, (x) => ({ ...x, monthlyCount: v })), (v) => `월 ${v}회까지만 적용`);
     }
   }
+  // 새 혜택이 여러 개면 하나만 고쳐서는 남은 혜택이 고리를 유지할 수 있어 함께 고치는 방법도 본다.
+  const rates = added.filter((id) => catalog.benefits.find((b) => b.id === id)?.reward.kind === 'rate');
+  if (added.length > 1 && rates.length === added.length) {
+    let lo = 0;
+    let hi = 100;
+    let best: { c: Catalog; upper: number } | null = null;
+    progress?.('혜택율 함께 인하');
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      const c = added.reduce((acc, id) => edit(acc, id, (x) => ({ ...x, reward: { kind: 'rate', bp: Math.floor(((x.reward as { bp: number }).bp * mid) / 100) } })), catalog);
+      const upper = await bound(c);
+      if (upper <= target) {
+        lo = mid;
+        best = { c, upper };
+      } else hi = mid;
+    }
+    if (best) fixes.push({ benefit: added.join('+'), kind: 'reward', label: `새 혜택율을 모두 지금의 ${lo}%로 인하`, catalog: best.c, upper: best.upper, kept: kept(best.c) });
+  }
   fixes.sort((x, y) => y.kept - x.kept || x.upper - y.upper);
   return { before, target, fixes };
 }

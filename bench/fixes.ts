@@ -1,15 +1,15 @@
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { analyze } from '../src/analyze.ts';
-import { suggest, without } from '../src/fix.ts';
+import { suggest } from '../src/fix.ts';
 import type { Persona } from '../src/fix.ts';
 import { KINDS, plant, rng } from './generate.ts';
 import type { Kind } from './generate.ts';
 import { pool, serve } from './pool.ts';
 
-interface Job { seed: number; kind: Kind }
+interface Job { seed: number; kind: Kind; allowance: number }
 export interface FixRow {
-  seed: number; kind: Kind; before: number; loss: number; upperAfter: number | null;
+  seed: number; kind: Kind; allowance: number; before: number; loss: number; upperAfter: number | null;
   best: { kind: string; label: string; kept: number } | null;
   options: { kind: string; kept: number; upper: number }[]; recheck: number | null; ms: number;
 }
@@ -23,28 +23,27 @@ export function personasFor(cards: string[], mall: string): Persona[] {
   ]);
 }
 
-async function work({ seed, kind }: Job): Promise<FixRow> {
+async function work({ seed, kind, allowance }: Job): Promise<FixRow> {
   const t = performance.now();
   const m = plant(rng(seed), kind, { gifts: 2, points: 2, cards: 2 });
   const found = await analyze(m.catalog, m.scenario);
   const added = m.catalog.benefits.find((b) => b.id === m.added[0])!;
   const personas = personasFor(added.match.instruments!, added.match.tags![0]);
-  const impact = await suggest(m.catalog, m.scenario, m.added, found, personas);
+  const impact = await suggest(m.catalog, m.scenario, m.added, found, personas, allowance);
   const best = impact.fixes[0] ?? null;
   // 수정안이 정말 막는지 상한 증명과 별개로 이익 찾기를 처음부터 다시 돌린다.
   const again = best ? await analyze(best.catalog, m.scenario, { allowance: -1 }) : null;
-  const base = await analyze(without(m.catalog, m.added), m.scenario, { allowance: -1 });
   return {
-    seed, kind, before: impact.before, loss: found.lower, upperAfter: best?.upper ?? null,
+    seed, kind, allowance, before: impact.before, loss: found.lower, upperAfter: best?.upper ?? null,
     best: best && { kind: best.kind, label: best.label, kept: best.kept },
     options: impact.fixes.map((f) => ({ kind: f.kind, kept: f.kept, upper: f.upper })),
-    recheck: again && again.lower - base.lower, ms: Math.round(performance.now() - t),
+    recheck: again && again.lower, ms: Math.round(performance.now() - t),
   };
 }
 
 if (!serve(work)) {
   const n = Number(process.argv[2] ?? 10);
-  const jobs = KINDS.flatMap((kind, k) => Array.from({ length: n }, (_, i): Job => ({ seed: 30000 + 1000 * k + i, kind })));
+  const jobs = [0, 5000].flatMap((allowance) => KINDS.flatMap((kind, k) => Array.from({ length: n }, (_, i): Job => ({ seed: 30000 + 1000 * k + i, kind, allowance }))));
   const rows = await pool<Job, FixRow>(fileURLToPath(import.meta.url), jobs, '수정안');
   fs.writeFileSync(process.argv[3] ?? 'results/fixes.json', JSON.stringify({ rows }, null, 1));
 }

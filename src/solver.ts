@@ -1,4 +1,5 @@
 import type { Highs } from 'highs';
+import type { Bounds } from './certificate.ts';
 import type { Model } from './model.ts';
 
 let instance: Highs | null = null;
@@ -19,16 +20,18 @@ export interface Solution {
 
 export async function solve(
   model: Model,
-  opts: { integer: boolean; fixed?: [number, 0 | 1][]; elastic?: boolean; off?: number[]; timeLimit?: number; gap?: number },
+  opts: { integer: boolean; bounds?: Bounds; elastic?: number; off?: number[]; timeLimit?: number; gap?: number },
 ): Promise<Solution> {
   instance ??= await loader();
   const highs = instance;
-  const slack = new Map((opts.elastic ? model.tiers : []).map((t, k) => [t.row, model.names.length + k]));
+  // 벌점을 내고 한도를 넘거나 없는 돈을 만들어 쓸 수 있게 하는 변수. 해가 없는 경우의 수에서도 쌍대값을 얻기 위해 쓴다.
+  const soft = opts.elastic ? model.rows.map((_, i) => i) : [];
+  const slack = new Map(soft.map((i, k) => [i, model.names.length + k]));
   const n = model.names.length + slack.size;
   const pad = (v: number) => new Array<number>(slack.size).fill(v);
   const lower = Float64Array.from([...model.lower, ...pad(0)]);
   const upper = Float64Array.from([...model.upper, ...pad(Infinity)], (u) => (Number.isFinite(u) ? u : highs.infinity));
-  for (const [j, v] of opts.fixed ?? []) lower[j] = upper[j] = v;
+  for (const [j, [lo, hi]] of opts.bounds ?? []) [lower[j], upper[j]] = [lo, hi];
   for (const j of opts.off ?? []) upper[j] = 0;
 
   // 행마다 계수 크기가 1만 배 넘게 달라서 2의 거듭제곱으로 맞춘다. 쌍대값은 같은 값으로 되돌린다.
@@ -49,7 +52,7 @@ export async function solve(
   });
   const cost = new Float64Array(n);
   cost[model.final] = 1;
-  for (const j of slack.values()) cost[j] = -1000;
+  for (const j of slack.values()) cost[j] = -opts.elastic!;
   const h = highs.createModel({
     numCols: n,
     numRows: model.rows.length,
@@ -62,7 +65,7 @@ export async function solve(
     rowLower: Float64Array.from(model.rows, (r, i) => (r.eq ? r.b / scale[i] : -highs.infinity)),
     rowUpper: Float64Array.from(model.rows, (r, i) => r.b / scale[i]),
     matrix: { format: 'csr', numRows: model.rows.length, numCols: n, starts, indices: Int32Array.from(indices), values: Float64Array.from(values) },
-    ...(opts.integer ? { integrality: Int32Array.from(model.integer, (v) => (v ? 1 : 0)) } : {}),
+    ...(opts.integer ? { integrality: Int32Array.from(model.branch, (v) => (v ? 1 : 0)) } : {}),
   });
   try {
     h.options.set({ output_flag: false, dual_feasibility_tolerance: 1e-9 });

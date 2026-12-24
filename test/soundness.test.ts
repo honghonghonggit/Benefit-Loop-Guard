@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { KINDS, plant, rng, safeMarket, tinyMarket } from '../bench/generate.ts';
 import { exhaustive } from '../bench/exhaustive.ts';
 import { analyze } from '../src/analyze.ts';
-import { leafBound, toLeaf, verify } from '../src/certificate.ts';
+import { leafBound, toDuals, verify } from '../src/certificate.ts';
 import { buildModel } from '../src/model.ts';
 import { solve } from '../src/solver.ts';
 import type { Catalog } from '../src/types.ts';
@@ -59,26 +59,28 @@ describe('상한 증명', () => {
     const m = plant(rng(3), 'fixed', size);
     const model = buildModel(m.catalog, m.scenario);
     const s = await solve(model, { integer: false });
-    const leaf = toLeaf(model, s.dual, []);
-    const honest = leafBound(model, leaf)!;
+    const leaf = toDuals(model, s.dual);
+    const honest = leafBound(model, leaf);
     expect(honest).toBeGreaterThanOrEqual(m.known);
     const r = rng(4);
     for (let k = 0; k < 200; k++) {
-      const duals = leaf.duals.map(([i, v]): [number, bigint] => [i, r.chance(0.05) ? (v * BigInt(r.int(0, 300))) / 100n : v]);
-      const bound = leafBound(model, { fixed: [], duals });
-      if (bound !== null) expect(bound).toBeGreaterThanOrEqual(m.known);
+      const duals = leaf.map(([i, v]): [number, bigint] => [i, r.chance(0.05) ? (v * BigInt(r.int(0, 300))) / 100n : v]);
+      const bound = leafBound(model, duals);
+      expect(bound).toBeGreaterThanOrEqual(m.known);
     }
   }, 60000);
 
-  it('전월 실적의 경우를 빠뜨린 증명은 거절한다', async () => {
+  it('정수가 아닌 변수로 나눈 증명과 없는 식을 쓴 증명은 인정하지 않는다', async () => {
     const m = plant(rng(5), 'tier', size);
     const model = buildModel(m.catalog, m.scenario);
-    const s = await solve(model, { integer: false });
-    const leaf = toLeaf(model, s.dual, []);
-    const j = model.tiers[0].index;
-    expect(verify(model, [{ ...leaf, fixed: [[j, 0]] }])).toBeNull();
-    expect(verify(model, [{ ...leaf, fixed: [[j, 0]] }, { ...leaf, fixed: [[j, 1]] }])).not.toBeNull();
-    expect(verify(model, [])).toBeNull();
+    const duals = toDuals(model, (await solve(model, { integer: false })).dual);
+    const leaf = { duals };
+    const tier = model.tiers[0].index;
+    expect(verify(model, { split: tier, at: 0, low: leaf, high: leaf })).toBeGreaterThanOrEqual(m.known);
+    expect(verify(model, { split: model.final, at: 0, low: leaf, high: leaf })).toBe(Infinity);
+    expect(verify(model, { split: tier, at: 0.5, low: leaf, high: leaf })).toBe(Infinity);
+    expect(verify(model, { duals: [[model.rows.length, 1n]] })).toBe(Infinity);
+    expect(verify(model, { duals: [] })).toBe(Infinity);
   }, 60000);
 });
 

@@ -1,6 +1,6 @@
 import { decode } from './decode.ts';
-import { leafBound, toLeaf, verify } from './certificate.ts';
-import type { Leaf } from './certificate.ts';
+import { countLeaves, leafBound, narrow, toDuals, verify } from './certificate.ts';
+import type { Bounds, Proof } from './certificate.ts';
 import { buildModel } from './model.ts';
 import type { Model } from './model.ts';
 import { replay } from './simulate.ts';
@@ -18,8 +18,8 @@ export interface Analysis {
   upper: number;
   plan: Tx[];
   result: SimResult;
-  leaves: Leaf[];
-  stats: { variables: number; rows: number; solves: number; ms: number };
+  proof: Proof;
+  stats: { variables: number; rows: number; solves: number; leaves: number; ms: number };
 }
 
 export interface Options {
@@ -28,6 +28,7 @@ export interface Options {
   /** 상한만 필요할 때 쓴다. 수정안 탐색에서 여러 번 부르기 때문이다. */
   boundOnly?: boolean;
   mipSeconds?: number;
+  proofSeconds?: number;
   maxLeaves?: number;
 }
 
@@ -43,49 +44,55 @@ export async function analyze(catalog: Catalog, scenario: Scenario, opts: Option
     if (d.result.ok && d.result.profit > result.profit) ({ plan, result } = d);
   };
 
-  type Node = { fixed: [number, 0 | 1][]; bound: number; leaf: Leaf; value: Float64Array };
-  const relax = async (fixed: [number, 0 | 1][]): Promise<Node> => {
+  interface Node { bounds: Bounds; bound: number; value: Float64Array; proof: Proof }
+  const relax = async (bounds: Bounds): Promise<Node> => {
     solves++;
-    let s = await solve(model, { integer: false, fixed });
-    // 실적을 채울 수 없는 경우의 수는 해가 없다. 부족분에 벌점을 주고 풀면 그 쌍대값이 "이 경우는 이익이 없다"는 증명이 된다.
-    if (s.status !== 'optimal') s = await solve(model, { integer: false, fixed, elastic: true });
-    const leaf = toLeaf(model, s.dual, fixed);
-    return { fixed, leaf, bound: leafBound(model, leaf) ?? Infinity, value: s.value };
+    let best: Node | null = null;
+    // 실적을 채울 수 없는 경우처럼 해가 없는 갈래는 어길 때마다 벌점을 매겨 푼다. 그 쌍대값이 "이 갈래에는 이익이 없다"는 증명이 된다.
+    for (const elastic of [undefined, 100, 10000]) {
+      const s = await solve(model, { integer: false, bounds, elastic });
+      if (s.status !== 'optimal') continue;
+      const duals = toDuals(model, s.dual);
+      const bound = leafBound(model, duals, bounds);
+      if (!best || bound < best.bound) best = { bounds, bound, value: s.value, proof: { duals } };
+      if (!elastic || bound <= allowance) break;
+    }
+    return best ?? { bounds, bound: Infinity, value: new Float64Array(model.names.length), proof: { duals: [] } };
   };
 
-  const open: Node[] = [await relax([])];
+  const root = await relax(new Map());
+  const open = [root];
   const upperNow = () => Math.max(...open.map((n) => n.bound));
-  if (upperNow() > allowance && !opts.boundOnly) {
-    consider(open[0].value);
+  if (root.bound > allowance && !opts.boundOnly) {
+    consider(root.value);
     // 상한과 실제 이익이 2% 안으로 붙었으면 더 풀지 않는다.
     const seconds = opts.mipSeconds ?? 3;
-    if (seconds > 0 && result.profit < upperNow() * 0.98) {
+    if (seconds > 0 && result.profit < root.bound * 0.98) {
       solves++;
-      const s = await solve(model, { integer: true, timeLimit: seconds, off: unusedActions(model, open[0].value) });
+      const s = await solve(model, { integer: true, timeLimit: seconds, off: unusedActions(model, root.value) });
       if (s.status !== 'failed') consider(s.value);
     }
   }
-  // 전월 실적을 반만 채우고 혜택도 반만 받는 가짜 해를 없애려고 달성/미달성을 나눠서 다시 증명한다.
-  while (open.length < (opts.maxLeaves ?? 24)) {
+  const tiers = new Set(model.tiers.map((t) => t.index));
+  const maxLeaves = opts.maxLeaves ?? (opts.boundOnly ? 16 : 2000);
+  const deadline = performance.now() + (opts.proofSeconds ?? 5) * 1000;
+  while (open.length < maxLeaves && performance.now() < deadline) {
     const top = open.reduce((a, b) => (b.bound > a.bound ? b : a));
     if (top.bound <= Math.max(allowance, result.profit)) break;
-    const used = new Set(top.fixed.map(([j]) => j));
-    const branch = model.tiers
-      .filter((t) => !used.has(t.index))
-      .map((t) => ({ t, frac: Math.min(top.value[t.index] ?? 0, 1 - (top.value[t.index] ?? 0)) }))
-      .filter((x) => x.frac > 1e-6)
-      .sort((a, b) => b.frac - a.frac)[0];
-    if (!branch) break;
-    open.splice(open.indexOf(top), 1);
-    for (const side of [0, 1] as const) {
-      const node = await relax([...top.fixed, [branch.t.index, side]]);
-      open.push(node);
-      if (!opts.boundOnly && node.bound > result.profit) consider(node.value);
-    }
+    // 고리를 이미 찾았으면 실적 조건만 나눠 상한을 다듬는다. 못 찾았으면 안전을 증명할 때까지 모든 정수 조건을 나눈다.
+    const j = pickSplit(model, top.value, result.profit > allowance ? tiers : null, tiers);
+    if (j < 0) break;
+    const at = Math.floor(top.value[j] + 1e-9);
+    const low = await relax(narrow(model, top.bounds, j, 'low', at));
+    const high = await relax(narrow(model, top.bounds, j, 'high', at));
+    // 자식의 증명을 부모 자리에 끼워 넣는다.
+    Object.assign(top.proof, { split: j, at, low: low.proof, high: high.proof });
+    delete (top.proof as { duals?: unknown }).duals;
+    open.splice(open.indexOf(top), 1, low, high);
+    if (!opts.boundOnly) for (const n of [high, low]) if (n.bound > result.profit) consider(n.value);
   }
 
-  const leaves = open.map((n) => n.leaf);
-  const upper = verify(model, leaves) ?? Infinity;
+  const upper = open.length === 1 ? upperNow() : verify(model, root.proof);
   const lower = result.profit;
   return {
     verdict: lower > allowance ? 'loop' : upper <= allowance ? 'safe' : 'undecided',
@@ -93,9 +100,23 @@ export async function analyze(catalog: Catalog, scenario: Scenario, opts: Option
     upper,
     plan,
     result,
-    leaves,
-    stats: { variables: model.names.length, rows: model.rows.length, solves, ms: Math.round(performance.now() - started) },
+    proof: root.proof,
+    stats: { variables: model.names.length, rows: model.rows.length, solves, leaves: countLeaves(root.proof), ms: Math.round(performance.now() - started) },
   };
+}
+
+/** 소수로 나온 정수 변수 중 나눌 것을 고른다. 전월 실적이 먼저, 그다음은 0.5에 가까운 거래 횟수. */
+function pickSplit(model: Model, value: Float64Array, only: Set<number> | null, first: Set<number>): number {
+  const rank = (j: number) => (model.names[j].startsWith('units/') ? 1 : 0);
+  let best = -1;
+  let score = 1e-6;
+  for (let j = 0; j < model.names.length; j++) {
+    if (!model.branch[j] || (only && !only.has(j))) continue;
+    const f = value[j] - Math.floor(value[j]);
+    const s = Math.min(f, 1 - f) + (Math.min(f, 1 - f) > 1e-6 ? first.has(j) ? 2 : rank(j) : 0);
+    if (s > score) [best, score] = [j, s];
+  }
+  return best;
 }
 
 /** 상한 해가 한 번도 쓰지 않은 행동은 정수 탐색에서 뺀다. 이익이 줄 수는 있어도 상한에는 영향이 없다. */

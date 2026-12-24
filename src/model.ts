@@ -27,7 +27,10 @@ export interface Model {
   names: string[];
   lower: number[];
   upper: number[];
+  /** 실제 장부에서 항상 정수인 변수 */
   integer: boolean[];
+  /** 정수 탐색에서 정수로 묶을 변수. 1원짜리 단위까지 묶으면 느려지기만 해서 큰 단위만 묶는다. */
+  branch: boolean[];
   rows: Row[];
   /** 최종 현금 변수. 목적함수는 이 변수 하나다. */
   final: number;
@@ -61,14 +64,15 @@ export function buildModel(catalog: Catalog, scenario: Scenario): Model {
   const months = Math.ceil(T / DAYS_PER_MONTH);
   const actions = expand(catalog, scenario);
   const m: Model = {
-    actions, names: [], lower: [], upper: [], integer: [], rows: [], final: -1, capital: scenario.capital,
+    actions, names: [], lower: [], upper: [], integer: [], branch: [], rows: [], final: -1, capital: scenario.capital,
     day: [], tiers: [], balanceRows: new Map(), finalRow: -1,
   };
-  const variable = (name: string, upper: number, integer: boolean): number => {
+  const variable = (name: string, upper: number, integer: boolean, branch = integer): number => {
     m.names.push(name);
     m.lower.push(0);
     m.upper.push(upper);
     m.integer.push(integer);
+    m.branch.push(branch);
     return m.names.length - 1;
   };
   const row = (terms: [number, number][], b: number, eq = false): number => {
@@ -97,9 +101,8 @@ export function buildModel(catalog: Catalog, scenario: Scenario): Model {
     for (const a of actions) {
       const { step, instrument } = a;
       const maxTx = a.maxTxPerDay;
-      // 1원짜리 단위까지 정수로 묶으면 느려지기만 한다. 끝수는 시뮬레이터가 다시 맞춘다.
       const coarse = step.inLot >= 100;
-      const U = variable(`units/${a.key}/${t}`, maxTx * step.maxUnits, coarse);
+      const U = variable(`units/${a.key}/${t}`, maxTx * step.maxUnits, true, coarse);
       const N = variable(`tx/${a.key}/${t}`, maxTx, true);
       row([[N, a.minUnits], [U, -1]], 0);
       row([[U, 1], [N, -step.maxUnits]], 0);
@@ -120,7 +123,7 @@ export function buildModel(catalog: Catalog, scenario: Scenario): Model {
         const minUnits = Math.max(a.minUnits, Math.ceil(minAmount / step.inLot));
         const G = variable(`reward/${b.id}/${a.key}/${t}`, maxTx * top, false);
         const Z = variable(`claimTx/${b.id}/${a.key}/${t}`, maxTx, true);
-        const V = variable(`claimUnits/${b.id}/${a.key}/${t}`, maxTx * step.maxUnits, coarse);
+        const V = variable(`claimUnits/${b.id}/${a.key}/${t}`, maxTx * step.maxUnits, true, coarse);
         // 혜택을 받은 거래만 따로 센다. 섞어서 세면 작은 거래가 큰 거래의 최소 금액 조건을 빌려 쓰게 된다.
         row([[Z, minUnits], [V, -1]], 0);
         row([[V, 1], [Z, -step.maxUnits]], 0);
