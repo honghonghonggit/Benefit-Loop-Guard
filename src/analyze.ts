@@ -78,7 +78,9 @@ export async function analyze(catalog: Catalog, scenario: Scenario, opts: Option
     if (!branch) break;
     open.splice(open.indexOf(top), 1);
     for (const side of [0, 1] as const) {
-      open.push(await relax([...top.fixed, [branch.t.index, side]]));
+      const node = await relax([...top.fixed, [branch.t.index, side]]);
+      open.push(node);
+      if (!opts.boundOnly && node.bound > result.profit) consider(node.value);
     }
   }
 

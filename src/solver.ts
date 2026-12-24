@@ -68,14 +68,14 @@ export async function solve(
     h.options.set({ output_flag: false, dual_feasibility_tolerance: 1e-9 });
     if (opts.integer) h.options.set({ time_limit: opts.timeLimit ?? 10, mip_rel_gap: opts.gap ?? 0.005 });
     h.run();
-    const status = h.getModelStatus();
+    const optimal = h.getModelStatus() === highs.constants.modelStatus.optimal;
+    // 정수 풀이는 시간이 다 되면 해가 있어도 최적이 아니라고 답하고, 해가 아예 없으면 조회가 실패한다.
+    const incumbent = opts.integer && Number(h.info.get('primal_solution_status')) === 2;
+    if (!optimal && !incumbent) return { status: 'failed', objective: 0, value: new Float64Array(n), dual: new Float64Array(model.rows.length) };
     const s = h.getSolution();
-    const optimal = status === highs.constants.modelStatus.optimal;
-    const objective = h.getObjectiveValue();
-    const usable = optimal || (opts.integer && s.colValue.length === n && Number.isFinite(objective) && Math.abs(objective) < 1e20);
     return {
-      status: optimal ? 'optimal' : usable ? 'feasible' : 'failed',
-      objective,
+      status: optimal ? 'optimal' : 'feasible',
+      objective: h.getObjectiveValue(),
       value: s.colValue,
       dual: Float64Array.from(s.rowDual, (v, i) => v / scale[i]),
     };

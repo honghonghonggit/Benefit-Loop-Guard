@@ -2,6 +2,7 @@ import type { Action } from './catalog.ts';
 import type { Model } from './model.ts';
 import { Simulator } from './simulate.ts';
 import type { SimResult } from './simulate.ts';
+import { DAYS_PER_MONTH } from './types.ts';
 import type { Catalog, Scenario, Tx } from './types.ts';
 
 /** 한 거래에 넣을 만한 수량: 최소·최대, 혜택 조건을 막 넘는 지점, 거래당 한도에 닿는 지점, 잔돈이 가장 큰 지점 */
@@ -58,6 +59,8 @@ export interface Style {
   snap: boolean;
   /** 남은 상품권과 포인트를 매일 끝까지 넘길지 */
   sweep: boolean;
+  /** 돈이 모자란 구매를 버리지 않고 되는 만큼 산 뒤 다음 날로 넘길지 */
+  retry: boolean;
 }
 
 export interface Decoded {
@@ -70,14 +73,13 @@ const SCALES = [1, 0.98, 0.95, 0.9, 0.8, 0.65, 0.5];
 /** 솔버의 하루 합계를 실제 거래 목록으로 나눈다. 여러 방법으로 나눠 실행해 보고 실제 이익이 가장 큰 것을 쓴다. */
 export function decode(catalog: Catalog, scenario: Scenario, model: Model, value: ArrayLike<number>): Decoded {
   let best: Decoded = { plan: [], result: new Simulator(catalog, scenario).finish() };
-  for (const snap of [true, false]) {
-    for (const sweep of [true, false]) {
-      let misses = 0;
-      for (const scale of SCALES) {
-        const attempt = run(catalog, scenario, model, value, { scale, snap, sweep });
-        if (attempt.result.ok && attempt.result.profit > best.result.profit) best = attempt;
-        else if (attempt.result.ok && ++misses === 2) break;
-      }
+  const flags = [true, false];
+  for (const snap of flags) for (const sweep of flags) for (const retry of flags) {
+    let misses = 0;
+    for (const scale of SCALES) {
+      const attempt = run(catalog, scenario, model, value, { scale, snap, sweep, retry });
+      if (attempt.result.ok && attempt.result.profit > best.result.profit) best = attempt;
+      else if (attempt.result.ok && ++misses === 2) break;
     }
   }
   return best;
@@ -100,6 +102,8 @@ function run(catalog: Catalog, scenario: Scenario, model: Model, value: ArrayLik
   const rounder = new Rounder();
   const at = (j: number) => Math.max(0, value[j] ?? 0);
   const exits = exitOrder(catalog, model, at);
+
+  const goals = spendGoals(model, at);
 
   const push = (a: Action, units: number) => {
     const tx: Tx = { day: sim.day, step: a.step.id, instrument: a.instrument?.id ?? null, units, claims: bestClaims(sim, a, units).ids };
@@ -145,18 +149,67 @@ function run(catalog: Catalog, scenario: Scenario, model: Model, value: ArrayLik
       }
       pending = next;
     }
+    for (const goal of goals) topUp(sim, goal, day, push);
     carry = [];
     for (const o of pending) {
-      // 살 돈이 모자란 구매는 버리고, 이미 가진 것을 넘기는 일은 가능한 만큼 한 뒤 다음 날로 미룬다.
-      if (o.action.step.from === catalog.cash) continue;
+      const buying = o.action.step.from === catalog.cash;
+      if (buying && !style.retry) continue;
       const u = Math.min(o.units, sim.maxUnitsNow(o.action));
       if (u >= o.action.minUnits) push(o.action, u);
-      if (o.units - u >= o.action.minUnits) carry.push({ action: o.action, units: o.units - u });
+      if (o.units - Math.max(0, u) >= o.action.minUnits) carry.push({ action: o.action, units: o.units - Math.max(0, u) });
     }
     if (style.sweep) sweep(sim, exits, push);
-    if (style.sweep) carry = [];
+    if (style.sweep) carry = carry.filter((o) => o.action.step.from === catalog.cash);
   }
   return { plan, result: sim.finish() };
+}
+
+interface Goal {
+  instrument: string;
+  amount: number;
+  month: number;
+  /** 상한 해가 실적을 다 채우는 날. 이날부터 모자란 만큼 더 산다. */
+  from: number;
+  via: Action[];
+}
+
+/**
+ * 상한 해는 실적 기준을 1원도 남기지 않고 딱 맞춘다. 묶음 단위로 내림하면 몇 천 원 차이로 실적을 놓쳐
+ * 다음 달 혜택 전부가 사라지므로, 기준을 채우려던 달에는 모자란 만큼 한 번 더 산다.
+ */
+function spendGoals(model: Model, at: (j: number) => number): Goal[] {
+  return model.tiers.filter((t) => at(t.index) > 0.5).map((t) => {
+    const own = model.actions.filter((a) => a.countsAsSpend && a.instrument!.id === t.instrument);
+    const total = new Map(own.map((a) => [a, 0]));
+    const start = (t.month - 1) * DAYS_PER_MONTH;
+    let sum = 0;
+    let from = start + DAYS_PER_MONTH - 1;
+    for (let d = start; d < start + DAYS_PER_MONTH; d++) {
+      for (const a of own) {
+        const amount = at(model.day[d].get(a.key)!.units) * a.step.inLot;
+        total.set(a, total.get(a)! + amount);
+        sum += amount;
+      }
+      if (sum >= t.amount * 0.999) {
+        from = d;
+        break;
+      }
+    }
+    return { instrument: t.instrument, amount: t.amount, month: t.month - 1, from, via: own.filter((a) => total.get(a)! > 0).sort((x, y) => total.get(y)! - total.get(x)!) };
+  });
+}
+
+function topUp(sim: Simulator, goal: Goal, day: number, push: (a: Action, units: number) => void): void {
+  if (day < goal.from || sim.month !== goal.month) return;
+  for (const a of goal.via) {
+    for (let k = 0; k < a.maxTxPerDay; k++) {
+      const short = goal.amount - sim.used(`spend/${goal.instrument}/${goal.month}`);
+      if (short <= 0) return;
+      const units = Math.min(sim.maxUnitsNow(a), Math.max(a.minUnits, Math.ceil(short / a.step.inLot)));
+      if (units < a.minUnits) break;
+      push(a, units);
+    }
+  }
 }
 
 function fit(a: Action, size: number, snap: boolean): number {

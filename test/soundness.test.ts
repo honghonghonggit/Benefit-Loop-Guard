@@ -5,6 +5,7 @@ import { analyze } from '../src/analyze.ts';
 import { leafBound, toLeaf, verify } from '../src/certificate.ts';
 import { buildModel } from '../src/model.ts';
 import { solve } from '../src/solver.ts';
+import type { Catalog } from '../src/types.ts';
 import { embed, randomPlan, violations } from './helpers.ts';
 
 const size = { gifts: 2, points: 2, cards: 2 };
@@ -79,4 +80,37 @@ describe('상한 증명', () => {
     expect(verify(model, [{ ...leaf, fixed: [[j, 0]] }, { ...leaf, fixed: [[j, 1]] }])).not.toBeNull();
     expect(verify(model, [])).toBeNull();
   }, 60000);
+});
+
+describe('위 검사가 실제로 모델 오류를 잡아내는지', () => {
+  type Edit = (c: Catalog) => void;
+  // 모델만 규칙을 한 칸 더 엄격하게 잘못 읽은 상황. 이런 오류가 있으면 있는 고리를 없다고 증명하게 된다.
+  const faults: [string, Edit][] = [
+    ['수수료를 두 배로', (c) => c.steps.forEach((s) => (s.feePerTx = (s.feePerTx ?? 0) * 2 + 10))],
+    ['입금을 하루 늦게', (c) => c.steps.forEach((s) => (s.delayDays = (s.delayDays ?? 0) + 1))],
+    ['카드 청구를 하루 빨리', (c) => c.instruments.forEach((i) => (i.floatDays = Math.max(0, (i.floatDays ?? 0) - 1)))],
+    ['월 한도를 10% 작게', (c) => c.benefits.forEach((b) => (b.monthlyCap = Math.floor((b.monthlyCap ?? 1e6) * 0.9)))],
+    ['최소 수량을 1 크게', (c) => c.steps.forEach((s) => (s.minUnits = Math.min(s.maxUnits, (s.minUnits ?? 1) + 1)))],
+    ['거래 한도를 1 작게', (c) => c.steps.forEach((s) => (s.maxUnits = Math.max(s.minUnits ?? 1, s.maxUnits - 1)))],
+    ['최소 결제액을 만 원 크게', (c) => c.benefits.forEach((b) => (b.minAmount = (b.minAmount ?? 0) + 10000))],
+    ['혜택율을 0.1%p 작게', (c) => c.benefits.forEach((b) => b.reward.kind === 'rate' && (b.reward.bp -= 10))],
+    ['하루 횟수를 1 작게', (c) => c.steps.forEach((s) => (s.maxTxPerDay = Math.max(1, (s.maxTxPerDay ?? 10) - 1)))],
+  ];
+  for (const [name, change] of faults) {
+    it(name, () => {
+      let caught = false;
+      for (let seed = 0; seed < 12 && !caught; seed++) {
+        const r = rng(7000 + seed);
+        const m = plant(r, 'rate', size);
+        const wrong = structuredClone(m.catalog);
+        change(wrong);
+        const model = buildModel(wrong, m.scenario);
+        for (let k = 0; k < 10 && !caught; k++) {
+          const { plan, result } = randomPlan(m.catalog, m.scenario, r, 0.05 + 0.05 * k);
+          if (result.ok) caught = violations(model, embed(model, m.catalog, m.scenario, plan, result)).length > 0;
+        }
+      }
+      expect(caught).toBe(true);
+    });
+  }
 });
