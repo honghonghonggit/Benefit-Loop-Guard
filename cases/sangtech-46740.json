@@ -1,0 +1,126 @@
+{
+  "title": "상테크 기사 재현 (5만원권 46,740원)",
+  "kind": "real",
+  "added": [
+    "earn"
+  ],
+  "allowance": 0,
+  "note": "기사에 나온 값: 전환 수수료 8%, 카드 적립 1.5%(월 100만원까지), 5만원권 21장. 기사에서는 구매가 46,740원일 때 약 40원 손해였다(기사는 네이버페이 100원 적립도 포함).",
+  "assumed": [
+    "카드 대금 14일 뒤 청구",
+    "포인트 출금 1일",
+    "적립금 입금 3일"
+  ],
+  "sources": [
+    "https://www.mt.co.kr/finance/2024/01/20/2024011914373815893"
+  ],
+  "expect": {
+    "verdict": "safe",
+    "profit": 0
+  },
+  "catalog": {
+    "name": "상테크",
+    "cash": "KRW",
+    "assets": [
+      {
+        "id": "KRW",
+        "name": "현금"
+      },
+      {
+        "id": "GIFT",
+        "name": "모바일 상품권"
+      },
+      {
+        "id": "POINT",
+        "name": "페이 포인트"
+      },
+      {
+        "id": "CARDPT",
+        "name": "카드 포인트"
+      }
+    ],
+    "instruments": [
+      {
+        "id": "card",
+        "name": "무실적 적립카드",
+        "issuer": "카드사",
+        "floatDays": 14,
+        "creditLimit": 3000000
+      }
+    ],
+    "steps": [
+      {
+        "id": "buy",
+        "name": "할인 상품권 구매",
+        "operator": "오픈마켓",
+        "from": "KRW",
+        "to": "GIFT",
+        "inLot": 46740,
+        "outLot": 50000,
+        "maxUnits": 1,
+        "maxUnitsPerMonth": 21,
+        "tags": [
+          "상품권"
+        ],
+        "payWith": [
+          "card"
+        ]
+      },
+      {
+        "id": "convert",
+        "name": "포인트 전환(수수료 8%)",
+        "operator": "페이사",
+        "from": "GIFT",
+        "to": "POINT",
+        "inLot": 50000,
+        "outLot": 46000,
+        "maxUnits": 21
+      },
+      {
+        "id": "withdraw",
+        "name": "포인트 출금",
+        "operator": "페이사",
+        "from": "POINT",
+        "to": "KRW",
+        "inLot": 1,
+        "outLot": 1,
+        "maxUnits": 2000000,
+        "delayDays": 1
+      },
+      {
+        "id": "cardpt",
+        "name": "카드 포인트 현금 전환",
+        "operator": "카드사",
+        "from": "CARDPT",
+        "to": "KRW",
+        "inLot": 1,
+        "outLot": 1,
+        "maxUnits": 1000000,
+        "delayDays": 1
+      }
+    ],
+    "benefits": [
+      {
+        "id": "earn",
+        "name": "전 가맹점 1.5% 적립",
+        "funder": "카드사",
+        "match": {
+          "instruments": [
+            "card"
+          ]
+        },
+        "reward": {
+          "kind": "rate",
+          "bp": 150
+        },
+        "payAsset": "CARDPT",
+        "monthlyCap": 15000,
+        "delayDays": 3
+      }
+    ]
+  },
+  "scenario": {
+    "capital": 1000000,
+    "days": 30
+  }
+}

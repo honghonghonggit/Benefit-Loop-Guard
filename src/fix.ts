@@ -86,7 +86,7 @@ export async function suggest(
   catalog: Catalog, scenario: Scenario, added: string[], found: Analysis, personas: Persona[], allowance = 0,
   progress?: (label: string) => void,
 ): Promise<Impact> {
-  const bound = async (c: Catalog) => (await analyze(c, scenario, { boundOnly: true, allowance })).upper;
+  const bound = async (c: Catalog) => (await analyze(c, scenario, { boundOnly: true, allowance, maxLeaves: 4 })).upper;
   const before = await bound(without(catalog, added));
   const target = Math.max(allowance, before);
   // 안 막는 수정안도 비교할 수 있게 혜택 전체를 기준으로 삼는다. 새 혜택이 정상 고객에게 준 몫만 분모에 둔다.

@@ -1,0 +1,228 @@
+{
+  "title": "잔돈 적립 카드의 5,990원 반복 결제",
+  "kind": "real",
+  "added": [
+    "change"
+  ],
+  "allowance": 0,
+  "note": "5,000원 이상 결제하면 1,000원 미만 금액을 돌려주는 카드. 기사에는 5,990원씩 반복 결제해 적립하고, 한 달 100만 포인트 넘게 쌓은 사례가 나온다. 물건을 사지 않는 결제가 돈으로 되돌아온다고 두고, 가맹점 수수료와 하루 결제 횟수는 가정했다.",
+  "assumed": [
+    "가맹점 수수료 1.5%",
+    "가맹점 하나에 하루 1번, 가맹점 6곳",
+    "매출 입금 2일",
+    "카드 대금 14일 뒤 청구"
+  ],
+  "sources": [
+    "https://biz.sbs.co.kr/amp/article/20000151387"
+  ],
+  "expect": {
+    "verdict": "loop",
+    "txAmount": 5990
+  },
+  "catalog": {
+    "name": "잔돈 적립",
+    "cash": "KRW",
+    "assets": [
+      {
+        "id": "KRW",
+        "name": "현금"
+      },
+      {
+        "id": "SALE",
+        "name": "가맹점 매출"
+      },
+      {
+        "id": "PT",
+        "name": "카드 포인트"
+      }
+    ],
+    "instruments": [
+      {
+        "id": "card",
+        "name": "잔돈 적립 카드",
+        "issuer": "카드사",
+        "floatDays": 14,
+        "creditLimit": 5000000
+      }
+    ],
+    "steps": [
+      {
+        "id": "pay1",
+        "name": "가맹점 1 결제",
+        "operator": "가맹점 1",
+        "from": "KRW",
+        "to": "SALE",
+        "inLot": 10,
+        "outLot": 10,
+        "minUnits": 100,
+        "maxUnits": 5000,
+        "maxTxPerDay": 1,
+        "tags": [
+          "일반"
+        ],
+        "payWith": [
+          "card"
+        ]
+      },
+      {
+        "id": "pay2",
+        "name": "가맹점 2 결제",
+        "operator": "가맹점 2",
+        "from": "KRW",
+        "to": "SALE",
+        "inLot": 10,
+        "outLot": 10,
+        "minUnits": 100,
+        "maxUnits": 5000,
+        "maxTxPerDay": 1,
+        "tags": [
+          "일반"
+        ],
+        "payWith": [
+          "card"
+        ]
+      },
+      {
+        "id": "pay3",
+        "name": "가맹점 3 결제",
+        "operator": "가맹점 3",
+        "from": "KRW",
+        "to": "SALE",
+        "inLot": 10,
+        "outLot": 10,
+        "minUnits": 100,
+        "maxUnits": 5000,
+        "maxTxPerDay": 1,
+        "tags": [
+          "일반"
+        ],
+        "payWith": [
+          "card"
+        ]
+      },
+      {
+        "id": "pay4",
+        "name": "가맹점 4 결제",
+        "operator": "가맹점 4",
+        "from": "KRW",
+        "to": "SALE",
+        "inLot": 10,
+        "outLot": 10,
+        "minUnits": 100,
+        "maxUnits": 5000,
+        "maxTxPerDay": 1,
+        "tags": [
+          "일반"
+        ],
+        "payWith": [
+          "card"
+        ]
+      },
+      {
+        "id": "pay5",
+        "name": "가맹점 5 결제",
+        "operator": "가맹점 5",
+        "from": "KRW",
+        "to": "SALE",
+        "inLot": 10,
+        "outLot": 10,
+        "minUnits": 100,
+        "maxUnits": 5000,
+        "maxTxPerDay": 1,
+        "tags": [
+          "일반"
+        ],
+        "payWith": [
+          "card"
+        ]
+      },
+      {
+        "id": "pay6",
+        "name": "가맹점 6 결제",
+        "operator": "가맹점 6",
+        "from": "KRW",
+        "to": "SALE",
+        "inLot": 10,
+        "outLot": 10,
+        "minUnits": 100,
+        "maxUnits": 5000,
+        "maxTxPerDay": 1,
+        "tags": [
+          "일반"
+        ],
+        "payWith": [
+          "card"
+        ]
+      },
+      {
+        "id": "settle",
+        "name": "매출 입금(수수료 1.5%)",
+        "operator": "카드사",
+        "from": "SALE",
+        "to": "KRW",
+        "inLot": 200,
+        "outLot": 197,
+        "maxUnits": 100000,
+        "delayDays": 2
+      },
+      {
+        "id": "ptcash",
+        "name": "포인트 현금 전환",
+        "operator": "카드사",
+        "from": "PT",
+        "to": "KRW",
+        "inLot": 1,
+        "outLot": 1,
+        "maxUnits": 2000000,
+        "delayDays": 1
+      }
+    ],
+    "benefits": [
+      {
+        "id": "change",
+        "name": "1,000원 미만 잔돈 적립",
+        "funder": "카드사",
+        "match": {
+          "instruments": [
+            "card"
+          ]
+        },
+        "reward": {
+          "kind": "remainder",
+          "modulus": 1000
+        },
+        "payAsset": "PT",
+        "minAmount": 5000,
+        "delayDays": 3
+      }
+    ]
+  },
+  "scenario": {
+    "capital": 1000000,
+    "days": 30
+  },
+  "personas": [
+    {
+      "name": "편의점과 식당",
+      "weight": 1,
+      "purchases": [
+        {
+          "instrument": "card",
+          "tags": [
+            "일반"
+          ],
+          "amount": 7400,
+          "perMonth": 12
+        },
+        {
+          "instrument": "card",
+          "tags": [
+            "일반"
+          ],
+          "amount": 12900,
+          "perMonth": 8
+        }
+      ]
+    }
+  ]
+}

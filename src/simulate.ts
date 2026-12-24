@@ -76,6 +76,11 @@ export class Simulator {
     return this.counters.get(key) ?? 0;
   }
 
+  /** 그 달의 실적(평소 쓰는 금액 포함) */
+  spent(instrument: string, month: number): number {
+    return this.used(`spend/${instrument}/${month}`) + (this.scenario.everydaySpend?.[instrument] ?? 0);
+  }
+
   get month(): number {
     return Math.floor(this.day / DAYS_PER_MONTH);
   }
@@ -133,7 +138,7 @@ export class Simulator {
     const b = a.benefits.find((x) => x.id === benefitId);
     if (!b) return 0;
     const m = this.month;
-    if (b.requiresSpend && this.used(`spend/${b.requiresSpend.instrument}/${m - 1}`) < b.requiresSpend.amount) return 0;
+    if (b.requiresSpend && this.spent(b.requiresSpend.instrument, m - 1) < b.requiresSpend.amount) return 0;
     if (b.monthlyCount !== undefined && this.used(`count/${b.id}/${m}`) >= b.monthlyCount) return 0;
     const left = b.monthlyCap === undefined ? Infinity : b.monthlyCap - this.used(`reward/${b.id}/${m}`);
     return Math.min(rewardPerTx(b, amount), left);

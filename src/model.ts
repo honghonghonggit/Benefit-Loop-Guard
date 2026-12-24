@@ -174,8 +174,10 @@ export function buildModel(catalog: Catalog, scenario: Scenario): Model {
       const { instrument, amount } = b.requiresSpend;
       const free = reward.reduce((sum, [v]) => sum + m.upper[v], 0);
       const cap = Math.min(b.monthlyCap ?? Infinity, free);
-      if (k === 0) {
-        row(reward, (scenario.priorSpend?.[instrument] ?? 0) >= amount ? cap : 0);
+      const everyday = scenario.everydaySpend?.[instrument] ?? 0;
+      const known = everyday + (k === 0 ? (scenario.priorSpend?.[instrument] ?? 0) : 0);
+      if (k === 0 || known >= amount) {
+        row(reward, known >= amount ? cap : 0);
         continue;
       }
       const key = `${instrument}/${amount}/${k}`;
@@ -183,7 +185,7 @@ export function buildModel(catalog: Catalog, scenario: Scenario): Model {
       if (u === undefined) {
         u = variable(`tier/${key}`, 1, true);
         tierVar.set(key, u);
-        const spend = row([[u, amount], ...(monthly.get(`spend/${instrument}/${k - 1}`) ?? []).map(([v, c]): [number, number] => [v, -c])], 0);
+        const spend = row([[u, amount], ...(monthly.get(`spend/${instrument}/${k - 1}`) ?? []).map(([v, c]): [number, number] => [v, -c])], everyday);
         m.tiers.push({ index: u, row: spend, instrument, amount, month: k });
       }
       row([...reward, [u, -cap]], 0);

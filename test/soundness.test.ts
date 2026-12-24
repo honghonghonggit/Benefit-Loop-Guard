@@ -16,6 +16,8 @@ describe('상한식은 실제로 가능한 계획을 하나도 빼놓지 않는�
       for (let seed = 0; seed < 4; seed++) {
         const r = rng(9000 + seed);
         const m = plant(r, kind, size);
+        // 평소 실적이 일부 있는 고객도 섞는다.
+        if (seed % 2) m.scenario.everydaySpend = { card1: 200000, card2: 400000 };
         const model = buildModel(m.catalog, m.scenario);
         for (let k = 0; k < 10; k++) {
           const { plan, result } = randomPlan(m.catalog, m.scenario, r, 0.05 + 0.05 * k);

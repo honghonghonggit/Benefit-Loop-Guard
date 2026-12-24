@@ -81,6 +81,11 @@ export interface Scenario {
   days: number;
   /** 분석 시작 전 달의 실적. 이미 실적을 채운 고객을 가정할 때 쓴다. */
   priorSpend?: Record<string, number>;
+  /**
+   * 고리와 상관없이 매달 원래 쓰는 카드 금액. 실적에만 더하고 현금은 건드리지 않는다.
+   * 이 값을 0으로 두면 "실적에서 상품권 제외"가 완벽한 방어로 보이지만, 실제 고객은 장보기로 실적을 채운다.
+   */
+  everydaySpend?: Record<string, number>;
   /** 단계에 하루 횟수 제한이 없을 때 쓰는 값 */
   defaultTxPerDay?: number;
 }

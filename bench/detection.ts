@@ -33,9 +33,10 @@ async function work({ seed, kind }: Job): Promise<DetectionRow> {
 
 if (!serve(work)) {
   const n = Number(process.argv[2] ?? 30);
+  // 개발하면서 들여다본 시드(끝 세 자리 0~7)는 쓰지 않는다.
   const jobs: Job[] = [];
-  for (const [k, kind] of KINDS.entries()) for (let i = 0; i < n; i++) jobs.push({ seed: 10000 * (k + 1) + i, kind });
-  for (let i = 0; i < n * KINDS.length; i++) jobs.push({ seed: 90000 + i, kind: 'safe' });
+  for (const [k, kind] of KINDS.entries()) for (let i = 0; i < n; i++) jobs.push({ seed: 10000 * (k + 1) + 500 + i, kind });
+  for (let i = 0; i < n * KINDS.length; i++) jobs.push({ seed: 90500 + i, kind: 'safe' });
   const rows = await pool<Job, DetectionRow>(fileURLToPath(import.meta.url), jobs, '탐지');
   fs.writeFileSync(process.argv[3] ?? 'results/detection.json', JSON.stringify({ size, perKind: n, rows }, null, 1));
 }

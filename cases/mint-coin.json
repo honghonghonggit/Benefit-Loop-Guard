@@ -1,0 +1,111 @@
+{
+  "title": "미국 조폐국 1달러 동전과 항공 마일리지",
+  "kind": "real",
+  "added": [
+    "miles"
+  ],
+  "allowance": 0,
+  "note": "카드로 1달러 동전을 액면가에 무료 배송으로 사서 은행에 입금하고 그 돈으로 카드값을 갚으면 마일리지만 남는다. 기사에 나온 한도는 10일에 1,000개다. 금액 단위는 센트.",
+  "assumed": [
+    "1달러에 1마일, 1마일을 1센트로 계산",
+    "배송 5일",
+    "카드 대금 25일 뒤 청구",
+    "30일에 3,000개로 환산"
+  ],
+  "sources": [
+    "https://www.npr.org/sections/money/2011/07/13/137795995/how-frequent-fliers-exploit-a-government-program-to-get-free-trips"
+  ],
+  "expect": {
+    "verdict": "loop",
+    "profit": 3000
+  },
+  "catalog": {
+    "name": "동전",
+    "cash": "USD",
+    "assets": [
+      {
+        "id": "USD",
+        "name": "현금(센트)"
+      },
+      {
+        "id": "COIN",
+        "name": "1달러 동전"
+      },
+      {
+        "id": "MILE",
+        "name": "마일리지"
+      }
+    ],
+    "instruments": [
+      {
+        "id": "card",
+        "name": "마일리지 카드",
+        "issuer": "카드사",
+        "floatDays": 25,
+        "creditLimit": 1000000
+      }
+    ],
+    "steps": [
+      {
+        "id": "mint",
+        "name": "동전 구매",
+        "operator": "조폐국",
+        "from": "USD",
+        "to": "COIN",
+        "inLot": 25000,
+        "outLot": 25000,
+        "maxUnits": 4,
+        "maxUnitsPerMonth": 12,
+        "delayDays": 5,
+        "payWith": [
+          "card"
+        ],
+        "tags": [
+          "조폐국"
+        ]
+      },
+      {
+        "id": "deposit",
+        "name": "은행 입금",
+        "operator": "은행",
+        "from": "COIN",
+        "to": "USD",
+        "inLot": 100,
+        "outLot": 100,
+        "maxUnits": 10000
+      },
+      {
+        "id": "redeem",
+        "name": "마일리지 사용",
+        "operator": "카드사",
+        "from": "MILE",
+        "to": "USD",
+        "inLot": 1,
+        "outLot": 1,
+        "maxUnits": 1000000
+      }
+    ],
+    "benefits": [
+      {
+        "id": "miles",
+        "name": "1달러당 1마일",
+        "funder": "카드사",
+        "match": {
+          "instruments": [
+            "card"
+          ]
+        },
+        "reward": {
+          "kind": "rate",
+          "bp": 100
+        },
+        "payAsset": "MILE",
+        "delayDays": 2
+      }
+    ]
+  },
+  "scenario": {
+    "capital": 100000,
+    "days": 30
+  }
+}

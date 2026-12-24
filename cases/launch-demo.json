@@ -1,0 +1,278 @@
+{
+  "title": "가온카드 신상품 출시 전 점검",
+  "kind": "demo",
+  "note": "모두 가상의 회사와 혜택이다. 새 혜택은 혼자서는 문제가 없지만 다른 회사의 할인, 전환, 매입과 이어지면 고리가 된다.",
+  "added": [
+    "gaon-new"
+  ],
+  "allowance": 0,
+  "catalog": {
+    "name": "가온카드 신상품 출시 전 점검",
+    "cash": "KRW",
+    "assets": [
+      {
+        "id": "KRW",
+        "name": "현금"
+      },
+      {
+        "id": "GIFT",
+        "name": "누리상품권"
+      },
+      {
+        "id": "DAON",
+        "name": "다온포인트"
+      },
+      {
+        "id": "GAON",
+        "name": "가온포인트"
+      }
+    ],
+    "instruments": [
+      {
+        "id": "gaon",
+        "name": "가온카드",
+        "issuer": "가온카드",
+        "floatDays": 14,
+        "creditLimit": 3000000,
+        "spendExcludeTags": []
+      },
+      {
+        "id": "hangyeol",
+        "name": "한결체크",
+        "issuer": "한결은행",
+        "floatDays": 0
+      }
+    ],
+    "steps": [
+      {
+        "id": "buy",
+        "name": "누리상품권 5만원권 구매(2% 할인)",
+        "operator": "누리몰",
+        "from": "KRW",
+        "to": "GIFT",
+        "inLot": 49000,
+        "outLot": 50000,
+        "maxUnits": 4,
+        "maxTxPerDay": 3,
+        "maxUnitsPerMonth": 40,
+        "tags": [
+          "온라인",
+          "상품권"
+        ],
+        "payWith": [
+          "gaon",
+          "hangyeol"
+        ]
+      },
+      {
+        "id": "convert",
+        "name": "상품권을 다온포인트로 전환(수수료 6%)",
+        "operator": "다온페이",
+        "from": "GIFT",
+        "to": "DAON",
+        "inLot": 50000,
+        "outLot": 47000,
+        "maxUnits": 10,
+        "maxTxPerDay": 5,
+        "tags": [
+          "전환"
+        ]
+      },
+      {
+        "id": "withdraw",
+        "name": "다온포인트 계좌 출금",
+        "operator": "다온페이",
+        "from": "DAON",
+        "to": "KRW",
+        "inLot": 1,
+        "outLot": 1,
+        "minUnits": 1000,
+        "maxUnits": 500000,
+        "maxTxPerDay": 2,
+        "feePerTx": 300,
+        "delayDays": 1,
+        "tags": [
+          "출금"
+        ]
+      },
+      {
+        "id": "resell",
+        "name": "상품권 매입(5.5% 차감)",
+        "operator": "도담매입",
+        "from": "GIFT",
+        "to": "KRW",
+        "inLot": 50000,
+        "outLot": 47250,
+        "maxUnits": 4,
+        "maxTxPerDay": 1,
+        "delayDays": 2,
+        "tags": [
+          "매입"
+        ]
+      },
+      {
+        "id": "gaon-cash",
+        "name": "가온포인트 현금 전환",
+        "operator": "가온카드",
+        "from": "GAON",
+        "to": "KRW",
+        "inLot": 1,
+        "outLot": 1,
+        "minUnits": 1000,
+        "maxUnits": 300000,
+        "maxTxPerDay": 1,
+        "delayDays": 1,
+        "tags": [
+          "전환"
+        ]
+      }
+    ],
+    "benefits": [
+      {
+        "id": "mall-point",
+        "name": "누리몰 다온포인트 1% 적립",
+        "funder": "누리몰",
+        "match": {
+          "tags": [
+            "온라인"
+          ]
+        },
+        "reward": {
+          "kind": "rate",
+          "bp": 100
+        },
+        "payAsset": "DAON",
+        "perTxCap": 2000,
+        "monthlyCap": 10000,
+        "delayDays": 7
+      },
+      {
+        "id": "check-cash",
+        "name": "한결체크 0.3% 캐시백",
+        "funder": "한결은행",
+        "match": {
+          "instruments": [
+            "hangyeol"
+          ]
+        },
+        "reward": {
+          "kind": "rate",
+          "bp": 30
+        },
+        "payAsset": "KRW",
+        "monthlyCap": 10000,
+        "delayDays": 3
+      },
+      {
+        "id": "gaon-new",
+        "name": "가온카드 온라인 10% 적립(신규)",
+        "funder": "가온카드",
+        "match": {
+          "instruments": [
+            "gaon"
+          ],
+          "tags": [
+            "온라인"
+          ]
+        },
+        "reward": {
+          "kind": "rate",
+          "bp": 1000
+        },
+        "payAsset": "GAON",
+        "minAmount": 10000,
+        "perTxCap": 10000,
+        "monthlyCap": 50000,
+        "requiresSpend": {
+          "instrument": "gaon",
+          "amount": 300000
+        },
+        "delayDays": 3
+      }
+    ]
+  },
+  "scenario": {
+    "capital": 1000000,
+    "days": 60,
+    "everydaySpend": {
+      "gaon": 400000
+    }
+  },
+  "personas": [
+    {
+      "name": "온라인 장보기",
+      "weight": 0.5,
+      "purchases": [
+        {
+          "instrument": "gaon",
+          "tags": [
+            "온라인"
+          ],
+          "amount": 38000,
+          "perMonth": 6
+        },
+        {
+          "instrument": "gaon",
+          "tags": [
+            "마트"
+          ],
+          "amount": 70000,
+          "perMonth": 4
+        }
+      ]
+    },
+    {
+      "name": "큰 금액 쇼핑",
+      "weight": 0.2,
+      "purchases": [
+        {
+          "instrument": "gaon",
+          "tags": [
+            "온라인"
+          ],
+          "amount": 180000,
+          "perMonth": 2
+        },
+        {
+          "instrument": "gaon",
+          "tags": [
+            "생활"
+          ],
+          "amount": 30000,
+          "perMonth": 5
+        }
+      ]
+    },
+    {
+      "name": "상품권 선물",
+      "weight": 0.3,
+      "purchases": [
+        {
+          "instrument": "gaon",
+          "tags": [
+            "온라인",
+            "상품권"
+          ],
+          "amount": 49000,
+          "perMonth": 1
+        },
+        {
+          "instrument": "gaon",
+          "tags": [
+            "온라인"
+          ],
+          "amount": 25000,
+          "perMonth": 4
+        },
+        {
+          "instrument": "gaon",
+          "tags": [
+            "마트"
+          ],
+          "amount": 60000,
+          "perMonth": 4
+        }
+      ]
+    }
+  ]
+}

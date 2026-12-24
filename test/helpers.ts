@@ -49,7 +49,7 @@ export function embed(model: Model, catalog: Catalog, scenario: Scenario, plan: 
       x[c.units] += tx.units;
     }
   });
-  for (const t of model.tiers) x[t.index] = (spend.get(`${t.instrument}/${t.month - 1}`) ?? 0) >= t.amount ? 1 : 0;
+  for (const t of model.tiers) x[t.index] = (spend.get(`${t.instrument}/${t.month - 1}`) ?? 0) + (scenario.everydaySpend?.[t.instrument] ?? 0) >= t.amount ? 1 : 0;
   for (const [asset, rows] of model.balanceRows) {
     rows.forEach((row, day) => {
       const settled = result.entries.filter((e) => e.asset === asset && e.settleDay <= day).reduce((s, e) => s + e.amount, 0);
