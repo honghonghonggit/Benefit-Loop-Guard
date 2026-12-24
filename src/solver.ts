@@ -68,7 +68,7 @@ export async function solve(
     ...(opts.integer ? { integrality: Int32Array.from(model.branch, (v) => (v ? 1 : 0)) } : {}),
   });
   try {
-    h.options.set({ output_flag: false, dual_feasibility_tolerance: 1e-9, ...(process.env.LPS ? { solver: process.env.LPS } : {}) });
+    h.options.set({ output_flag: false, dual_feasibility_tolerance: 1e-9 });
     if (opts.integer) h.options.set({ time_limit: opts.timeLimit ?? 10, mip_rel_gap: opts.gap ?? 0.005 });
     h.run();
     const optimal = h.getModelStatus() === highs.constants.modelStatus.optimal;
