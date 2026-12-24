@@ -128,3 +128,20 @@ function unusedActions(model: Model, value: Float64Array): number[] {
   }
   return off;
 }
+
+/**
+ * 월 한도가 있는 혜택과 단계를 모두 뺀 뒤에도 고리가 남는지 본다.
+ * 남으면 오래 돌릴수록 손실이 계속 커지고, 안 남으면 한 사람당 손실은 한 달 한도 안에서 멈춘다.
+ */
+export async function growsForever(catalog: Catalog, scenario: Scenario): Promise<boolean> {
+  const open: Catalog = {
+    ...catalog,
+    steps: catalog.steps.filter((s) => s.maxUnitsPerMonth === undefined),
+    benefits: catalog.benefits.filter((b) => b.monthlyCap === undefined && b.monthlyCount === undefined),
+  };
+  const kept = new Set(open.steps.map((s) => s.id));
+  if (open.benefits.some((b) => b.match.steps?.some((s) => !kept.has(s)))) {
+    open.benefits = open.benefits.map((b) => (b.match.steps ? { ...b, match: { ...b.match, steps: b.match.steps.filter((s) => kept.has(s)) } } : b));
+  }
+  return (await analyze(open, scenario, { mipSeconds: 1, proofSeconds: 1 })).verdict === 'loop';
+}
