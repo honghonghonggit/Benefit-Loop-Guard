@@ -189,4 +189,4 @@ const start = '<!-- results:start -->';
 const end = '<!-- results:end -->';
 const readme = fs.readFileSync('README.md', 'utf8');
 const [head, tail] = readme.split(start);
-fs.writeFileSync('README.md', `${head}${start}\n고리를 심지 않고 규칙을 무작위로 뽑은 시장 ${wild.length}개에서 비교했습니다. 고리가 확인된 시장은 ${loops.length}개이고, 언덕 오르기는 이 문제에 맞춰 만든 가장 강한 비교 방법입니다.\n\n${summary}\n\n- 작은 시장 ${known.length}개를 전수 탐색한 정답과 비교했을 때, 상한이 정답보다 낮았던 경우는 ${known.filter((r) => r.upper < r.truth).length}개입니다.\n- Java로 따로 만든 검산기와 ${cross.files}개 중 ${cross.agreed}개의 결과가 1원까지 같았습니다.\n${end}${tail.split(end)[1]}`);
+fs.writeFileSync('README.md', `${head}${start}\n고리를 심지 않고 규칙을 무작위로 뽑은 시장 ${wild.length}개에서 비교했습니다. 어느 방법으로든 고리가 확인된 시장은 ${loops.length}개이고, 언덕 오르기는 이 문제에 맞춰 만든 가장 강한 비교 방법입니다.\n\n${summary}\n\n- 작은 시장 ${known.length}개를 전수 탐색한 정답과 비교했을 때, 상한이 정답보다 낮았던 경우는 ${known.filter((r) => r.upper < r.truth).length}개입니다.\n- Java로 따로 만든 검산기와 ${cross.files}개 중 ${cross.agreed}개의 결과가 1원까지 같았습니다.\n${end}${tail.split(end)[1]}`);
