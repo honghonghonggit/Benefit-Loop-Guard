@@ -12,55 +12,62 @@
 <body>
 <header class="band">
   <h1>혜택 무한루프 탐지기</h1>
-  <label class="pick">규칙표<select id="case"></select></label>
+  <nav id="cases" aria-label="살펴볼 혜택"></nav>
 </header>
 <main>
-  <section class="band hero" id="hero" aria-live="polite">
+  <section class="band hero busy" id="hero">
     <div class="say">
-      <p id="lead">계산하는 중</p>
-      <p id="amount"></p>
-      <p id="detail"></p>
-      <div id="proof"></div>
+      <div aria-live="polite">
+        <h2 id="lead">돈이 불어나는 순서를 찾는 중입니다</h2>
+        <p id="detail"></p>
+      </div>
+      <div id="fixes"></div>
     </div>
-    <figure><svg id="ring" role="img" aria-label="돈이 도는 길"></svg></figure>
+    <div class="stage" id="stage"></div>
   </section>
 
-  <section class="band edit">
-    <div>
-      <h2>새 혜택 조건</h2>
-      <div id="controls"></div>
+  <section class="band run" id="run">
+    <h2 id="runtitle"></h2>
+    <p id="runnote"></p>
+    <svg id="chart" role="img" aria-label="날짜별로 번 돈"></svg>
+    <div class="play">
+      <button id="play">처음부터 돌려 보기</button>
+      <label for="day" id="daylabel"></label>
+      <input id="day" type="range" min="0" value="0">
     </div>
-    <div>
-      <h2>가정하는 고객</h2>
-      <div id="customer"></div>
-      <p class="note" id="note"></p>
-    </div>
-  </section>
-
-  <section class="band fix">
-    <h2>막는 방법</h2>
-    <p id="fixlead">조건을 하나씩 바꿔 보며 이익 상한이 허용 금액 아래로 증명되는 가장 약한 수정을 찾습니다.</p>
-    <button id="findfix">수정안 찾기</button>
-    <div id="fixes"></div>
-  </section>
-
-  <section class="band run">
-    <h2>실제로 돌려 본 거래</h2>
-    <svg id="cash" role="img" aria-label="날짜별 손에 쥔 현금"></svg>
-    <label class="day"><span id="daylabel"></span><input id="day" type="range" min="0" value="0"></label>
-    <div class="cols">
-      <div><h3>이날 한 일</h3><ul id="log"></ul></div>
-      <div><h3>누가 돈을 냈나</h3><div id="parties"></div></div>
-    </div>
-  </section>
-
-  <section class="band rules">
     <details>
-      <summary>규칙표 직접 고치기</summary>
+      <summary>날짜별 거래와 회사별 손익</summary>
+      <div class="cols">
+        <div><h3 id="logtitle"></h3><ul id="log"></ul></div>
+        <div><h3>누가 손해를 보나</h3><div id="parties"></div></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="band sure">
+    <h2>못 찾은 것과 없는 것은 다릅니다</h2>
+    <div class="cols">
+      <p>번 돈은 거래를 1원 단위 장부에서 실제로 돌려 확인한 값입니다. 돈이 남지 않으면 고리라고 하지 않습니다.</p>
+      <p>상한은 어떤 순서로 거래해도 넘을 수 없다고 증명한 값입니다. 상한이 0원이면 고리가 없는 것입니다.</p>
+    </div>
+    <p id="again"><button id="reverify">이 브라우저에서 증명 다시 검산</button></p>
+  </section>
+
+  <section class="band more">
+    <details>
+      <summary>조건을 직접 바꿔 보기</summary>
+      <div class="cols">
+        <div id="controls"></div>
+        <div id="customer"></div>
+      </div>
+    </details>
+    <details>
+      <summary>규칙표 전체 고치기</summary>
       <p>모든 금액은 1원 단위 정수, 비율은 만분율(bp)입니다.</p>
       <textarea id="json" spellcheck="false" aria-label="규칙표 JSON"></textarea>
       <button id="apply">이 규칙표로 검사</button> <span id="jsonerr" role="alert"></span>
     </details>
+    <p class="note" id="note"></p>
   </section>
 </main>
 <script type="module" src="./main.ts"></script>

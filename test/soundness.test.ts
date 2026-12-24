@@ -116,7 +116,7 @@ describe('위 검사가 실제로 모델 오류를 잡아내는지', () => {
     ['최소 수량을 1 크게', (c) => c.steps.forEach((s) => (s.minUnits = Math.min(s.maxUnits, (s.minUnits ?? 1) + 1)))],
     ['거래 한도를 1 작게', (c) => c.steps.forEach((s) => (s.maxUnits = Math.max(s.minUnits ?? 1, s.maxUnits - 1)))],
     ['최소 결제액을 만 원 크게', (c) => c.benefits.forEach((b) => (b.minAmount = (b.minAmount ?? 0) + 10000))],
-    ['혜택율을 0.1%p 작게', (c) => c.benefits.forEach((b) => b.reward.kind === 'rate' && (b.reward.bp -= 10))],
+    ['혜택률을 0.1%p 작게', (c) => c.benefits.forEach((b) => b.reward.kind === 'rate' && (b.reward.bp -= 10))],
     ['하루 횟수를 1 작게', (c) => c.steps.forEach((s) => (s.maxTxPerDay = Math.max(1, (s.maxTxPerDay ?? 10) - 1)))],
   ];
   for (const [name, change] of faults) {

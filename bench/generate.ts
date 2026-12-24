@@ -123,7 +123,7 @@ function harden(catalog: Catalog, scenario: Scenario, price: Record<string, numb
   const bad = () => expand(catalog, scenario).some((a) => a.benefits.includes(b) && worstGain(a, price) > 0);
   if (!bad()) return;
   const way = r.int(0, 2);
-  // 실제로 쓰는 세 가지 방어: 상품권 제외, 거래당 한도, 도달할 수 없는 최소 금액(겉보기 혜택율은 그대로 남는다)
+  // 실제로 쓰는 세 가지 방어: 상품권 제외, 거래당 한도, 도달할 수 없는 최소 금액(겉보기 혜택률은 그대로 남는다)
   if (way === 0) b.match.excludeTags = ['giftcard'];
   if (way === 1 && b.reward.kind === 'rate') for (let cap = 2000; cap > 0 && bad(); cap -= 100) b.perTxCap = cap;
   if (way === 2) b.minAmount = r.pick([350000, 500000]);

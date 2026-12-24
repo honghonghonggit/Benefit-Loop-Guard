@@ -1,150 +1,101 @@
-import type { Analysis } from '../src/analyze.ts';
-import type { CaseFile } from '../src/case.ts';
-import type { Catalog } from '../src/types.ts';
+import type { Lap } from './story.ts';
 
 const NS = 'http://www.w3.org/2000/svg';
-const n = (v: number) => v.toLocaleString('ko-KR');
-function add(parent: Element, tag: string, attrs: Record<string, string | number>, text = ''): SVGElement {
+export function add(parent: Element, tag: string, attrs: Record<string, string | number>, text = ''): SVGElement {
   const e = document.createElementNS(NS, tag);
   for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
   if (text) e.textContent = text;
   parent.append(e);
   return e;
 }
-/** 이름 뒤 괄호 설명은 그림에서 뺀다. */
-const short = (s: string) => s.replace(/\(.*?\)/g, '').trim();
 
-/** 자산을 고리로 놓고, 현금 맞은편에서 혜택이 들어오는 모습을 그린다. */
-export function drawRing(svg: SVGSVGElement, catalog: Catalog, a: Analysis): void {
-  svg.replaceChildren();
-  const W = svg.clientWidth;
-  const H = svg.clientHeight;
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  const steps = new Map(catalog.steps.map((s) => [s.id, s]));
-  const flows = new Map<string, { from: string; to: string; names: Set<string>; out: number }>();
-  for (const t of a.plan) {
-    const s = steps.get(t.step)!;
-    const key = `${s.from}>${s.to}`;
-    const f = flows.get(key) ?? { from: s.from, to: s.to, names: new Set<string>(), out: 0 };
-    f.names.add(short(s.name));
-    f.out += t.units * s.inLot;
-    flows.set(key, f);
-  }
-  const gifts = new Map<string, { asset: string; name: string; sum: number }>();
-  for (const e of a.result.entries) {
-    const b = catalog.benefits.find((x) => x.id === e.rule);
-    if (!b) continue;
-    const g = gifts.get(b.id) ?? { asset: b.payAsset, name: short(b.name), sum: 0 };
-    g.sum += e.amount;
-    gifts.set(b.id, g);
-  }
-  // 고리가 없을 때는 규칙표에 있는 길만 흐리게 보여 준다.
-  const idle = flows.size === 0;
-  if (idle) for (const s of catalog.steps) flows.set(`${s.from}>${s.to}`, { from: s.from, to: s.to, names: new Set([short(s.name)]), out: 0 });
+/** 그림은 전부 고정된 모양이라 그대로 넣는다. 규칙표에서 온 글자는 여기에 넣지 않는다. */
+const edge = 'stroke="#16150f" stroke-width="3" stroke-linejoin="round"';
+const art = {
+  card: `<g transform="rotate(-6 60 40)"><rect x="8" y="10" width="104" height="64" rx="9" fill="#2f5bea" ${edge}/><path d="M9.500 24h101v12h-101z" fill="#16150f"/><rect x="20" y="46" width="20" height="15" rx="3" fill="#ffd43b" ${edge}/><path d="M74 60h26" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>`,
+  ticket: `<g transform="rotate(4 60 40)"><path d="M8 12h104v18a10 10 0 0 0 0 20v18H8V50a10 10 0 0 0 0-20z" fill="#ff5d48" ${edge}/><path d="M82 14v52" stroke="#16150f" stroke-width="3" stroke-dasharray="5 6"/><path d="M26 32h40M26 46h26" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>`,
+  cash: `<g><rect x="16" y="6" width="98" height="54" rx="4" fill="#4fa36b" ${edge}/><rect x="6" y="18" width="98" height="54" rx="4" fill="#8fd6a4" ${edge}/><circle cx="55" cy="45" r="15" fill="#e6f7ea" ${edge}/><path d="M18 30h10M82 60h10" stroke="#16150f" stroke-width="4" stroke-linecap="round"/></g>`,
+  gift: `<g><circle cx="78" cy="48" r="26" fill="#e09a00" ${edge}/><circle cx="46" cy="38" r="30" fill="#ffb300" ${edge}/><circle cx="46" cy="38" r="20" fill="#ffe08a" ${edge}/><path d="M46 28v20M36 38h20" stroke="#16150f" stroke-width="5" stroke-linecap="round"/></g>`,
+};
 
-  const used = new Set([...flows.values()].flatMap((f) => [f.from, f.to]));
-  const nodes = catalog.assets.filter((x) => used.has(x.id));
-  const small = W < 480;
-  const R = small ? 34 : 44;
-  const rx = W / 2 - R - (small ? 14 : 60);
-  const ry = H / 2 - R - 12;
-  // 혜택도 고리의 한 자리를 차지하게 해서 현금으로 돌아오는 선과 겹치지 않게 한다.
-  const seats: string[] = nodes.map((x) => x.id);
-  const source = '받은 혜택';
-  if (!idle) seats.splice(Math.ceil((seats.length + 1) / 2), 0, source);
-  const at = new Map(seats.map((id, i) => {
-    const t = Math.PI + (i / seats.length) * Math.PI * 2;
-    return [id, { x: W / 2 + Math.cos(t) * rx, y: H / 2 + Math.sin(t) * ry }];
-  }));
-  const center = at.get(source) ?? { x: W / 2, y: H / 2 };
-  const defs = add(svg, 'defs', {});
-  const marker = add(defs, 'marker', { id: 'tip', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 14, markerHeight: 14, markerUnits: 'userSpaceOnUse', orient: 'auto-start-reverse' });
-  add(marker, 'path', { d: 'M0 0L10 5L0 10z', fill: 'currentColor' });
-  const labels: { x: number; y: number; nx: number; ny: number; lines: string[] }[] = [];
-
-  const most = Math.max(1, ...[...flows.values()].map((f) => f.out));
-  for (const f of flows.values()) {
-    const p = at.get(f.from)!;
-    const q = at.get(f.to)!;
-    const dx = q.x - p.x;
-    const dy = q.y - p.y;
-    const len = Math.hypot(dx, dy) || 1;
-    const back = flows.has(`${f.to}>${f.from}`);
-    const bend = back ? 0.22 : 0.12;
-    const mid = { x: (p.x + q.x) / 2 + (dy / len) * len * bend, y: (p.y + q.y) / 2 - (dx / len) * len * bend };
-    const cut = (from: { x: number; y: number }, gap: number) => {
-      const l = Math.hypot(mid.x - from.x, mid.y - from.y) || 1;
-      return { x: from.x + ((mid.x - from.x) / l) * gap, y: from.y + ((mid.y - from.y) / l) * gap };
-    };
-    const s = cut(p, R + 2);
-    const e = cut(q, R + 5);
-    add(svg, 'path', {
-      d: `M${s.x} ${s.y}Q${mid.x} ${mid.y} ${e.x} ${e.y}`, fill: 'none', stroke: 'currentColor', 'marker-end': 'url(#tip)',
-      'stroke-width': idle ? 1.5 : 2 + (f.out / most) * 7, opacity: idle ? 0.35 : 1,
-    });
-    const names = [...f.names];
-    if (!idle) labels.push({ x: (s.x + 2 * mid.x + e.x) / 4, y: (s.y + 2 * mid.y + e.y) / 4, nx: dy / len, ny: -dx / len, lines: [names.length > 1 ? `${names[0]} 외 ${names.length - 1}` : names[0], n(f.out)] });
-  }
-  if (!idle) {
-    const byAsset = new Map<string, { names: string[]; sum: number }>();
-    for (const g of gifts.values()) {
-      const x = byAsset.get(g.asset) ?? { names: [], sum: 0 };
-      x.names.push(g.name);
-      x.sum += g.sum;
-      byAsset.set(g.asset, x);
-    }
-    const total = [...gifts.values()].reduce((s, g) => s + g.sum, 0);
-    const r = small ? 38 : 52;
-    for (const id of byAsset.keys()) {
-      const q = at.get(id);
-      if (!q) continue;
-      const l = Math.hypot(q.x - center.x, q.y - center.y) || 1;
-      const u = { x: (q.x - center.x) / l, y: (q.y - center.y) / l };
-      add(svg, 'line', { x1: center.x + u.x * r, y1: center.y + u.y * r, x2: q.x - u.x * (R + 5), y2: q.y - u.y * (R + 5), stroke: '#fff', 'stroke-width': 4, color: '#fff', 'marker-end': 'url(#tipw)' });
-    }
-    const m2 = add(defs, 'marker', { id: 'tipw', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 16, markerHeight: 16, markerUnits: 'userSpaceOnUse', orient: 'auto' });
-    add(m2, 'path', { d: 'M0 0L10 5L0 10z', fill: '#fff' });
-    add(svg, 'circle', { cx: center.x, cy: center.y, r, fill: '#fff' });
-    add(svg, 'text', { x: center.x, y: center.y - 6, 'text-anchor': 'middle', 'font-size': 14, fill: '#120502' }, '받은 혜택');
-    add(svg, 'text', { x: center.x, y: center.y + 16, 'text-anchor': 'middle', 'font-size': small ? 16 : 19, 'font-weight': 700, fill: '#120502' }, n(total));
-  }
-  for (const x of nodes) {
-    const p = at.get(x.id)!;
-    add(svg, 'circle', { cx: p.x, cy: p.y, r: R, fill: 'currentColor', opacity: idle ? 0.75 : 1 });
-    const words = short(x.name).length > 5 ? short(x.name).split(' ') : [short(x.name)];
-    words.forEach((w, i) => add(svg, 'text', { x: p.x, y: p.y + 5 + (i - (words.length - 1) / 2) * 18, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, class: 'node' }, w));
-  }
-  for (const l of labels) {
-    const w = Math.max(...l.lines.map((t) => [...t].reduce((s, c) => s + (c > '~' ? 13 : 7.5), 0))) + 14;
-    // 선이 휘는 바깥쪽으로 밀어 선과 화살촉을 가리지 않게 한다.
-    const x = Math.min(W - w / 2 - 2, Math.max(w / 2 + 2, l.x + l.nx * (w / 2 + 4)));
-    l.y += l.ny * 24;
-    if (Math.abs(x - l.x - l.nx * (w / 2 + 4)) > 4) add(svg, 'rect', { x: x - w / 2, y: l.y - 20, width: w, height: 40, class: 'plate' });
-    l.lines.forEach((t, i) => add(svg, 'text', { x, y: l.y - 4 + i * 17, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': i ? 700 : 400, fill: 'currentColor' }, t));
-  }
+function stop(kind: keyof typeof art, label: string, value: string, low: boolean): HTMLElement {
+  const box = document.createElement('div');
+  box.className = low ? 'stop low' : 'stop';
+  const words = document.createElement('div');
+  const b = document.createElement('b');
+  b.textContent = value;
+  words.append(label, b);
+  const pic = document.createElementNS(NS, 'svg');
+  pic.setAttribute('viewBox', '0 0 120 80');
+  pic.setAttribute('aria-hidden', 'true');
+  pic.innerHTML = art[kind];
+  box.append(...(low ? [pic, words] : [words, pic]));
+  return box;
 }
 
-/** 날짜별 현금. 고른 날의 현금을 돌려준다. */
-export function drawCash(svg: SVGSVGElement, c: CaseFile, a: Analysis, day: number): number {
+/** 결제한 돈이 한 바퀴 돌아 얼마로 돌아오는지 그린다. */
+export function drawStage(stage: HTMLElement, l: Lap, open: boolean, money: (v: number) => string): void {
+  const track = add(stage, 'svg', { class: 'track', 'aria-hidden': 'true' });
+  const mid = document.createElement('div');
+  mid.className = 'mid';
+  const b = document.createElement('b');
+  const gain = l.back - l.pay;
+  b.textContent = `${gain > 0 ? '+' : gain < 0 ? '−' : ''}${money(Math.abs(gain))}`;
+  mid.append('한 바퀴 돌 때마다', b);
+  const extra = l.gifts.names.length > 1 ? ` 외 ${l.gifts.names.length - 1}개` : '';
+  const stops = [
+    stop('card', `${l.payWith}${l.payWith === '현금' ? '으로' : '로'} 결제`, `−${money(l.pay)}`, false),
+    stop('ticket', `${l.got.asset} 받기`, `${money(l.got.amount)}어치`, false),
+    stop('gift', l.gifts.names.length ? `${l.gifts.names[0]}${extra}` : '받을 혜택 없음', l.gifts.amount ? `+${money(l.gifts.amount)}` : money(0), true),
+    stop('cash', l.sold.how, `+${money(l.sold.amount)}`, true),
+  ];
+  stage.replaceChildren(track, stops[0], stops[1], mid, stops[2], stops[3]);
+
+  // 그림 네 개의 가운데를 잇는 길. 막힌 고리는 결제로 돌아가는 쪽을 끊는다.
+  const base = stage.getBoundingClientRect();
+  const p = stops.map((s) => {
+    const r = s.querySelector('svg')!.getBoundingClientRect();
+    return { x: r.x - base.x + r.width / 2, y: r.y - base.y + r.height / 2 };
+  });
+  const [tl, tr, bl, br] = p;
+  track.setAttribute('viewBox', `0 0 ${base.width} ${base.height}`);
+  const cutY = (tl.y + bl.y) / 2;
+  const d = open ? `M${tl.x} ${tl.y}H${tr.x}V${br.y}H${bl.x}Z` : `M${tl.x} ${cutY - 26}V${tl.y}H${tr.x}V${br.y}H${bl.x}V${cutY + 26}`;
+  add(track, 'path', { d, class: 'road' });
+  // 도는 방향. 끊긴 쪽에는 화살표 대신 가위표를 놓는다.
+  const [cx, cy] = [(tl.x + tr.x) / 2, cutY];
+  const tips: [number, number, number][] = [[cx, tl.y, 0], [tr.x, cy, 90], [cx, bl.y, 180]];
+  if (open) tips.push([tl.x, cy, 270]);
+  if (open) add(track, 'path', { d, class: 'flow' });
+  else add(track, 'path', { d: `M${tl.x - 14} ${cutY - 14}l28 28m0-28l-28 28`, stroke: '#d42a12', 'stroke-width': 8, 'stroke-linecap': 'round' });
+  for (const [x, y, turn] of tips) add(track, 'path', { d: 'M-14 -23L20 0L-14 23z', class: 'tip', transform: `translate(${x} ${y}) rotate(${turn})` });
+}
+
+/** 번 돈이 계단처럼 쌓이는 그래프. day까지는 진하게, 그 뒤는 흐리게 그린다. */
+export function drawChart(svg: SVGSVGElement, line: number[], upper: number, day: number, money: (v: number) => string): void {
   svg.replaceChildren();
   const W = svg.clientWidth;
   const H = svg.clientHeight;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  const days = c.scenario.days;
-  const cash = new Array<number>(days).fill(0);
-  for (const e of a.result.entries) if (e.asset === c.catalog.cash && e.settleDay < days) cash[e.settleDay] += e.amount;
-  let sum = c.scenario.capital;
-  for (let d = 0; d < days; d++) cash[d] = sum += cash[d];
-  const top = Math.max(...cash, c.scenario.capital, 1) * 1.05;
-  const x = (d: number) => (d / Math.max(1, days)) * W;
-  const y = (v: number) => H - 24 - (v / top) * (H - 48);
-  let path = `M0 ${H - 24}`;
-  cash.forEach((v, d) => (path += `L${x(d)} ${y(v)}L${x(d + 1)} ${y(v)}`));
-  add(svg, 'path', { d: `${path}L${W} ${H - 24}z`, fill: 'var(--field)' });
-  add(svg, 'path', { d: path.replace(/^M\S+ \S+L/, 'M'), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2 });
-  add(svg, 'line', { x1: 0, x2: W, y1: y(c.scenario.capital), y2: y(c.scenario.capital), stroke: 'var(--soft)', 'stroke-dasharray': '4 4' });
-  add(svg, 'text', { x: W - 4, y: y(c.scenario.capital) + 18, 'text-anchor': 'end', 'font-size': 13, fill: 'var(--soft)' }, `시작할 때 ${n(c.scenario.capital)}`);
-  add(svg, 'rect', { x: x(day), y: 0, width: Math.max(3, W / days), height: H - 24, fill: 'var(--hot)', opacity: 0.85 });
-  for (let d = 0; d < days; d += 10) add(svg, 'text', { x: x(d) + 2, y: H - 6, 'font-size': 13, fill: 'var(--soft)' }, `${d + 1}일`);
-  return cash[day];
+  const top = Math.max(upper, ...line, 1);
+  const floor = H - 28;
+  const x = (d: number) => (d / line.length) * W;
+  const y = (v: number) => floor - (Math.max(0, v) / top) * (floor - 34);
+  const shape = (to: number) => line.slice(0, to + 1).map((v, d) => `L${x(d)} ${y(v)}L${x(d + 1)} ${y(v)}`).join('');
+  add(svg, 'path', { d: `M0 ${floor}${shape(line.length - 1)}L${W} ${floor}z`, fill: 'var(--loss)', opacity: 0.16 });
+  add(svg, 'path', { d: `M0 ${floor}${shape(day)}L${x(day + 1)} ${floor}z`, fill: 'var(--loss)' });
+  add(svg, 'line', { x1: 0, x2: W, y1: floor, y2: floor, stroke: 'var(--ink)', 'stroke-width': 2 });
+  if (upper > 0) {
+    add(svg, 'line', { x1: 0, x2: W, y1: y(upper), y2: y(upper), stroke: 'var(--ink)', 'stroke-width': 2, 'stroke-dasharray': '7 6' });
+    add(svg, 'text', { x: 0, y: y(upper) - 10, 'font-size': 15, 'font-weight': 500, fill: 'var(--ink)' }, `아무리 잘해도 ${money(upper)}까지`);
+  }
+  // 며칠 이상 그대로인 구간에는 그때까지 번 돈을 적는다.
+  for (let from = 0, d = 1; d <= line.length; d++) {
+    if (d < line.length && line[d] === line[from]) continue;
+    const wide = x(Math.min(d, day + 1)) - x(from);
+    if (wide > 110 && line[from] > top * 0.2) add(svg, 'text', { x: x(from) + 14, y: y(line[from]) + 32, 'font-size': 20, 'font-weight': 700, fill: 'var(--bg)' }, money(line[from]));
+    from = d;
+  }
+  const every = line.length > 40 ? 10 : 5;
+  for (let d = 0; d < line.length; d += every) add(svg, 'text', { x: x(d), y: H - 6, 'font-size': 14, fill: 'var(--soft)' }, `${d + 1}일`);
 }

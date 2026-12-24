@@ -146,7 +146,7 @@ export async function suggest(
         benefits: catalog.benefits.map((x) => (x.id === id || partners.includes(x) ? { ...x, stackGroup: 'fix' } : x)),
       });
     }
-    if (b.reward.kind === 'rate') await search('reward', b.reward.bp, 10, (v) => edit(catalog, id, (x) => ({ ...x, reward: { kind: 'rate', bp: v } })), (v) => `혜택율을 ${v / 100}%로 인하`);
+    if (b.reward.kind === 'rate') await search('reward', b.reward.bp, 10, (v) => edit(catalog, id, (x) => ({ ...x, reward: { kind: 'rate', bp: v } })), (v) => `혜택률을 ${v / 100}%로 인하`);
     if (b.reward.kind === 'fixed') await search('reward', b.reward.amount, 100, (v) => edit(catalog, id, (x) => ({ ...x, reward: { kind: 'fixed', amount: v } })), (v) => `할인액을 ${v.toLocaleString('ko-KR')}원으로 인하`);
     const perTx = b.perTxCap ?? (b.reward.kind === 'fixed' ? b.reward.amount : b.reward.kind === 'remainder' ? b.reward.modulus : 20000);
     if (b.reward.kind !== 'fixed') await search('perTxCap', perTx, 100, (v) => edit(catalog, id, (x) => ({ ...x, perTxCap: v })), (v) => `거래당 한도를 ${v.toLocaleString('ko-KR')}원으로 제한`);
@@ -161,7 +161,7 @@ export async function suggest(
     let lo = 0;
     let hi = 100;
     let best: { c: Catalog; upper: number } | null = null;
-    progress?.('혜택율 함께 인하');
+    progress?.('혜택률 함께 인하');
     while (hi - lo > 1) {
       const mid = (lo + hi) >> 1;
       const c = added.reduce((acc, id) => edit(acc, id, (x) => ({ ...x, reward: { kind: 'rate', bp: Math.floor(((x.reward as { bp: number }).bp * mid) / 100) } })), catalog);
@@ -171,7 +171,7 @@ export async function suggest(
         best = { c, upper };
       } else hi = mid;
     }
-    if (best) fixes.push({ benefit: added.join('+'), kind: 'reward', label: `새 혜택율을 모두 지금의 ${lo}%로 인하`, catalog: best.c, upper: best.upper, kept: kept(best.c) });
+    if (best) fixes.push({ benefit: added.join('+'), kind: 'reward', label: `새 혜택률을 모두 지금의 ${lo}%로 인하`, catalog: best.c, upper: best.upper, kept: kept(best.c) });
   }
   fixes.sort((x, y) => y.kept - x.kept || x.upper - y.upper);
   return { before, target, fixes };

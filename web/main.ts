@@ -4,8 +4,10 @@ import { validate } from '../src/catalog.ts';
 import { verify } from '../src/certificate.ts';
 import type { Impact } from '../src/fix.ts';
 import { buildModel } from '../src/model.ts';
-import type { Benefit } from '../src/types.ts';
-import { drawCash, drawRing } from './draw.ts';
+import type { Benefit, Catalog, Tx } from '../src/types.ts';
+import { drawChart, drawStage } from './draw.ts';
+import { cashValues, earned, lap, typical } from './story.ts';
+import type { Values } from './story.ts';
 import Solver from './worker.ts?worker&inline';
 
 const files = import.meta.glob<CaseFile>('../cases/*.json', { eager: true, import: 'default' });
@@ -22,10 +24,21 @@ function el(tag: string, text = '', cls = ''): HTMLElement {
 }
 
 let current: CaseFile = structuredClone(cases[0]);
-let analysis: Analysis | null = null;
+/** 막는 방법을 고르기 전 상태. 고른 뒤에도 원래 고리와 비교하고 되돌릴 수 있게 둔다. */
+let base: { analysis: Analysis; catalog: Catalog; values: Values; tx: Tx | null } | null = null;
+let fixes: Impact['fixes'] | null = null;
+let chosen = -1;
+let shown: { analysis: Analysis; values: Values; line: number[] } | null = null;
+const reverify = $<HTMLButtonElement>('reverify');
+/** 조건을 직접 바꾼 뒤에는 원래 혜택을 소개하는 문장이 맞지 않아 쓰지 않는다. */
+let edited = false;
 let ticket = 0;
-let worker = start();
+let busy = false;
 let timer = 0;
+let playing = 0;
+let worker = start();
+/** 고른 방법만 계산하는 작업자. 첫 계산이 뒤에서 이어지는 동안에도 바로 답할 수 있게 따로 둔다. */
+let side: Worker | null = null;
 
 function start(): Worker {
   const w = new Solver();
@@ -36,112 +49,191 @@ function start(): Worker {
   return w;
 }
 
-const unit = () => (current.catalog.cash === 'KRW' ? '원' : '센트');
-const money = (v: number) => `${n(v)}${unit()}`;
+/** 달러 사례는 센트로 계산하고 달러로 보여 준다. */
+const money = (v: number) => (current.catalog.cash === 'KRW' ? `${n(v)}원` : `${n(v / 100)}달러`);
+/** 금액 뒤에 단위에 맞는 조사를 붙인다. */
+const won = (v: number, josa: '을' | '이' | '으로') => money(v) + (current.catalog.cash === 'KRW' ? josa : { 을: '를', 이: '가', 으로: '로' }[josa]);
+const span = () => {
+  const m = current.scenario.days / 30;
+  return m === 1 ? '한 달' : m === 2 ? '두 달' : Number.isInteger(m) ? `${m}달` : `${current.scenario.days}일`;
+};
 
-function ask(type: 'analyze' | 'fix'): void {
+/** 규칙이 바뀌면 처음부터 다시 계산한다. */
+function check(delay = 0): void {
+  edited = delay > 0;
+  clearTimeout(timer);
+  cancelAnimationFrame(playing);
   // 이전 계산이 아직 돌고 있으면 버리고 새로 시작한다.
-  if (ticket && busy) {
+  if (busy) {
     worker.terminate();
     worker = start();
   }
   busy = true;
-  worker.postMessage({ id: ++ticket, type, data: current });
-}
-let busy = false;
-
-function check(delay = 0): void {
-  clearTimeout(timer);
+  ticket++;
+  base = fixes = null;
+  chosen = -1;
+  note = '';
+  side?.terminate();
   $('hero').className = 'band hero busy';
-  $('lead').textContent = '가능한 순서를 모두 따지는 중';
-  $('amount').textContent = $('detail').textContent = '';
-  $('proof').replaceChildren();
-  $('fixes').replaceChildren();
-  $<HTMLButtonElement>('findfix').disabled = true;
+  $('lead').textContent = '돈이 불어나는 순서를 찾는 중입니다';
+  $('detail').textContent = '';
+  $('run').hidden = true;
+  reverify.disabled = true;
   ($('json') as HTMLTextAreaElement).value = JSON.stringify(current, null, 2);
-  timer = window.setTimeout(() => ask('analyze'), delay);
+  timer = window.setTimeout(() => worker.postMessage({ id: ticket, data: current }), delay);
 }
 
 function fail(message: string): void {
   busy = false;
-  $('hero').className = 'band hero undecided';
+  $('hero').className = 'band hero busy';
   $('lead').textContent = '검사하지 못했습니다';
   $('detail').textContent = message;
 }
 
 function receive(kind: string, body: unknown): void {
   if (kind === 'error') fail(String(body));
-  if (kind === 'analysis') show(body as Analysis);
+  if (kind === 'analysis') {
+    const a = body as Analysis;
+    busy = a.verdict === 'loop';
+    const values = cashValues(current.catalog, a.plan);
+    base = { analysis: a, catalog: current.catalog, values, tx: typical(current.catalog, current.scenario, a.plan, values) };
+    show(a, current.catalog);
+    choices();
+  }
+  if (kind === 'fixes') {
+    fixes = (body as Impact).fixes.slice(0, 3);
+    choices();
+  }
   if (kind === 'context') {
     busy = false;
     const c = body as { forever: boolean; before: string; beforeLower: number };
-    const grow = c.forever ? '한도가 없는 고리라 오래 돌릴수록 손실이 계속 커집니다.' : '월 한도에 걸려 한 사람당 손실은 매달 일정한 수준에서 멈춥니다.';
-    const cause = c.before === 'safe' ? '새 혜택을 빼면 고리가 사라집니다.' : c.before === 'loop' ? `새 혜택이 없어도 ${money(c.beforeLower)}을 벌 수 있는 고리가 이미 있습니다.` : '';
-    $('detail').textContent = `${grow} ${cause}`;
+    note = c.forever ? '한도가 없는 고리라 오래 돌릴수록 손실이 계속 커집니다.' : '월 한도에 걸려 멈췄다가, 다음 달에 한도가 풀리면 다시 불어납니다.';
+    if (current.scenario.days <= 30 && !c.forever) note = '월 한도에 걸려 한 달에 이만큼에서 멈춥니다.';
+    if (c.before === 'loop') note += ` 새 혜택이 없어도 ${won(c.beforeLower, '을')} 벌 수 있는 고리가 이미 있습니다.`;
+    if (chosen < 0) $('runnote').textContent = note;
   }
-  if (kind === 'progress') $('findfix').textContent = `시험 중: ${body}`;
-  if (kind === 'fixes') showFixes(body as Impact);
 }
+let note = '';
 
-function show(a: Analysis): void {
-  analysis = a;
-  busy = a.verdict === 'loop';
-  const months = current.scenario.days / 30;
+function show(a: Analysis, catalog: Catalog): void {
+  const { values, tx } = base!;
+  shown = { analysis: a, values, line: earned(catalog, current.scenario, a, values) };
+  const l = tx && lap(catalog, current.scenario, tx, values);
+  const gain = l ? l.back - l.pay : 0;
   $('hero').className = `band hero ${a.verdict}`;
-  $('lead').textContent = a.verdict === 'loop' ? `한 사람이 ${n(months)}달 동안 버는 돈` : a.verdict === 'safe' ? '고리가 없습니다' : '아직 단정할 수 없습니다';
-  $('amount').textContent = a.verdict === 'loop' ? money(a.lower) : '';
-  $('detail').textContent = a.verdict === 'safe'
-    ? `어떤 순서로 거래해도 이익이 ${money(Math.max(0, a.upper))}을 넘지 않는다는 것을 증명했습니다.`
-    : a.verdict === 'undecided' ? `고리는 찾지 못했지만 이익이 최대 ${money(a.upper)}일 가능성을 없애지 못했습니다.` : '';
-  const box = $('proof');
-  box.replaceChildren();
-  const top = Math.max(a.upper, a.lower, 1);
-  if (a.verdict !== 'safe') for (const [label, v] of [['실제로 돌려 번 돈', a.lower], ['넘을 수 없는 상한', a.upper]] as const) {
-    const bar = el('div', '', 'bar');
-    const track = el('span');
-    const fill = el('i');
-    fill.style.width = `${(Math.max(0, v) / top) * 100}%`;
-    track.append(fill);
-    bar.append(el('span', label), track, el('span', money(v)));
-    box.append(bar);
+  const lead = $('lead');
+  const part = (t: string) => el('span', t);
+  if (a.verdict === 'undecided') lead.textContent = '아직 단정할 수 없습니다';
+  else if (l && a.verdict === 'loop' && gain > 0) lead.replaceChildren(part(won(l.pay, '을')), ' 쓰면 ', part(won(l.back, '이')), ' 돌아옵니다');
+  else if (a.verdict === 'loop') lead.replaceChildren(`${span()} 동안 `, part(won(a.lower, '을')), ' 그냥 가져갑니다');
+  else if (l && gain < 0) lead.replaceChildren(part(won(l.pay, '을')), ' 쓰면 ', part(`${money(l.back)}만`), ' 돌아옵니다');
+  else lead.textContent = '돈이 남는 순서가 없습니다';
+  const top = Math.max(0, a.upper);
+  $('detail').textContent = a.verdict === 'loop' ? (edited ? '바꾼 조건에서도 돈이 남습니다.' : current.lead ?? '')
+    : a.verdict === 'safe' ? `${chosen >= 0 ? '고리가 끊겼습니다. ' : edited ? '바꾼 조건에서는 고리가 없습니다. ' : `${current.lead ?? ''} `}어떤 순서로 거래해도 ${top ? `${money(top)} 넘게 벌 수 없다는` : '이익이 나지 않는다는'} 것을 증명했습니다.`
+      : `고리는 찾지 못했지만, 최대 ${money(top)}까지 벌 가능성을 없애지 못했습니다.`;
+  $('stage').replaceChildren();
+  if (l) drawStage($('stage'), l, a.verdict === 'loop', money);
+
+  $('run').hidden = a.verdict !== 'loop';
+  if (a.verdict === 'loop') {
+    const buys = a.plan.filter((t) => catalog.steps.find((s) => s.id === t.step)!.from === catalog.cash).length;
+    $('runtitle').textContent = `${span()} 동안 ${n(buys)}번 결제하면 한 사람이 ${won(a.lower, '을')} 가져갑니다`;
+    $('runnote').textContent = note;
+    run(a, catalog);
   }
-  const button = el('button', '이 브라우저에서 상한 다시 계산');
-  button.id = 'reverify';
-  button.onclick = () => {
-    const t = performance.now();
-    const model = buildModel(current.catalog, current.scenario);
-    const again = verify(model, a.proof);
-    const same = again === a.upper;
-    button.replaceWith(el('p', same ? `정수 계산만으로 같은 상한 ${money(again)}이 나왔습니다. 제약식 ${n(model.rows.length)}개, ${Math.round(performance.now() - t)}ms` : `값이 다릅니다: ${money(again)}`));
-  };
-  box.append(button);
-  drawRing($<SVGSVGElement>('ring'), current.catalog, a);
-  showRun(a);
-  $<HTMLButtonElement>('findfix').disabled = a.verdict !== 'loop' || !current.added.length;
-  $('findfix').textContent = a.verdict === 'loop' ? '수정안 찾기' : '막을 고리가 없습니다';
+  reverify.disabled = false;
+  $('again').replaceChildren(reverify);
 }
 
-function showRun(a: Analysis): void {
-  const { catalog, scenario } = current;
+/** 그대로 둘 때와 막는 방법을 나란히 놓고 고르게 한다. */
+function choices(): void {
+  const box = $('fixes');
+  if (base!.analysis.verdict !== 'loop' || !current.added.length) return box.replaceChildren();
+  if (!fixes) return box.replaceChildren(el('h3', '어떻게 막을까요?'), el('p', '막는 방법을 찾고 있습니다. 몇 초 걸립니다.', 'wait'));
+  if (!fixes.length) return box.replaceChildren(el('h3', '어떻게 막을까요?'), el('p', '새 혜택의 조건 하나만 바꿔서는 막을 수 없습니다. 혜택을 다시 설계해야 합니다.'));
+  const people = !!current.personas?.length && fixes.some((f) => f.kept > 0);
+  const pick = (label: string, side: string, i: number) => {
+    const b = el('button', '', 'pick');
+    b.setAttribute('aria-pressed', String(chosen === i));
+    b.append(el('span', label), el('small', side));
+    b.onclick = () => choose(i);
+    return b;
+  };
+  box.replaceChildren(
+    el('h3', '어떻게 막을까요?'),
+    pick('그대로 둔다', `손실 ${money(base!.analysis.lower)}`, -1),
+    ...fixes.map((f, i) => pick(f.label, people ? `고객 혜택 ${Math.round(f.kept * 100)}% 유지` : '', i)),
+    ...(people ? [el('p', '유지 비율은 고리와 상관없는 가상의 일반 고객이 받는 새 혜택 기준입니다.', 'hint')] : []),
+  );
+}
+
+function choose(i: number): void {
+  chosen = i;
+  choices();
+  cancelAnimationFrame(playing);
+  side?.terminate();
+  if (i < 0) show(base!.analysis, base!.catalog);
+  else {
+    // 막는 방법을 찾을 때 이미 상한을 증명했지만, 화면에서 검산할 수 있게 증명을 다시 받아 온다.
+    const { catalog } = fixes![i];
+    side = new Solver();
+    side.onmessage = ({ data }) => {
+      if (data.kind === 'analysis') show(data.body as Analysis, catalog);
+    };
+    side.postMessage({ id: 0, data: { ...current, catalog } });
+  }
+  document.querySelectorAll<HTMLElement>('.pick')[i + 1]?.focus({ preventScroll: true });
+  if (innerWidth <= 820) $('hero').scrollIntoView({ behavior: 'smooth' });
+}
+
+reverify.onclick = () => {
+  const t = performance.now();
+  const catalog = chosen < 0 ? base!.catalog : fixes![chosen].catalog;
+  const model = buildModel(catalog, current.scenario);
+  const again = verify(model, shown!.analysis.proof);
+  $('again').textContent = again === shown!.analysis.upper
+    ? `정수 계산만으로 같은 상한 ${won(again, '이')} 나왔습니다. 제약식 ${n(model.rows.length)}개를 ${Math.round(performance.now() - t)}ms 만에 확인했습니다.`
+    : `값이 다릅니다: ${money(again)}`;
+};
+
+function run(a: Analysis, catalog: Catalog): void {
   const day = $<HTMLInputElement>('day');
-  day.max = String(scenario.days - 1);
-  const busiest = a.plan.find((t) => t.claims.some((c) => current.added.includes(c)))?.day ?? 0;
-  day.value = String(busiest);
+  const end = current.scenario.days - 1;
+  day.max = String(end);
+  day.value = String(end);
+  const steps = new Map(catalog.steps.map((s) => [s.id, s]));
   const render = () => {
     const d = Number(day.value);
-    const cash = drawCash($<SVGSVGElement>('cash'), current, a, d);
-    $('daylabel').textContent = `${d + 1}일째, 손에 쥔 현금 ${money(cash)}`;
-    const steps = new Map(catalog.steps.map((s) => [s.id, s]));
+    drawChart($<SVGSVGElement>('chart'), shown!.line, a.upper, d, money);
+    $('daylabel').textContent = `${d + 1}일째까지 번 돈 ${money(shown!.line[d])}`;
+    $('logtitle').textContent = `${d + 1}일째에 한 일`;
     const list = a.plan.filter((t) => t.day === d).map((t) => {
       const s = steps.get(t.step)!;
-      const li = el('li', `${s.name}: ${n(t.units * s.inLot)} → ${n(t.units * s.outLot - (s.feePerTx ?? 0))}`);
+      const li = el('li', `${s.name}: ${won(t.units * s.inLot, '을')} ${won(t.units * s.outLot - (s.feePerTx ?? 0), '으로')}`);
       const names = t.claims.map((id) => catalog.benefits.find((b) => b.id === id)!.name).join(', ');
       if (names) li.append(el('small', names));
       return li;
     });
-    $('log').replaceChildren(...(list.length ? list : [el('li', a.plan.length ? '이날은 거래가 없습니다.' : '이익이 나는 거래가 없어 돌려 본 거래도 없습니다.')]));
+    $('log').replaceChildren(...(list.length ? list : [el('li', '이날은 거래가 없습니다. 위 막대를 움직여 다른 날을 보세요.')]));
   };
-  day.oninput = render;
+  day.oninput = () => {
+    cancelAnimationFrame(playing);
+    render();
+  };
+  $('play').onclick = () => {
+    cancelAnimationFrame(playing);
+    const t0 = performance.now();
+    const tick = (t: number) => {
+      const d = Math.min(end, Math.floor(((t - t0) / 3500) * end));
+      if (Number(day.value) !== d) {
+        day.value = String(d);
+        render();
+      }
+      if (d < end) playing = requestAnimationFrame(tick);
+    };
+    playing = requestAnimationFrame(tick);
+  };
   render();
   const rows = Object.entries(a.result.parties).filter(([, v]) => v !== 0).sort((x, y) => x[1] - y[1]);
   const max = Math.max(1, ...rows.map(([, v]) => Math.abs(v)));
@@ -151,39 +243,9 @@ function showRun(a: Analysis): void {
     const fill = el('i', '', v < 0 ? 'lost' : '');
     fill.style.width = `${(Math.abs(v) / max) * 100}%`;
     track.append(fill);
-    row.append(el('span', name), track, el('b', `${v > 0 ? '+' : ''}${n(v)}`));
+    row.append(el('span', name), track, el('b', `${v > 0 ? '+' : '−'}${money(Math.abs(v))}`));
     return row;
-  }), ...(rows.length ? [el('p', '상품권과 포인트를 액면가로 계산한 값입니다.', 'note')] : [el('p', '손해를 본 회사가 없습니다.')]));
-}
-
-function showFixes(impact: Impact): void {
-  busy = false;
-  $('findfix').textContent = '다시 찾기';
-  $<HTMLButtonElement>('findfix').disabled = false;
-  const box = $('fixes');
-  if (!impact.fixes.length) return box.replaceChildren(el('p', '새 혜택의 조건 하나만 바꿔서는 막을 수 없습니다. 허용 금액을 올리거나 혜택을 다시 설계해야 합니다.'));
-  box.replaceChildren(...impact.fixes.map((f) => {
-    const row = el('div', '', 'opt');
-    const text = el('div');
-    text.append(el('strong', f.label), el('small', `수정 후 이익 상한 ${money(Math.max(0, f.upper))}`));
-    const meter = el('div', '', 'meter');
-    const track = el('span');
-    const fill = el('i');
-    fill.style.width = `${f.kept * 100}%`;
-    track.append(fill);
-    meter.append(track, el('b', `${Math.round(f.kept * 100)}%`));
-    const use = el('button', '적용');
-    use.onclick = () => {
-      current = { ...current, catalog: f.catalog };
-      controls();
-      check();
-      $('hero').scrollIntoView({ behavior: 'smooth' });
-    };
-    if (current.personas?.length) row.append(text, meter, use);
-    else row.append(text, el('span'), use);
-    return row;
-  }));
-  if (current.personas?.length) box.append(el('p', '막대는 정상 고객이 받던 새 혜택이 얼마나 남는지입니다. 고객 구성은 가상입니다.', 'note'));
+  }), el('p', '상품권과 포인트를 액면가로 계산한 값입니다.', 'note'));
 }
 
 function slider(id: string, label: string, value: number, [min, max, step]: [number, number, number], text: (v: number) => string, set: (v: number) => void): HTMLElement {
@@ -223,7 +285,7 @@ function controls(): void {
     const change = (patch: Partial<Benefit>) => Object.assign(b, patch);
     parts.push(el('p', b.name, 'name'));
     const r = b.reward;
-    if (r.kind === 'rate') parts.push(slider(`rate-${id}`, '혜택율', r.bp, [0, 2000, 10], (v) => `${v / 100}%`, (v) => change({ reward: { kind: 'rate', bp: v } })));
+    if (r.kind === 'rate') parts.push(slider(`rate-${id}`, '혜택률', r.bp, [0, 2000, 10], (v) => `${v / 100}%`, (v) => change({ reward: { kind: 'rate', bp: v } })));
     if (r.kind === 'fixed') parts.push(slider(`fixed-${id}`, '할인액', r.amount, [0, 20000, 100], money, (v) => change({ reward: { kind: 'fixed', amount: v } })));
     const capMax = 30000;
     parts.push(slider(`tx-${id}`, '거래당 한도', b.perTxCap ?? capMax, [0, capMax, 100], (v) => (v >= capMax ? '없음' : money(v)), (v) => change({ perTxCap: v >= capMax ? undefined : v })));
@@ -245,7 +307,7 @@ function controls(): void {
     slider('allowance', '눈감아 줄 금액', current.allowance, [0, 50000, 1000], money, (v) => (current.allowance = v)),
   ];
   const need = current.catalog.benefits.flatMap((b) => (b.requiresSpend ? [b.requiresSpend] : []))[0];
-  if (need) who.push(toggle('everyday', `평소 소비로 전월 실적 ${money(need.amount)}을 이미 채움`, (s.everydaySpend?.[need.instrument] ?? 0) >= need.amount, (on) => (s.everydaySpend = on ? { [need.instrument]: need.amount } : {})));
+  if (need) who.push(toggle('everyday', `평소 소비로 전월 실적 ${won(need.amount, '을')} 이미 채움`, (s.everydaySpend?.[need.instrument] ?? 0) >= need.amount, (on) => (s.everydaySpend = on ? { [need.instrument]: need.amount } : {})));
   $('customer').replaceChildren(...who);
 
   const note = $('note');
@@ -259,17 +321,19 @@ function controls(): void {
   }
 }
 
-const select = $<HTMLSelectElement>('case');
-select.append(...cases.map((c, i) => new Option(`${c.kind === 'demo' ? '가상' : '실제 사례'}: ${c.title}`, String(i))));
-select.onchange = () => {
-  current = structuredClone(cases[Number(select.value)]);
-  controls();
-  check();
-};
-$('findfix').onclick = () => {
-  $<HTMLButtonElement>('findfix').disabled = true;
-  ask('fix');
-};
+function tabs(): void {
+  $('cases').replaceChildren(...cases.map((c) => {
+    const b = el('button', c.label ?? c.title);
+    b.setAttribute('aria-pressed', String(c.title === current.title));
+    b.onclick = () => {
+      current = structuredClone(c);
+      tabs();
+      controls();
+      check();
+    };
+    return b;
+  }));
+}
 $('apply').onclick = () => {
   const err = $('jsonerr');
   err.textContent = '';
@@ -278,6 +342,7 @@ $('apply').onclick = () => {
     validate(next.catalog);
     if (!next.scenario || !Array.isArray(next.added)) throw new Error('scenario와 added가 필요합니다');
     current = next;
+    tabs();
     controls();
     check();
     scrollTo({ top: 0, behavior: 'smooth' });
@@ -285,11 +350,13 @@ $('apply').onclick = () => {
     err.textContent = (e as Error).message;
   }
 };
-const redraw = new ResizeObserver(() => {
-  if (!analysis) return;
-  drawRing($<SVGSVGElement>('ring'), current.catalog, analysis);
-  drawCash($<SVGSVGElement>('cash'), current, analysis, Number($<HTMLInputElement>('day').value));
-});
-redraw.observe($('ring'));
+let width = 0;
+new ResizeObserver(([e]) => {
+  // 높이만 바뀐 것은 다시 그리지 않는다.
+  if (e.contentRect.width === width) return;
+  width = e.contentRect.width;
+  if (shown && base && !$('hero').classList.contains('busy')) show(shown.analysis, chosen < 0 ? base.catalog : fixes![chosen].catalog);
+}).observe($('hero'));
+tabs();
 controls();
 check();

@@ -13,7 +13,7 @@ export interface Finding {
   profit: number;
 }
 
-/** 광고 문구에 적힌 혜택율. 한도와 조건은 보지 않는다. */
+/** 광고 문구에 적힌 혜택률. 한도와 조건은 보지 않는다. */
 function headline(b: Benefit): number {
   if (b.reward.kind === 'rate') return b.reward.bp / 10000;
   const base = Math.max(b.minAmount ?? 0, 10000);

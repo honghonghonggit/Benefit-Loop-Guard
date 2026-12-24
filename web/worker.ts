@@ -7,22 +7,18 @@ import { setLoader } from '../src/solver.ts';
 
 setLoader(() => loadHighs({ locateFile: () => wasmUrl }));
 
-export type Ask = { id: number; type: 'analyze' | 'fix'; data: CaseFile };
+export type Ask = { id: number; data: CaseFile };
 
-self.onmessage = async ({ data: ask }: MessageEvent<Ask>) => {
-  const { id, type, data: c } = ask;
+/** 판정, 원인, 막는 방법을 끝나는 대로 하나씩 보낸다. */
+self.onmessage = async ({ data: { id, data: c } }: MessageEvent<Ask>) => {
   const send = (kind: string, body: unknown) => postMessage({ id, kind, body });
   try {
     const a = await analyze(c.catalog, c.scenario, { allowance: c.allowance, mipSeconds: 2, proofSeconds: 3, tries: 4000 });
-    if (type === 'analyze') {
-      send('analysis', a);
-      if (a.verdict === 'loop') {
-        const before = await analyze(without(c.catalog, c.added), c.scenario, { allowance: c.allowance, mipSeconds: 1, proofSeconds: 2, tries: 2000 });
-        send('context', { forever: await growsForever(c.catalog, c.scenario), before: before.verdict, beforeLower: before.lower });
-      }
-    } else {
-      send('fixes', await suggest(c.catalog, c.scenario, c.added, a, c.personas ?? [], c.allowance, (label) => send('progress', label)));
-    }
+    send('analysis', a);
+    if (a.verdict !== 'loop') return;
+    if (c.added.length) send('fixes', await suggest(c.catalog, c.scenario, c.added, a, c.personas ?? [], c.allowance));
+    const before = await analyze(without(c.catalog, c.added), c.scenario, { allowance: c.allowance, mipSeconds: 1, proofSeconds: 2, tries: 2000 });
+    send('context', { forever: await growsForever(c.catalog, c.scenario), before: before.verdict, beforeLower: before.lower });
   } catch (e) {
     send('error', (e as Error).message);
   }
