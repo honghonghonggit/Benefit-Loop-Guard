@@ -1,0 +1,964 @@
+{
+ "rows": [
+  {
+   "seed": 900000,
+   "ratio": {
+    "flagged": true,
+    "profit": 0
+   },
+   "path": {
+    "flagged": true,
+    "profit": 14020
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 35000,
+    "ms": 6930
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 37700,
+    "verdict": "loop",
+    "upper": 72485,
+    "ms": 6930,
+    "leaves": 2
+   }
+  },
+  {
+   "seed": 900001,
+   "ratio": {
+    "flagged": true,
+    "profit": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0
+   },
+   "climb": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 3310,
+    "verdict": "loop",
+    "upper": 4100,
+    "ms": 3785,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900002,
+   "ratio": {
+    "flagged": true,
+    "profit": 2660
+   },
+   "path": {
+    "flagged": true,
+    "profit": 2660
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 22692,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 8276,
+    "verdict": "loop",
+    "upper": 37360,
+    "ms": 4469,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900003,
+   "ratio": {
+    "flagged": true,
+    "profit": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0
+   },
+   "climb": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 3820,
+    "verdict": "loop",
+    "upper": 11452,
+    "ms": 3710,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900004,
+   "ratio": {
+    "flagged": true,
+    "profit": 44506
+   },
+   "path": {
+    "flagged": true,
+    "profit": 44506
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 64472,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 61421,
+    "verdict": "loop",
+    "upper": 82626,
+    "ms": 3558,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900005,
+   "ratio": {
+    "flagged": true,
+    "profit": 1100
+   },
+   "path": {
+    "flagged": true,
+    "profit": 1100
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 39230,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 41370,
+    "verdict": "loop",
+    "upper": 54934,
+    "ms": 4055,
+    "leaves": 2
+   }
+  },
+  {
+   "seed": 900006,
+   "ratio": {
+    "flagged": true,
+    "profit": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 30270,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 28656,
+    "verdict": "loop",
+    "upper": 35641,
+    "ms": 3509,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900007,
+   "ratio": {
+    "flagged": false,
+    "profit": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0
+   },
+   "climb": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "verdict": "safe",
+    "upper": 0,
+    "ms": 83,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900008,
+   "ratio": {
+    "flagged": true,
+    "profit": 39476
+   },
+   "path": {
+    "flagged": true,
+    "profit": 39476
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 50566,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 30813,
+    "verdict": "loop",
+    "upper": 65092,
+    "ms": 3381,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900009,
+   "ratio": {
+    "flagged": true,
+    "profit": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0
+   },
+   "climb": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "verdict": "safe",
+    "upper": 0,
+    "ms": 74,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900010,
+   "ratio": {
+    "flagged": true,
+    "profit": 41320
+   },
+   "path": {
+    "flagged": true,
+    "profit": 41320
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 63134,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 63390,
+    "verdict": "loop",
+    "upper": 63678,
+    "ms": 1575,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900011,
+   "ratio": {
+    "flagged": true,
+    "profit": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0
+   },
+   "climb": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "verdict": "safe",
+    "upper": 0,
+    "ms": 96,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900012,
+   "ratio": {
+    "flagged": true,
+    "profit": 12580
+   },
+   "path": {
+    "flagged": true,
+    "profit": 12580
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 12580,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 12580,
+    "verdict": "loop",
+    "upper": 12825,
+    "ms": 91,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900013,
+   "ratio": {
+    "flagged": true,
+    "profit": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 13110,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 7208,
+    "verdict": "loop",
+    "upper": 24201,
+    "ms": 3186,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900014,
+   "ratio": {
+    "flagged": true,
+    "profit": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0
+   },
+   "climb": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "verdict": "safe",
+    "upper": 0,
+    "ms": 165,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900015,
+   "ratio": {
+    "flagged": true,
+    "profit": 2416
+   },
+   "path": {
+    "flagged": true,
+    "profit": 18256
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 31764,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 33666,
+    "verdict": "loop",
+    "upper": 46923,
+    "ms": 3641,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900016,
+   "ratio": {
+    "flagged": true,
+    "profit": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0
+   },
+   "climb": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 96,
+    "verdict": "loop",
+    "upper": 303,
+    "ms": 3266,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900017,
+   "ratio": {
+    "flagged": true,
+    "profit": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 990,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 4200,
+    "verdict": "loop",
+    "upper": 5350,
+    "ms": 3273,
+    "leaves": 2
+   }
+  },
+  {
+   "seed": 900018,
+   "ratio": {
+    "flagged": true,
+    "profit": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 2204,
+    "ms": 8283
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "verdict": "undecided",
+    "upper": 4924,
+    "ms": 8283,
+    "leaves": 28
+   }
+  },
+  {
+   "seed": 900019,
+   "ratio": {
+    "flagged": true,
+    "profit": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 1940,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 2090,
+    "verdict": "loop",
+    "upper": 3921,
+    "ms": 3158,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900020,
+   "ratio": {
+    "flagged": true,
+    "profit": 5212
+   },
+   "path": {
+    "flagged": true,
+    "profit": 5280
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 21516,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 20900,
+    "verdict": "loop",
+    "upper": 33799,
+    "ms": 3279,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900021,
+   "ratio": {
+    "flagged": true,
+    "profit": 0
+   },
+   "path": {
+    "flagged": true,
+    "profit": 135620
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 229760,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 221854,
+    "verdict": "loop",
+    "upper": 236125,
+    "ms": 3486,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900022,
+   "ratio": {
+    "flagged": true,
+    "profit": 6619
+   },
+   "path": {
+    "flagged": true,
+    "profit": 16740
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 40876,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 37794,
+    "verdict": "loop",
+    "upper": 42580,
+    "ms": 4288,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900023,
+   "ratio": {
+    "flagged": true,
+    "profit": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 7950,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 17176,
+    "verdict": "loop",
+    "upper": 19717,
+    "ms": 3131,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900024,
+   "ratio": {
+    "flagged": false,
+    "profit": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0
+   },
+   "climb": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "verdict": "safe",
+    "upper": 0,
+    "ms": 76,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900025,
+   "ratio": {
+    "flagged": true,
+    "profit": 7140
+   },
+   "path": {
+    "flagged": true,
+    "profit": 7140
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 7140,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 7140,
+    "verdict": "loop",
+    "upper": 7710,
+    "ms": 3456,
+    "leaves": 2
+   }
+  },
+  {
+   "seed": 900026,
+   "ratio": {
+    "flagged": true,
+    "profit": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0
+   },
+   "climb": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "verdict": "safe",
+    "upper": 0,
+    "ms": 72,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900027,
+   "ratio": {
+    "flagged": true,
+    "profit": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 4940,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 5280,
+    "verdict": "loop",
+    "upper": 6367,
+    "ms": 3209,
+    "leaves": 2
+   }
+  },
+  {
+   "seed": 900028,
+   "ratio": {
+    "flagged": true,
+    "profit": 7390
+   },
+   "path": {
+    "flagged": true,
+    "profit": 7390
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 13210,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 10280,
+    "verdict": "loop",
+    "upper": 14999,
+    "ms": 3093,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900029,
+   "ratio": {
+    "flagged": true,
+    "profit": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 1860,
+    "ms": 8412
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "verdict": "undecided",
+    "upper": 2749,
+    "ms": 8412,
+    "leaves": 23
+   }
+  },
+  {
+   "seed": 900030,
+   "ratio": {
+    "flagged": true,
+    "profit": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0
+   },
+   "climb": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": false,
+    "profit": 0,
+    "verdict": "safe",
+    "upper": 0,
+    "ms": 1427,
+    "leaves": 2
+   }
+  },
+  {
+   "seed": 900031,
+   "ratio": {
+    "flagged": true,
+    "profit": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 10880,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 10870,
+    "verdict": "loop",
+    "upper": 12925,
+    "ms": 3200,
+    "leaves": 2
+   }
+  },
+  {
+   "seed": 900032,
+   "ratio": {
+    "flagged": true,
+    "profit": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0
+   },
+   "climb": {
+    "flagged": false,
+    "profit": 0,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 11270,
+    "verdict": "loop",
+    "upper": 12002,
+    "ms": 3121,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900033,
+   "ratio": {
+    "flagged": true,
+    "profit": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 19202,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 19752,
+    "verdict": "loop",
+    "upper": 22762,
+    "ms": 3089,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900034,
+   "ratio": {
+    "flagged": true,
+    "profit": 0
+   },
+   "path": {
+    "flagged": true,
+    "profit": 13750
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 16350,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 16650,
+    "verdict": "loop",
+    "upper": 20230,
+    "ms": 3551,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900035,
+   "ratio": {
+    "flagged": true,
+    "profit": 9288
+   },
+   "path": {
+    "flagged": true,
+    "profit": 9288
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 15139,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 11078,
+    "verdict": "loop",
+    "upper": 25135,
+    "ms": 3353,
+    "leaves": 2
+   }
+  },
+  {
+   "seed": 900036,
+   "ratio": {
+    "flagged": true,
+    "profit": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 9350,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 5980,
+    "verdict": "loop",
+    "upper": 11837,
+    "ms": 3321,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900037,
+   "ratio": {
+    "flagged": true,
+    "profit": 15720
+   },
+   "path": {
+    "flagged": true,
+    "profit": 15720
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 20020,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 21520,
+    "verdict": "loop",
+    "upper": 22487,
+    "ms": 3121,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900038,
+   "ratio": {
+    "flagged": true,
+    "profit": 0
+   },
+   "path": {
+    "flagged": false,
+    "profit": 0
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 8287,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 3269,
+    "verdict": "loop",
+    "upper": 10112,
+    "ms": 3101,
+    "leaves": 1
+   }
+  },
+  {
+   "seed": 900039,
+   "ratio": {
+    "flagged": true,
+    "profit": 0
+   },
+   "path": {
+    "flagged": true,
+    "profit": 18640
+   },
+   "climb": {
+    "flagged": true,
+    "profit": 19620,
+    "ms": 5000
+   },
+   "ours": {
+    "flagged": true,
+    "profit": 20431,
+    "verdict": "loop",
+    "upper": 20556,
+    "ms": 3136,
+    "leaves": 1
+   }
+  }
+ ]
+}

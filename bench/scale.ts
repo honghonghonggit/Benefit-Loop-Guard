@@ -7,7 +7,7 @@ import { rng, wildMarket } from './generate.ts';
 export interface ScaleRow { scale: number; days: number; actions: number; benefits: number; variables: number; cells: { verdict: string; lower: number; upper: number; ms: number; boundMs: number }[] }
 
 const rows: ScaleRow[] = [];
-const grid = [[1, 60], [2, 60], [4, 60], [8, 60], [16, 60], [1, 120], [1, 180], [1, 360]];
+const grid = [[1, 60], [2, 60], [4, 60], [8, 60], [1, 120], [1, 180], [1, 360]];
 for (const [scale, days] of process.argv[2] ? grid.filter((_, i) => process.argv[2].split(',').includes(String(i))) : grid) {
   const n = 4;
   const row: ScaleRow = { scale, days, actions: 0, benefits: 0, variables: 0, cells: [] };

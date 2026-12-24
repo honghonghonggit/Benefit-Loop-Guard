@@ -1,118 +1,262 @@
 {
  "rows": [
   {
-   "steps": 7.333333333333334,
-   "actions": 8.666666666666668,
-   "benefits": 2.6666666666666665,
-   "variables": 1401,
-   "safeMs": [
-    119,
-    30,
-    19
-   ],
-   "loopMs": [
-    3140,
-    3077,
-    3078
-   ],
-   "safeOk": 3,
-   "loopOk": 3,
-   "gap": [
-    0.9926802475446744,
-    0.9347493651706674,
-    0.9899736907551145
+   "scale": 1,
+   "days": 60,
+   "actions": 12.25,
+   "benefits": 4.75,
+   "variables": 3467,
+   "cells": [
+    {
+     "verdict": "safe",
+     "lower": 0,
+     "upper": 0,
+     "ms": 43,
+     "boundMs": 136
+    },
+    {
+     "verdict": "loop",
+     "lower": 810,
+     "upper": 1913,
+     "ms": 6140,
+     "boundMs": 191
+    },
+    {
+     "verdict": "loop",
+     "lower": 2343,
+     "upper": 2579,
+     "ms": 5207,
+     "boundMs": 84
+    },
+    {
+     "verdict": "loop",
+     "lower": 59046,
+     "upper": 62695,
+     "ms": 8762,
+     "boundMs": 192
+    }
    ]
   },
   {
-   "steps": 17,
-   "actions": 24.666666666666664,
-   "benefits": 4.666666666666667,
-   "variables": 3621.333333333333,
-   "safeMs": [
-    52,
-    54,
-    91
-   ],
-   "loopMs": [
-    571,
-    3110,
-    3199
-   ],
-   "safeOk": 3,
-   "loopOk": 3,
-   "gap": [
-    0.9948069295459812,
-    0.877588085724664,
-    0.9604991749174917
+   "scale": 2,
+   "days": 60,
+   "actions": 25.5,
+   "benefits": 8.5,
+   "variables": 12394,
+   "cells": [
+    {
+     "verdict": "loop",
+     "lower": 30980,
+     "upper": 31935,
+     "ms": 8780,
+     "boundMs": 1012
+    },
+    {
+     "verdict": "loop",
+     "lower": 46800,
+     "upper": 61636,
+     "ms": 11595,
+     "boundMs": 888
+    },
+    {
+     "verdict": "loop",
+     "lower": 44242,
+     "upper": 45082,
+     "ms": 8187,
+     "boundMs": 1008
+    },
+    {
+     "verdict": "loop",
+     "lower": 9000,
+     "upper": 9951,
+     "ms": 16691,
+     "boundMs": 3655
+    }
    ]
   },
   {
-   "steps": 31.333333333333336,
-   "actions": 64.66666666666667,
-   "benefits": 8,
-   "variables": 8721,
-   "safeMs": [
-    184,
-    165,
-    119
-   ],
-   "loopMs": [
-    2271,
-    3237,
-    1355
-   ],
-   "safeOk": 3,
-   "loopOk": 3,
-   "gap": [
-    0.994143452269136,
-    0.9434120473190409,
-    0.9968562837048635
+   "scale": 4,
+   "days": 60,
+   "actions": 51.75,
+   "benefits": 18,
+   "variables": 19506,
+   "cells": [
+    {
+     "verdict": "loop",
+     "lower": 33510,
+     "upper": 38499,
+     "ms": 13352,
+     "boundMs": 792
+    },
+    {
+     "verdict": "loop",
+     "lower": 123670,
+     "upper": 129747,
+     "ms": 21525,
+     "boundMs": 980
+    },
+    {
+     "verdict": "loop",
+     "lower": 36224,
+     "upper": 38726,
+     "ms": 21893,
+     "boundMs": 1184
+    },
+    {
+     "verdict": "loop",
+     "lower": 69906,
+     "upper": 76910,
+     "ms": 22903,
+     "boundMs": 2416
+    }
    ]
   },
   {
-   "steps": 60.33333333333333,
-   "actions": 138,
-   "benefits": 8.666666666666666,
-   "variables": 18301,
-   "safeMs": [
-    347,
-    323,
-    341
-   ],
-   "loopMs": [
-    3511,
-    2177,
-    3414
-   ],
-   "safeOk": 3,
-   "loopOk": 3,
-   "gap": [
-    0.9453363914373089,
-    0.9964926712533653,
-    0.9913504321949838
+   "scale": 8,
+   "days": 60,
+   "actions": 101.75,
+   "benefits": 34,
+   "variables": 96026,
+   "cells": [
+    {
+     "verdict": "loop",
+     "lower": 36590,
+     "upper": 41085,
+     "ms": 40979,
+     "boundMs": 10504
+    },
+    {
+     "verdict": "loop",
+     "lower": 63960,
+     "upper": 72155,
+     "ms": 56326,
+     "boundMs": 31124
+    },
+    {
+     "verdict": "loop",
+     "lower": 194281,
+     "upper": 202045,
+     "ms": 113221,
+     "boundMs": 32288
+    },
+    {
+     "verdict": "loop",
+     "lower": 120606,
+     "upper": 131510,
+     "ms": 64703,
+     "boundMs": 17032
+    }
    ]
   },
   {
-   "steps": 118.33333333333334,
-   "actions": 339,
-   "benefits": 12.666666666666668,
-   "variables": 43861,
-   "safeMs": [
-    1116,
-    1107,
-    970
-   ],
-   "loopMs": [
-    4023,
-    4533,
-    853
-   ],
-   "safeOk": 3,
-   "loopOk": 3,
-   "gap": [
-    0.9443046699982768,
-    0.9720750642767606,
-    0.986627936094556
+   "scale": 1,
+   "days": 120,
+   "actions": 12.25,
+   "benefits": 4.75,
+   "variables": 6934,
+   "cells": [
+    {
+     "verdict": "safe",
+     "lower": 0,
+     "upper": 0,
+     "ms": 87,
+     "boundMs": 214
+    },
+    {
+     "verdict": "loop",
+     "lower": 2830,
+     "upper": 3827,
+     "ms": 7158,
+     "boundMs": 594
+    },
+    {
+     "verdict": "loop",
+     "lower": 5082,
+     "upper": 5158,
+     "ms": 8594,
+     "boundMs": 156
+    },
+    {
+     "verdict": "loop",
+     "lower": 115212,
+     "upper": 125390,
+     "ms": 24682,
+     "boundMs": 574
+    }
+   ]
+  },
+  {
+   "scale": 1,
+   "days": 180,
+   "actions": 12.25,
+   "benefits": 4.75,
+   "variables": 10401,
+   "cells": [
+    {
+     "verdict": "safe",
+     "lower": 0,
+     "upper": 0,
+     "ms": 79,
+     "boundMs": 74
+    },
+    {
+     "verdict": "loop",
+     "lower": 4610,
+     "upper": 5741,
+     "ms": 13370,
+     "boundMs": 855
+    },
+    {
+     "verdict": "loop",
+     "lower": 6324,
+     "upper": 7737,
+     "ms": 18263,
+     "boundMs": 249
+    },
+    {
+     "verdict": "loop",
+     "lower": 171248,
+     "upper": 188086,
+     "ms": 25513,
+     "boundMs": 1835
+    }
+   ]
+  },
+  {
+   "scale": 1,
+   "days": 360,
+   "actions": 12.25,
+   "benefits": 4.75,
+   "variables": 20802,
+   "cells": [
+    {
+     "verdict": "safe",
+     "lower": 0,
+     "upper": 0,
+     "ms": 219,
+     "boundMs": 198
+    },
+    {
+     "verdict": "loop",
+     "lower": 10220,
+     "upper": 11483,
+     "ms": 31790,
+     "boundMs": 3297
+    },
+    {
+     "verdict": "loop",
+     "lower": 10076,
+     "upper": 15474,
+     "ms": 29995,
+     "boundMs": 942
+    },
+    {
+     "verdict": "loop",
+     "lower": 346072,
+     "upper": 376172,
+     "ms": 51722,
+     "boundMs": 4197
+    }
    ]
   }
  ]
