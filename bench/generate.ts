@@ -280,10 +280,11 @@ export function tinyMarket(r: Rng): { catalog: Catalog; scenario: Scenario } {
  * 보통 크기의 무작위 시장. 고리가 있는지 만든 쪽도 모른다. 안전하다는 보장도, 심은 고리도 없다.
  * 할인과 손해를 비슷한 크기로 뽑아 판정이 어려운 경계에 몰리게 한다.
  */
-export function wildMarket(r: Rng): { catalog: Catalog; scenario: Scenario } {
-  const gifts = ['g1', 'g2', 'g3'].slice(0, r.int(2, 3));
-  const points = ['p1', 'p2'];
-  const instruments = ['c1', 'c2', 'c3'].slice(0, r.int(2, 3)).map((id, i) => ({
+export function wildMarket(r: Rng, scale = 1, days = 60): { catalog: Catalog; scenario: Scenario } {
+  const names = (prefix: string, count: number) => Array.from({ length: count }, (_, i) => `${prefix}${i + 1}`);
+  const gifts = names('g', r.int(2, 3) * scale);
+  const points = names('p', 2 * scale);
+  const instruments = names('c', r.int(2, 3) * scale).map((id, i) => ({
     id, name: `카드 ${i + 1}`, issuer: `카드사 ${i + 1}`, floatDays: r.pick([0, 14, 20]), creditLimit: r.pick([1000000, 2000000, 3000000]), spendExcludeTags: r.chance(0.5) ? ['giftcard'] : [],
   }));
   const cards = instruments.map((i) => i.id);
@@ -293,7 +294,7 @@ export function wildMarket(r: Rng): { catalog: Catalog; scenario: Scenario } {
     const inLot = r.pick([100, 1000, 9700, 49000]);
     steps.push({
       id: `buy-${g}`, name: `상품권 ${i + 1} 구매`, operator: `몰 ${i + 1}`, from: 'KRW', to: g, inLot, outLot: Math.floor(inLot * (1 + r.next() * 0.03)),
-      maxUnits: Math.max(1, Math.floor(r.pick([50000, 100000, 300000]) / inLot)), maxTxPerDay: r.int(1, 4), payWith: cards, tags: ['giftcard', `mall${i + 1}`],
+      maxUnits: Math.max(1, Math.floor(r.pick([50000, 100000, 300000]) / inLot)), maxTxPerDay: r.int(1, 4), payWith: scale === 1 ? cards : cards.filter((_, k) => (k + i) % scale === 0), tags: ['giftcard', `mall${i + 1}`],
       ...(r.chance(0.5) ? { maxUnitsPerMonth: Math.ceil(r.pick([300000, 1000000]) / inLot) } : {}),
     });
     steps.push({ id: `conv-${g}`, name: `상품권 ${i + 1} 전환`, operator: '페이', from: g, to: r.pick(points), inLot: 1000, outLot: less(1000, 0.02, 0.09), maxUnits: 300, maxTxPerDay: 3, delayDays: r.pick([0, 0, 1]) });
@@ -302,7 +303,7 @@ export function wildMarket(r: Rng): { catalog: Catalog; scenario: Scenario } {
   for (const [i, p] of points.entries()) {
     steps.push({ id: `out-${p}`, name: `포인트 ${i + 1} 출금`, operator: '페이', from: p, to: 'KRW', inLot: 10, outLot: 10, minUnits: 100, maxUnits: 50000, maxTxPerDay: r.int(1, 2), feePerTx: r.pick([0, 300, 500, 1000]), delayDays: r.int(0, 3) });
   }
-  const benefits: Benefit[] = Array.from({ length: r.int(3, 6) }, (_, i): Benefit => {
+  const benefits: Benefit[] = Array.from({ length: r.int(3, 6) * scale }, (_, i): Benefit => {
     const card = r.pick(cards);
     const kind = r.next();
     const reward: Benefit['reward'] = kind < 0.6 ? { kind: 'rate', bp: r.int(20, 700) } : kind < 0.9 ? { kind: 'fixed', amount: r.pick([500, 1000, 3000]) } : { kind: 'remainder', modulus: 1000 };
@@ -322,6 +323,6 @@ export function wildMarket(r: Rng): { catalog: Catalog; scenario: Scenario } {
       assets: [{ id: 'KRW', name: '현금' }, ...gifts.map((id, i) => ({ id, name: `상품권 ${i + 1}` })), ...points.map((id, i) => ({ id, name: `포인트 ${i + 1}` }))],
       capGroups: cards.map((c) => ({ id: `cap-${c}`, name: `${c} 통합 한도`, monthlyCap: r.pick([10000, 20000, 40000]) })),
     },
-    scenario: { capital: r.pick([300000, 1000000]), days: 60 },
+    scenario: { capital: r.pick([300000, 1000000]), days },
   };
 }

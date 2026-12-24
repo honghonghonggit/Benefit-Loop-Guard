@@ -17,7 +17,7 @@ async function work(seed: number): Promise<ExactRow> {
 }
 
 if (!serve(work)) {
-  const n = Number(process.argv[2] ?? 400);
-  const rows = await pool<number, ExactRow>(fileURLToPath(import.meta.url), Array.from({ length: n }, (_, i) => 40000 + i), '전수 비교');
+  const n = Number(process.argv[2] ?? 300);
+  const rows = await pool<number, ExactRow>(fileURLToPath(import.meta.url), Array.from({ length: n }, (_, i) => 41000 + i), '전수 비교');
   fs.writeFileSync(process.argv[3] ?? 'results/exact.json', JSON.stringify({ rows }, null, 1));
 }

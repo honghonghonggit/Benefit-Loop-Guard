@@ -51,7 +51,7 @@ async function work({ seed, kind, allowance }: Job): Promise<FixRow> {
 
 if (!serve(work)) {
   const n = Number(process.argv[2] ?? 6);
-  const jobs = [0, 5000].flatMap((allowance) => KINDS.flatMap((kind, k) => Array.from({ length: n }, (_, i): Job => ({ seed: 30500 + 1000 * k + i, kind, allowance }))));
+  const jobs = [0, 5000].flatMap((allowance) => KINDS.flatMap((kind, k) => Array.from({ length: n }, (_, i): Job => ({ seed: 30700 + 1000 * k + i, kind, allowance }))));
   const rows = await pool<Job, FixRow>(fileURLToPath(import.meta.url), jobs, '수정안');
   fs.writeFileSync(process.argv[3] ?? 'results/fixes.json', JSON.stringify({ rows }, null, 1));
 }

@@ -67,42 +67,6 @@ export function enumerate(catalog: Catalog, scenario: Scenario, maxLen = 5): Fin
   return { flagged: profit > 0, profit };
 }
 
-/** 가능한 상태를 가까운 것부터 넓혀 가는 방법(너비 우선, 상태 수 제한). */
-export function stateSearch(catalog: Catalog, scenario: Scenario, limit = 10000): Finding {
-  const start = new Simulator(catalog, scenario);
-  let queue = [start];
-  const seen = new Set([start.stateKey()]);
-  let profit = 0;
-  while (queue.length && seen.size < limit) {
-    const next: Simulator[] = [];
-    for (const s of queue) {
-      if (seen.size >= limit) break;
-      const end = s.fork().finish();
-      if (end.ok) profit = Math.max(profit, end.profit);
-      const add = (f: Simulator) => {
-        const k = f.stateKey();
-        if (seen.has(k) || seen.size >= limit) return;
-        seen.add(k);
-        next.push(f);
-      };
-      for (const a of s.actions.values()) {
-        const room = s.maxUnitsNow(a);
-        if (!room) continue;
-        for (const u of new Set([...breakpoints(a).filter((x) => x <= room), room])) {
-          const f = s.fork();
-          if (!f.execute({ day: s.day, step: a.step.id, instrument: a.instrument?.id ?? null, units: u, claims: bestClaims(s, a, u).ids })) add(f);
-        }
-      }
-      if (s.day + 1 < scenario.days) {
-        const f = s.fork();
-        if (!f.advanceTo(s.day + 1)) add(f);
-      }
-    }
-    queue = next;
-  }
-  return { flagged: profit > 0, profit };
-}
-
 interface Part {
   path: Action[];
   units: number;

@@ -38,7 +38,14 @@ export class Simulator {
   private scenario: Scenario;
   private balance = new Map<string, number>();
   private due = new Map<number, { asset: string; amount: number }[]>();
-  private counters = new Map<string, number>();
+  // 한도 계산은 수백만 번 불린다. 날짜와 달을 글자열 열쇠에 넣지 않고, 날이나 달이 바뀔 때 비운다.
+  private today = new Map<string, number>();
+  private thisMonth = { units: new Map<string, number>(), count: new Map<string, number>(), reward: new Map<string, number>(), group: new Map<string, number>() };
+  /** 카드별 [지난달 실적, 이번 달 실적] */
+  private spend = new Map<string, [number, number]>();
+  /** 카드별 날짜별 결제액 */
+  private paid = new Map<string, number[]>();
+  private groupCap: Map<string, number>;
   private txCount = 0;
 
   constructor(catalog: Catalog, scenario: Scenario) {
@@ -48,14 +55,20 @@ export class Simulator {
     this.actions = new Map(expand(catalog, scenario).map((a) => [a.key, a]));
     for (const a of catalog.assets) this.balance.set(a.id, 0);
     this.balance.set(catalog.cash, scenario.capital);
-    for (const [id, amount] of Object.entries(scenario.priorSpend ?? {})) this.counters.set(`spend/${id}/-1`, amount);
+    this.groupCap = new Map((catalog.capGroups ?? []).map((g) => [g.id, g.monthlyCap]));
+    for (const i of catalog.instruments) {
+      this.spend.set(i.id, [scenario.priorSpend?.[i.id] ?? 0, 0]);
+      this.paid.set(i.id, []);
+    }
   }
 
   /** 여러 갈래를 시험할 때 쓰는 복사본. 거래 내역은 빼고 잔액과 한도만 복사한다. */
   fork(): Simulator {
     const f: Simulator = Object.create(Simulator.prototype);
     Object.assign(f, this, {
-      entries: [], balance: new Map(this.balance), counters: new Map(this.counters),
+      entries: [], balance: new Map(this.balance), today: new Map(this.today),
+      thisMonth: { units: new Map(this.thisMonth.units), count: new Map(this.thisMonth.count), reward: new Map(this.thisMonth.reward), group: new Map(this.thisMonth.group) },
+      spend: new Map([...this.spend].map(([k, v]) => [k, [...v]])), paid: new Map([...this.paid].map(([k, v]) => [k, [...v]])),
       due: new Map([...this.due].map(([d, list]) => [d, [...list]])),
     });
     return f;
@@ -64,29 +77,28 @@ export class Simulator {
   /** 앞으로의 결과가 같은 상태는 같은 글자열이 된다. */
   stateKey(): string {
     const due = [...this.due].filter(([d]) => d >= this.day).sort((a, b) => a[0] - b[0]).map(([d, l]) => `${d}:${l.map((x) => `${x.asset}${x.amount}`).sort().join('+')}`);
-    const counters = [...this.counters].filter(([, v]) => v !== 0).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([k, v]) => `${k}=${v}`);
-    return [this.day, ...this.balance.values(), ...due, ...counters].join('|');
+    const flat = (m: Map<string, number>) => [...m].filter(([, v]) => v !== 0).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([k, v]) => `${k}=${v}`).join(',');
+    const { units, count, reward, group } = this.thisMonth;
+    const cards = [...this.spend].map(([k, v]) => `${k}=${v}/${this.outstanding(k)}`);
+    return [this.day, ...this.balance.values(), ...due, flat(this.today), flat(units), flat(count), flat(reward), flat(group), ...cards].join('|');
   }
 
   holding(asset: string): number {
     return this.balance.get(asset) ?? 0;
   }
 
-  used(key: string): number {
-    return this.counters.get(key) ?? 0;
+  /** 이 단계를 오늘 몇 번 했는지 */
+  timesToday(step: string): number {
+    return this.today.get(step) ?? 0;
   }
 
-  /** 그 달의 실적(평소 쓰는 금액 포함) */
-  spent(instrument: string, month: number): number {
-    return this.used(`spend/${instrument}/${month}`) + (this.scenario.everydaySpend?.[instrument] ?? 0);
+  /** 이번 달(0) 또는 지난달(-1)의 실적. 평소 쓰는 금액 포함 */
+  spent(instrument: string, when: 0 | -1): number {
+    return this.spend.get(instrument)![when + 1] + (this.scenario.everydaySpend?.[instrument] ?? 0);
   }
 
   get month(): number {
     return Math.floor(this.day / monthLength(this.scenario));
-  }
-
-  private add(key: string, amount: number): void {
-    this.counters.set(key, this.used(key) + amount);
   }
 
   private post(delay: number, asset: string, amount: number, party: string, rule: string): void {
@@ -94,7 +106,11 @@ export class Simulator {
     const settleDay = this.day + delay;
     this.entries.push({ day: this.day, settleDay, asset, amount, party, rule, tx: this.txCount });
     if (delay === 0) this.balance.set(asset, this.holding(asset) + amount);
-    else this.due.set(settleDay, [...(this.due.get(settleDay) ?? []), { asset, amount }]);
+    else {
+      const list = this.due.get(settleDay);
+      if (list) list.push({ asset, amount });
+      else this.due.set(settleDay, [{ asset, amount }]);
+    }
   }
 
   /** 하루를 넘긴다. 입금이 먼저, 카드 대금은 하루가 끝날 때 빠진다. */
@@ -103,6 +119,11 @@ export class Simulator {
       const err = this.closeDay();
       if (err) return err;
       this.day++;
+      this.today.clear();
+      if (this.day % monthLength(this.scenario) === 0) {
+        for (const m of Object.values(this.thisMonth)) m.clear();
+        for (const v of this.spend.values()) [v[0], v[1]] = [v[1], 0];
+      }
       for (const d of this.due.get(this.day) ?? []) if (d.amount > 0) this.balance.set(d.asset, this.holding(d.asset) + d.amount);
     }
     return null;
@@ -117,10 +138,9 @@ export class Simulator {
   /** 오늘 이 행동으로 한 거래에 넣을 수 있는 최대 묶음 수 */
   maxUnitsNow(a: Action): number {
     const { step, instrument } = a;
-    const m = this.month;
-    if (this.used(`tx/${step.id}/${this.day}`) >= a.maxTxPerDay) return 0;
+    if (this.timesToday(step.id) >= a.maxTxPerDay) return 0;
     let u = step.maxUnits;
-    if (step.maxUnitsPerMonth !== undefined) u = Math.min(u, step.maxUnitsPerMonth - this.used(`units/${step.id}/${m}`));
+    if (step.maxUnitsPerMonth !== undefined) u = Math.min(u, step.maxUnitsPerMonth - (this.thisMonth.units.get(step.id) ?? 0));
     if (instrument?.creditLimit !== undefined) u = Math.min(u, Math.floor((instrument.creditLimit - this.outstanding(instrument.id)) / step.inLot));
     if (!instrument?.floatDays) u = Math.min(u, Math.floor(this.holding(step.from) / step.inLot));
     return u < a.minUnits ? 0 : u;
@@ -128,8 +148,9 @@ export class Simulator {
 
   private outstanding(instrument: string): number {
     const float = this.catalog.instruments.find((i) => i.id === instrument)?.floatDays ?? 0;
+    const paid = this.paid.get(instrument)!;
     let sum = 0;
-    for (let d = Math.max(0, this.day - Math.max(float, 1) + 1); d <= this.day; d++) sum += this.used(`pay/${instrument}/${d}`);
+    for (let d = Math.max(0, this.day - Math.max(float, 1) + 1); d <= this.day; d++) sum += paid[d] ?? 0;
     return sum;
   }
 
@@ -137,16 +158,15 @@ export class Simulator {
   claimable(a: Action, benefitId: string, amount: number): number {
     const b = a.benefits.find((x) => x.id === benefitId);
     if (!b) return 0;
-    const m = this.month;
-    if (b.requiresSpend && this.spent(b.requiresSpend.instrument, m - 1) < b.requiresSpend.amount) return 0;
-    if (b.monthlyCount !== undefined && this.used(`count/${b.id}/${m}`) >= b.monthlyCount) return 0;
-    const left = b.monthlyCap === undefined ? Infinity : b.monthlyCap - this.used(`reward/${b.id}/${m}`);
+    if (b.requiresSpend && this.spent(b.requiresSpend.instrument, -1) < b.requiresSpend.amount) return 0;
+    if (b.monthlyCount !== undefined && (this.thisMonth.count.get(b.id) ?? 0) >= b.monthlyCount) return 0;
+    const left = b.monthlyCap === undefined ? Infinity : b.monthlyCap - (this.thisMonth.reward.get(b.id) ?? 0);
     return Math.min(rewardPerTx(b, amount), left, b.capGroup ? this.groupLeft(b.capGroup) : Infinity);
   }
 
   /** 통합 한도에서 이번 달에 남은 금액 */
   groupLeft(id: string): number {
-    return this.catalog.capGroups!.find((g) => g.id === id)!.monthlyCap - this.used(`group/${id}/${this.month}`);
+    return this.groupCap.get(id)! - (this.thisMonth.group.get(id) ?? 0);
   }
 
   execute(tx: Tx): string | null {
@@ -178,20 +198,23 @@ export class Simulator {
       }
       if (r > 0) rewards.push([id, r]);
     }
-    const m = this.month;
+    const add = (m: Map<string, number>, key: string, v: number) => m.set(key, (m.get(key) ?? 0) + v);
     const party = step.operator;
     this.post(instrument?.floatDays ?? 0, step.from, -amount, party, step.id);
     this.post(step.delayDays ?? 0, step.to, tx.units * step.outLot - (step.feePerTx ?? 0), party, step.id);
-    this.add(`tx/${step.id}/${this.day}`, 1);
-    this.add(`units/${step.id}/${m}`, tx.units);
-    if (instrument) this.add(`pay/${instrument.id}/${this.day}`, amount);
-    if (instrument && a.countsAsSpend) this.add(`spend/${instrument.id}/${m}`, amount);
+    add(this.today, step.id, 1);
+    add(this.thisMonth.units, step.id, tx.units);
+    if (instrument) {
+      const paid = this.paid.get(instrument.id)!;
+      paid[this.day] = (paid[this.day] ?? 0) + amount;
+      if (a.countsAsSpend) this.spend.get(instrument.id)![1] += amount;
+    }
     for (const [id, r] of rewards) {
       const b = a.benefits.find((x) => x.id === id)!;
       this.post(b.delayDays ?? 0, b.payAsset, r, b.funder, b.id);
-      this.add(`count/${id}/${m}`, 1);
-      this.add(`reward/${id}/${m}`, r);
-      if (b.capGroup) this.add(`group/${b.capGroup}/${m}`, r);
+      add(this.thisMonth.count, id, 1);
+      add(this.thisMonth.reward, id, r);
+      if (b.capGroup) add(this.thisMonth.group, b.capGroup, r);
     }
     this.txCount++;
     return null;

@@ -79,7 +79,7 @@ export async function analyze(catalog: Catalog, scenario: Scenario, opts: Option
       if (s.status !== 'failed') consider(s.value);
     }
     if (result.profit < root.bound * 0.98) {
-      const d = improve(catalog, scenario, model, starts, root.value, opts.tries ?? 6000, root.bound);
+      const d = improve(catalog, scenario, model, starts, root.value, opts.tries ?? 12000, root.bound);
       if (d.result.profit > result.profit) ({ plan, result } = d);
     }
   }

@@ -1,32 +1,26 @@
 import fs from 'node:fs';
 import { analyze } from '../src/analyze.ts';
 import { expand } from '../src/catalog.ts';
-import { plant, rng, safeMarket } from './generate.ts';
+import { rng, wildMarket } from './generate.ts';
 
-/** 시장 크기별 시간. 시간 측정이라 한 번에 하나씩 돌린다. */
-export interface ScaleRow { steps: number; actions: number; benefits: number; variables: number; safeMs: number[]; loopMs: number[]; safeOk: number; loopOk: number; gap: number[] }
+/** 어디서 느려지고 판단이 흐려지는지. 시간 측정이라 한 번에 하나씩 돌린다. */
+export interface ScaleRow { scale: number; days: number; actions: number; benefits: number; variables: number; cells: { verdict: string; lower: number; upper: number; ms: number; boundMs: number }[] }
 
 const rows: ScaleRow[] = [];
-const sizes = [[2, 2, 2], [5, 3, 3], [10, 5, 5], [20, 8, 6], [40, 12, 8]];
-for (const [gifts, points, cards] of process.argv[2] === 'quick' ? sizes.slice(0, 3) : sizes) {
-  const row: ScaleRow = { steps: 0, actions: 0, benefits: 0, variables: 0, safeMs: [], loopMs: [], safeOk: 0, loopOk: 0, gap: [] };
-  const n = 3;
+const grid = [[1, 60], [2, 60], [4, 60], [8, 60], [16, 60], [1, 120], [1, 180], [1, 360]];
+for (const [scale, days] of process.argv[2] ? grid.filter((_, i) => process.argv[2].split(',').includes(String(i))) : grid) {
+  const n = 4;
+  const row: ScaleRow = { scale, days, actions: 0, benefits: 0, variables: 0, cells: [] };
   for (let i = 0; i < n; i++) {
-    const s = safeMarket(rng(70000 + i), { gifts, points, cards });
-    const a = await analyze(s.catalog, s.scenario);
-    row.steps += s.catalog.steps.length / n;
-    row.actions += expand(s.catalog, s.scenario).length / n;
-    row.benefits += s.catalog.benefits.length / n;
+    const m = wildMarket(rng(300000 + i), scale, days);
+    const bound = await analyze(m.catalog, m.scenario, { boundOnly: true, maxLeaves: 1 });
+    const a = await analyze(m.catalog, m.scenario);
+    row.actions += expand(m.catalog, m.scenario).length / n;
+    row.benefits += m.catalog.benefits.length / n;
     row.variables += a.stats.variables / n;
-    row.safeMs.push(a.stats.ms);
-    row.safeOk += Number(a.verdict === 'safe');
-    const p = plant(rng(71000 + i), 'rate', { gifts, points, cards });
-    const b = await analyze(p.catalog, p.scenario);
-    row.loopMs.push(b.stats.ms);
-    row.loopOk += Number(b.verdict === 'loop');
-    row.gap.push(b.lower / b.upper);
+    row.cells.push({ verdict: a.verdict, lower: a.lower, upper: a.upper, ms: a.stats.ms, boundMs: bound.stats.ms });
   }
   rows.push(row);
-  console.log(JSON.stringify(row));
+  console.log(scale, days, Math.round(row.actions), Math.round(row.variables), row.cells.map((c) => `${c.verdict} ${c.lower}/${c.upper} ${c.ms}ms(${c.boundMs})`).join(' | '));
 }
 fs.writeFileSync(process.argv[3] ?? 'results/scale.json', JSON.stringify({ rows }, null, 1));

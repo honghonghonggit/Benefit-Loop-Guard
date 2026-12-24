@@ -203,7 +203,7 @@ function topUp(sim: Simulator, goal: Goal, day: number, push: (a: Action, units:
   if (day < goal.from || sim.month !== goal.month) return;
   for (const a of goal.via) {
     for (let k = 0; k < a.maxTxPerDay; k++) {
-      const short = goal.amount - sim.spent(goal.instrument, goal.month);
+      const short = goal.amount - sim.spent(goal.instrument, 0);
       if (short <= 0) return;
       const units = Math.min(sim.maxUnitsNow(a), Math.max(a.minUnits, Math.ceil(short / a.step.inLot)));
       if (units < a.minUnits) break;

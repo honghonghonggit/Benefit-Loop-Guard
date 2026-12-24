@@ -74,7 +74,7 @@ export function improve(catalog: Catalog, scenario: Scenario, model: Model, star
       for (let lap = 0; lap < 2; lap++) {
         for (const b of blocks) {
           if (day < b.from || day > b.to) continue;
-          for (let k = lap ? sim.used(`tx/${b.action.step.id}/${day}`) : 0; k < b.perDay; k++) {
+          for (let k = lap ? sim.timesToday(b.action.step.id) : 0; k < b.perDay; k++) {
             const u = Math.min(b.units, sim.maxUnitsNow(b.action));
             if (u < b.action.minUnits || (u < b.units && u * 2 < b.units) || !act(b.action, u)) break;
           }
