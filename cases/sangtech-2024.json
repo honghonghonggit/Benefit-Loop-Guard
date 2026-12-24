@@ -1,0 +1,23 @@
+{
+  "catalog": {
+    "name": "2024 상테크 기사 재현 (5만원권 46,250원)",
+    "cash": "KRW",
+    "assets": [
+      { "id": "KRW", "name": "현금" },
+      { "id": "GIFT", "name": "모바일 상품권" },
+      { "id": "POINT", "name": "페이 포인트" },
+      { "id": "CARDPT", "name": "카드 포인트" }
+    ],
+    "instruments": [{ "id": "card", "name": "무실적 적립카드", "issuer": "카드사", "floatDays": 14, "creditLimit": 3000000 }],
+    "steps": [
+      { "id": "buy", "name": "할인 상품권 구매", "operator": "오픈마켓", "from": "KRW", "to": "GIFT", "inLot": 46250, "outLot": 50000, "maxUnits": 1, "maxUnitsPerMonth": 21, "tags": ["giftcard"], "payWith": ["card"] },
+      { "id": "convert", "name": "포인트 전환", "operator": "페이사", "from": "GIFT", "to": "POINT", "inLot": 50000, "outLot": 46000, "maxUnits": 21 },
+      { "id": "withdraw", "name": "포인트 출금", "operator": "페이사", "from": "POINT", "to": "KRW", "inLot": 1, "outLot": 1, "maxUnits": 2000000, "delayDays": 1 },
+      { "id": "cardpt", "name": "카드 포인트 현금 전환", "operator": "카드사", "from": "CARDPT", "to": "KRW", "inLot": 1, "outLot": 1, "maxUnits": 1000000, "delayDays": 1 }
+    ],
+    "benefits": [
+      { "id": "earn", "name": "전 가맹점 1.5% 적립", "funder": "카드사", "match": { "instruments": ["card"] }, "reward": { "kind": "rate", "bp": 150 }, "payAsset": "CARDPT", "monthlyCap": 15000, "delayDays": 3 }
+    ]
+  },
+  "scenario": { "capital": 1000000, "days": 30 }
+}
