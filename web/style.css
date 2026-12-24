@@ -52,7 +52,7 @@ details{border-top:1px solid var(--line)}details[open]{padding-bottom:20px}summa
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding-block:8px}.row b{font-variant-numeric:tabular-nums}.row input{grid-column:1/-1}
 .check{display:flex;gap:10px;align-items:center;min-height:44px}.check input{width:20px;height:20px;accent-color:var(--loss);flex:none}
 .name{font-weight:700;margin:12px 0 4px}.note{color:var(--soft);font-size:15px;margin-top:20px;max-width:80ch}.note a{color:inherit}
-textarea{font:14px/1.5 ui-monospace,Consolas,monospace;color:inherit;background:var(--bg);border:1px solid var(--soft);border-radius:8px;padding:10px;width:100%;height:420px;margin-bottom:12px}#jsonerr{color:var(--loss)}
+textarea{font:14px/1.5 ui-monospace,Consolas,monospace;color:inherit;background:var(--bg);border:1px solid var(--soft);border-radius:8px;padding:10px;width:100%;height:420px;margin-bottom:12px}#blocked{font-weight:500}#blocked:empty{display:none}input:disabled{opacity:.45}#jsonerr{color:var(--loss)}
 @media(max-width:820px){
 .hero,.cols{grid-template-columns:minmax(0,1fr)}.stage{order:0;min-height:430px}#fixes{order:1}.play{grid-template-columns:minmax(0,1fr)}
 nav{flex-wrap:nowrap;overflow-x:auto;width:100%;margin-inline:-8px}nav button{flex:none}

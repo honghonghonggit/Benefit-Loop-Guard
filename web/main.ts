@@ -2,13 +2,16 @@ import type { Analysis } from '../src/analyze.ts';
 import type { CaseFile } from '../src/case.ts';
 import { validate } from '../src/catalog.ts';
 import { verify } from '../src/certificate.ts';
-import type { Impact } from '../src/fix.ts';
+import type { Fix } from '../src/fix.ts';
 import { buildModel } from '../src/model.ts';
 import type { Benefit, Catalog, Tx } from '../src/types.ts';
 import { drawChart, drawStage } from './draw.ts';
 import { cashValues, earned, lap, typical } from './story.ts';
 import type { Values } from './story.ts';
-import Solver from './worker.ts?worker&inline';
+import prepared from 'virtual:prepared';
+import type { Answer } from './compute.ts';
+import { canCompute, compute } from './engine.ts';
+import type { Prepared } from './prepared.ts';
 
 const files = import.meta.glob<CaseFile>('../cases/*.json', { eager: true, import: 'default' });
 const cases = Object.values(files).sort((a, b) => (a.kind === b.kind ? a.title.localeCompare(b.title) : a.kind === 'demo' ? -1 : 1));
@@ -23,31 +26,23 @@ function el(tag: string, text = '', cls = ''): HTMLElement {
   return e;
 }
 
+/** 준비된 사례의 답은 파일에 들어 있어서 계산이 막힌 곳에서도 보인다. */
+const ready: Record<string, Prepared> = JSON.parse(prepared, (_, v) => (typeof v === 'string' && /^-?\d+n$/.test(v) ? BigInt(v.slice(0, -1)) : v));
+
 let current: CaseFile = structuredClone(cases[0]);
 /** 막는 방법을 고르기 전 상태. 고른 뒤에도 원래 고리와 비교하고 되돌릴 수 있게 둔다. */
 let base: { analysis: Analysis; catalog: Catalog; values: Values; tx: Tx | null } | null = null;
-let fixes: Impact['fixes'] | null = null;
+let fixes: Fix[] | null = null;
 let chosen = -1;
 let shown: { analysis: Analysis; values: Values; line: number[] } | null = null;
 const reverify = $<HTMLButtonElement>('reverify');
 /** 조건을 직접 바꾼 뒤에는 원래 혜택을 소개하는 문장이 맞지 않아 쓰지 않는다. */
 let edited = false;
-let ticket = 0;
-let busy = false;
 let timer = 0;
 let playing = 0;
-let worker = start();
-/** 고른 방법만 계산하는 작업자. 첫 계산이 뒤에서 이어지는 동안에도 바로 답할 수 있게 따로 둔다. */
-let side: Worker | null = null;
-
-function start(): Worker {
-  const w = new Solver();
-  w.onmessage = ({ data }) => {
-    if (data.id === ticket) receive(data.kind, data.body);
-  };
-  w.onerror = () => fail('계산기를 불러오지 못했습니다. 페이지를 새로 고쳐 주세요.');
-  return w;
-}
+/** 진행 중인 계산을 멈추는 함수. 고른 방법의 계산은 첫 계산이 이어지는 동안에도 할 수 있게 따로 둔다. */
+let stop = () => {};
+let stopSide = () => {};
 
 /** 달러 사례는 센트로 계산하고 달러로 보여 준다. */
 const money = (v: number) => (current.catalog.cash === 'KRW' ? `${n(v)}원` : `${n(v / 100)}달러`);
@@ -58,55 +53,64 @@ const span = () => {
   return m === 1 ? '한 달' : m === 2 ? '두 달' : Number.isInteger(m) ? `${m}달` : `${current.scenario.days}일`;
 };
 
-/** 규칙이 바뀌면 처음부터 다시 계산한다. */
-function check(delay = 0): void {
-  edited = delay > 0;
+/** 지금 규칙표의 답을 지우고 기다리는 화면으로 만든다. */
+function reset(): void {
   clearTimeout(timer);
   cancelAnimationFrame(playing);
-  // 이전 계산이 아직 돌고 있으면 버리고 새로 시작한다.
-  if (busy) {
-    worker.terminate();
-    worker = start();
-  }
-  busy = true;
-  ticket++;
+  stop();
+  stopSide();
   base = fixes = null;
   chosen = -1;
   note = '';
-  side?.terminate();
   $('hero').className = 'band hero busy';
   $('lead').textContent = '돈이 불어나는 순서를 찾는 중입니다';
   $('detail').textContent = '';
   $('run').hidden = true;
   reverify.disabled = true;
   ($('json') as HTMLTextAreaElement).value = JSON.stringify(current, null, 2);
-  timer = window.setTimeout(() => worker.postMessage({ id: ticket, data: current }), delay);
 }
 
-function fail(message: string): void {
-  busy = false;
-  $('hero').className = 'band hero busy';
-  $('lead').textContent = '검사하지 못했습니다';
-  $('detail').textContent = message;
+/** 준비된 사례를 연다. 계산하지 않고 파일에 든 답을 바로 보여 준다. */
+function open(c: CaseFile): void {
+  current = structuredClone(c);
+  edited = false;
+  tabs();
+  controls();
+  reset();
+  ready[c.title].answers.forEach(receive);
 }
 
-function receive(kind: string, body: unknown): void {
-  if (kind === 'error') fail(String(body));
-  if (kind === 'analysis') {
-    const a = body as Analysis;
-    busy = a.verdict === 'loop';
+/** 규칙을 바꾸면 처음부터 다시 계산한다. */
+function check(delay: number): void {
+  edited = true;
+  $('blocked').textContent = '';
+  reset();
+  timer = window.setTimeout(() => (stop = compute(current, true, receive, giveUp)), delay);
+}
+
+const sorry = '지금 연 창에서는 새로 계산할 수 없어 준비된 결과만 볼 수 있습니다. 파일을 내려받아 Chrome이나 Edge에서 열면 조건도 바꿀 수 있습니다.';
+
+/** 계산에 실패하면 빈 화면 대신 준비된 사례로 돌아간다. */
+function giveUp(message: string): void {
+  console.error(message);
+  open(cases.find((c) => c.title === current.title) ?? cases[0]);
+  $('blocked').textContent = canCompute() ? '이 조건은 계산하지 못해 원래 사례로 되돌렸습니다.' : sorry;
+}
+
+function receive(m: Answer): void {
+  if (m.kind === 'analysis') {
+    const a = m.body;
     const values = cashValues(current.catalog, a.plan);
     base = { analysis: a, catalog: current.catalog, values, tx: typical(current.catalog, current.scenario, a.plan, values) };
     show(a, current.catalog);
     choices();
   }
-  if (kind === 'fixes') {
-    fixes = (body as Impact).fixes.slice(0, 3);
+  if (m.kind === 'fixes') {
+    fixes = m.body;
     choices();
   }
-  if (kind === 'context') {
-    busy = false;
-    const c = body as { forever: boolean; before: string; beforeLower: number };
+  if (m.kind === 'context') {
+    const c = m.body;
     note = c.forever ? '한도가 없는 고리라 오래 돌릴수록 손실이 계속 커집니다.' : '월 한도에 걸려 멈췄다가, 다음 달에 한도가 풀리면 다시 불어납니다.';
     if (current.scenario.days <= 30 && !c.forever) note = '월 한도에 걸려 한 달에 이만큼에서 멈춥니다.';
     if (c.before === 'loop') note += ` 새 혜택이 없어도 ${won(c.beforeLower, '을')} 벌 수 있는 고리가 이미 있습니다.`;
@@ -172,16 +176,13 @@ function choose(i: number): void {
   chosen = i;
   choices();
   cancelAnimationFrame(playing);
-  side?.terminate();
+  stopSide();
   if (i < 0) show(base!.analysis, base!.catalog);
   else {
-    // 막는 방법을 찾을 때 이미 상한을 증명했지만, 화면에서 검산할 수 있게 증명을 다시 받아 온다.
+    // 막는 방법을 찾을 때 이미 상한을 증명했지만, 화면에서 검산할 수 있게 증명까지 받아 온다.
     const { catalog } = fixes![i];
-    side = new Solver();
-    side.onmessage = ({ data }) => {
-      if (data.kind === 'analysis') show(data.body as Analysis, catalog);
-    };
-    side.postMessage({ id: 0, data: { ...current, catalog } });
+    if (edited) stopSide = compute({ ...current, catalog }, false, (m) => m.kind === 'analysis' && show(m.body, catalog), giveUp);
+    else show(ready[current.title].blocked[i], catalog);
   }
   document.querySelectorAll<HTMLElement>('.pick')[i + 1]?.focus({ preventScroll: true });
   if (innerWidth <= 820) $('hero').scrollIntoView({ behavior: 'smooth' });
@@ -309,6 +310,10 @@ function controls(): void {
   const need = current.catalog.benefits.flatMap((b) => (b.requiresSpend ? [b.requiresSpend] : []))[0];
   if (need) who.push(toggle('everyday', `평소 소비로 전월 실적 ${won(need.amount, '을')} 이미 채움`, (s.everydaySpend?.[need.instrument] ?? 0) >= need.amount, (on) => (s.everydaySpend = on ? { [need.instrument]: need.amount } : {})));
   $('customer').replaceChildren(...who);
+  if (!canCompute()) {
+    for (const x of document.querySelectorAll<HTMLInputElement>('#controls input, #customer input, #json, #apply')) x.disabled = true;
+    $('blocked').textContent = sorry;
+  }
 
   const note = $('note');
   note.replaceChildren(current.note);
@@ -326,10 +331,8 @@ function tabs(): void {
     const b = el('button', c.label ?? c.title);
     b.setAttribute('aria-pressed', String(c.title === current.title));
     b.onclick = () => {
-      current = structuredClone(c);
-      tabs();
-      controls();
-      check();
+      if (canCompute()) $('blocked').textContent = '';
+      open(c);
     };
     return b;
   }));
@@ -344,7 +347,7 @@ $('apply').onclick = () => {
     current = next;
     tabs();
     controls();
-    check();
+    check(0);
     scrollTo({ top: 0, behavior: 'smooth' });
   } catch (e) {
     err.textContent = (e as Error).message;
@@ -357,6 +360,4 @@ new ResizeObserver(([e]) => {
   width = e.contentRect.width;
   if (shown && base && !$('hero').classList.contains('busy')) show(shown.analysis, chosen < 0 ? base.catalog : fixes![chosen].catalog);
 }).observe($('hero'));
-tabs();
-controls();
-check();
+open(cases[0]);
