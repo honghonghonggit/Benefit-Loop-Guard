@@ -21,14 +21,14 @@ const det = read<{ perKind: number; size: object; rows: DetectionRow[] }>('resul
 const bad = det.rows.filter((r) => r.kind !== 'safe');
 const safe = det.rows.filter((r) => r.kind === 'safe');
 const summary = table(
-  ['방법', `고리를 찾아 실제 이익까지 확인 (${bad.length}개)`, `안전한 시장에 잘못 울린 경보 (${safe.length}개)`, '안전하다고 증명', '찾은 이익 / 증명한 상한', '시간 중앙값'],
+  ['방법', `고리를 찾아 실제 이익까지 확인 (${bad.length}개)`, `안전한 시장에 잘못 울린 경보 (${safe.length}개)`, '안전하다고 증명', '찾은 이익 / 증명한 상한', '시간 중앙값(안전 / 고리)'],
   ms.map((m) => [
     methods[m],
     `${bad.filter((r) => r[m].profit > 0).length} (${pct(bad.filter((r) => r[m].profit > 0).length, bad.length)})`,
     `${safe.filter((r) => r[m].flagged).length} (${pct(safe.filter((r) => r[m].flagged).length, safe.length)})`,
     m === 'ours' ? `${safe.filter((r) => r.ours.verdict === 'safe').length} (${pct(safe.filter((r) => r.ours.verdict === 'safe').length, safe.length)})` : '못 함',
     `${(mean(bad.map((r) => r[m].profit / r.ours.upper)) * 100).toFixed(1)}%`,
-    `${Math.round(median(det.rows.map((r) => r[m].ms)))}ms`,
+    `${[safe, bad].map((g) => `${Math.round(median(g.map((r) => r[m].ms)))}ms`).join(' / ')}`,
   ]),
 );
 const byKind = table(['고리 종류', ...ms.map((m) => methods[m])], Object.keys(kinds).map((k) => {
@@ -108,7 +108,7 @@ ${exact}
 
 ${fixTable}
 
-"평소 실적 0원"을 가정하고 고른 수정안을 실적을 채우는 고객에게 적용해 봤더니 ${naive.length}개 중 ${leaked.length}개가 뚫렸다. 이때 새는 돈의 중앙값은 ${won(median(leaked.map((r) => r.naive!.leak)))}원이다. 그래서 기본 가정을 "실적을 이미 채운 고객"으로 바꿨다.
+"평소 실적 0원"을 가정하고 고른 수정안을 실적을 채우는 고객에게 적용해 봤더니 ${naive.length}번(전월 실적이 걸린 시장 ${naive.length / 2}개 × 허용 금액 2가지) 중 ${leaked.length}번이 뚫렸다. 이때 새는 돈의 중앙값은 ${won(median(leaked.map((r) => r.naive!.leak)))}원이다. 그래서 기본 가정을 "실적을 이미 채운 고객"으로 바꿨다.
 
 ## 4. 시장 크기와 시간
 

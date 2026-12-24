@@ -6,6 +6,7 @@ import type { Impact } from '../src/fix.ts';
 import { buildModel } from '../src/model.ts';
 import type { Benefit } from '../src/types.ts';
 import { drawCash, drawRing } from './draw.ts';
+import Solver from './worker.ts?worker&inline';
 
 const files = import.meta.glob<CaseFile>('../cases/*.json', { eager: true, import: 'default' });
 const cases = Object.values(files).sort((a, b) => (a.kind === b.kind ? a.title.localeCompare(b.title) : a.kind === 'demo' ? -1 : 1));
@@ -27,7 +28,7 @@ let worker = start();
 let timer = 0;
 
 function start(): Worker {
-  const w = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
+  const w = new Solver();
   w.onmessage = ({ data }) => {
     if (data.id === ticket) receive(data.kind, data.body);
   };
